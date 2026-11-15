@@ -43,7 +43,7 @@ Visitors arrive from LinkedIn, a CV, or a direct link, on desktop and on phones.
 - Four case studies with full write-ups: PT Adiwarna Pratama operations system, SISTER BKD dashboard and CAT (ministry), APPIKS safeguarding platform, accounting worksheet system.
 - Stats: 5 systems delivered end-to-end, largest team 12, 120 users validated in the field.
 - One testimonial: Agung Pramudya, Technical Manager, PT Adiwarna Pratama.
-- CV at `public/images/CV_Rioga.pdf`.
+- CV at `public/images/CV-Rioga.pdf`.
 - Diagrams `awp-asis-tobe.svg`, `appiks-rules-before-after.svg`, `appiks-role-flows.svg` exist but are currently commented out.
 - No client logos, awards or press. Do not invent any.
 
