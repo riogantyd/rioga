@@ -31,6 +31,9 @@ export type CaseStudy = {
   subtitle: string;
   cardDescription: string;
   thumbnail: string;
+  thumbnailAlt: string;
+  // Homepage project card: one-line problem and one outcome line.
+  card: { role: string; timeline: string; problem: string; outcome: string };
   meta: { label: string; value: string }[];
   sections: { heading: string; blocks: Block[] }[];
 };
@@ -47,6 +50,16 @@ export const caseStudies: CaseStudy[] = [
     cardDescription:
       "Nine document workflows moved off Word and a paper archive into one searchable web system for an oil & gas inspection firm. Includes the two things I recommended not building, and why.",
     thumbnail: "/images/work/adiwarna-pratama/quotations.png",
+    thumbnailAlt:
+      "Quotations list in the Adiwarna operations system: a searchable table with export buttons. Customer and staff names are masked.",
+    card: {
+      role: "IT Developer and analyst",
+      timeline: "Jul 2024 – Jan 2026",
+      problem:
+        "Nine document workflows ran on Word templates, a paper logbook and an archive room.",
+      outcome:
+        "In daily use by the QHSE team and head office; up to 50% more efficient, according to the client\u2019s Technical Manager.",
+    },
     meta: [
       {
         label: "Role",
@@ -187,7 +200,7 @@ export const caseStudies: CaseStudy[] = [
           {
             type: "ul",
             items: [
-              "Master data — customer, employee, and general equipment records, driving every document above and removing the retyping that made each one slow to produce. The equipment register also replaced the paper logbook.",
+              "Master data — customer, employee, and general equipment records, driving every document above and removing the retyping that made each one slow to produce.",
               "Management accounts — access control over who can issue and view which documents.",
               "Unified document output — one header and footer standard across all nine document types, replacing layouts that had drifted apart over time.",
               "Data security SOP and seven quality forms, written in Oct 2026 for the SNI ISO/IEC 17020 accreditation audit.",
@@ -255,14 +268,24 @@ export const caseStudies: CaseStudy[] = [
     cardTitle: "SISTER — BKD Dashboard & Computer Assisted Test",
     title: "SISTER — BKD Dashboard & Computer Assisted Test",
     subtitle:
-      "Two national products, one product manager, and a team that had never run Scrum",
+      "Two national products, one product manager, and a team mostly new to Scrum",
     cardDescription:
-      "Two national products for the higher education ministry, run in parallel by one product manager across 11 sprints — with a team that had never used Scrum before.",
+      "Two national products for the higher education ministry, run in parallel by one product manager across 11 sprints, with a team mostly new to Scrum.",
     thumbnail: "/images/work/sister-bkd-cat/bkd-dashboard.png",
+    thumbnailAlt:
+      "BKD dashboard view showing lecturer workload reports by province on a map of Indonesia.",
+    card: {
+      role: "Product Manager (Intern)",
+      timeline: "Sep – Dec 2024",
+      problem:
+        "Ministry staff could not break national lecturer workload data down by region or institution, and a test platform sat unfinished.",
+      outcome:
+        "About 400 backlog items in 11 sprints with a 12-person team. BKD in use; SISTER-CAT reached staging.",
+    },
     meta: [
       {
         label: "Role",
-        value: "Product Manager — sole PM across both workstreams",
+        value: "Product Manager (Intern) — sole PM across both workstreams",
       },
       {
         label: "Client",
@@ -354,7 +377,7 @@ export const caseStudies: CaseStudy[] = [
           },
           {
             type: "p",
-            text: "Every user story carried explicit acceptance criteria and a specific definition of done. The effect showed up hardest in QA: testers could check a feature against its written requirement instead of going back to developers for clarification. It was the cheapest quality intervention available.",
+            text: "Every user story carried explicit acceptance criteria and a specific definition of done. The effect showed up hardest in QA: testers could check a feature against its written requirement instead of going back to developers for clarification.",
           },
           {
             type: "h3",
@@ -444,12 +467,22 @@ export const caseStudies: CaseStudy[] = [
     tag: "Product Ownership",
     cardTitle: "APPIKS — Safeguarding Platform for Schools",
     title:
-      "APPIKS — Turning a School Safeguarding Policy into Something Students Actually Open",
+      "APPIKS — A School Safeguarding Platform Built Around a Daily Check-in, Validated with 120 Users",
     subtitle:
       "A daily mood check-in that gives counselors early signal, instead of a reporting form nobody fills in",
     cardDescription:
       "Six roles, 30+ features: two and a half months of building, then field validation with 120 users at 6 senior high schools. The core design argument was whether the system should decide which child is at risk.",
     thumbnail: "/images/work/appiks/mood-check-in.png",
+    thumbnailAlt:
+      "APPIKS mood check-in screen asking how the student feels today, with four emoji choices.",
+    card: {
+      role: "Product Owner (Freelance)",
+      timeline: "Aug – Nov 2025",
+      problem:
+        "Schools could only respond to violence after a student came forward to report it.",
+      outcome:
+        "Validated with 120 users at 6 senior high schools, scoring 4.1–4.3 out of 5.0. Not yet deployed.",
+    },
     meta: [
       {
         label: "Role",
@@ -596,12 +629,12 @@ export const caseStudies: CaseStudy[] = [
         blocks: [
           {
             type: "p",
-            text: "Product owner on a four-person team. I held the backlog, the roadmap, delivery, and field validation; the researcher set the product direction. I ran requirements with her, translated her research model into a backlog and roadmap covering six user roles, and drove delivery to a complete platform in two and a half months of building, followed by field validation. On direction, my job was to bring her the options and the consequences, and the rule-based approach was where that mattered most. I also handled the copyright registration end to end.",
+            text: "Product owner, working with a four-person team (backend, frontend, UI/UX, scrum master). I held the backlog, the roadmap, delivery, and field validation; the researcher set the product direction. I ran requirements with her, translated her research model into a backlog and roadmap covering six user roles, and drove delivery to a complete platform in two and a half months of building, followed by field validation. On direction, my job was to bring her the options and the consequences, and the rule-based approach was where that mattered most. I also handled the copyright registration end to end.",
           },
           { type: "h3", text: "One honest limitation in how I worked" },
           {
             type: "p",
-            text: "Requirements came entirely through the researcher. I didn\u2019t run discovery directly with students or counselors before building. I did work with real users during testing and field deployment — observing sessions, talking to them directly, and revising based on what came back — but that was validation after the fact, not discovery before it.",
+            text: "Requirements came entirely through the researcher. I didn\u2019t run discovery directly with students or counselors before building. I did work with real users during testing and field validation — observing sessions, talking to them directly, and revising based on what came back — but that was validation after the fact, not discovery before it.",
           },
         ],
       },
@@ -674,10 +707,20 @@ export const caseStudies: CaseStudy[] = [
     title:
       "One Query Instead of a Seven-Step Lookup Repeated for Every Transaction",
     subtitle:
-      "Building an internal worksheet system for a tax and accounting consultancy",
+      "Building an internal worksheet system for an accounting and finance consultancy",
     cardDescription:
       "A seven-step lookup, repeated once per transaction, replaced by a single query returning all of them at once. Twelve modules, seven people, fully remote.",
     thumbnail: "/images/work/accounting-worksheet/dashboard.png",
+    thumbnailAlt:
+      "Accounting system dashboard with one folder per client project. Client logos are masked.",
+    card: {
+      role: "Project Manager (Freelance)",
+      timeline: "Jan – Jul 2025",
+      problem:
+        "Consultants traced transactions with a seven-step spreadsheet lookup, repeated for every transaction.",
+      outcome:
+        "12 modules accepted at the client\u2019s UAT, including journal tracking: one query that lists every transaction in an account.",
+    },
     meta: [
       {
         label: "Role",
@@ -853,7 +896,9 @@ export function getNeighbours(slug: string) {
 //   title: 'Full title for the case study page',
 //   subtitle: 'One line explaining what the project actually was',
 //   cardDescription: 'Two sentences for the homepage card. Leave one question unanswered so the card earns the click.',
-//   thumbnail: '/images/case-slug.jpg',
+//   thumbnail: '/images/work/project-slug/screen.png',
+//   thumbnailAlt: 'What the screenshot shows',
+//   card: { role: '', timeline: '', problem: 'One line', outcome: 'One line, with its number' },
 //   meta: [
 //     { label: 'Role', value: '' },
 //     { label: 'Client', value: '' },

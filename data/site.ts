@@ -12,16 +12,18 @@ export const profile = {
   location: "Jakarta, Indonesia",
   email: "rioga.work@gmail.com",
   whatsapp: "6285111360711",
-  phoneDisplay: "(+62) 851-1136-0711",
+  phoneDisplay: "0851-1136-0711",
   linkedin: "https://linkedin.com/in/rioganatayudha",
   cvPath: "/CV-Rioga-Natayudha.pdf", // file: public/CV-Rioga-Natayudha.pdf
   heroPhoto: "/images/rioga.jpg",
+  cvFileName: "Rioga-Natayudha-CV.pdf",
+  positioning: "Product Manager and IT Business Analyst in Jakarta.",
 };
 
 export const hero = {
   headline: "I turn paper processes into systems people actually use.",
-  bio: "I'm a Product Manager and IT Business Analyst based in Jakarta. I turn manual, paper-based operations into digital systems that non-technical teams actually use — from national platforms at the higher education ministry to field operations in oil & gas inspection.",
-  cta: "See my work",
+  subtitle:
+    "Product Manager and IT Business Analyst in Jakarta, working with non-technical teams.",
 };
 
 export const stats = [
@@ -33,30 +35,43 @@ export const stats = [
 export const about = {
   heading: "I build systems that survive contact with real users",
   paragraphs: [
-    "Most operational systems don't fail because the code is wrong. They fail because the people who were supposed to use them never did. I've spent the last two years building internal systems for organizations where the users aren't technical — ministry staff, accountants, school counselors, inspection crews — and the hardest part has never been the software.",
-    "I work across the whole path from problem to adoption: sitting with the people doing the work, mapping how the process actually runs today, translating it into requirements and a backlog, shipping it, then training the people who have to live with it. I've run a 12-person squad delivering two national products in parallel, owned a safeguarding platform from requirements through field validation with 120 users, and been brought back to the same client six times over 18 months.",
+    "Most operational systems don't fail because the code is wrong. They fail because the people who were supposed to use them never did. I've spent the last two years building internal systems for organizations where the users aren't technical — ministry staff, accountants, school counselors, QHSE and office staff — and the hardest part has never been the software.",
+    "I work across the whole path from problem to adoption: sitting with the people doing the work, mapping how the process actually runs today, translating it into requirements and a backlog, shipping it, then training the people who have to live with it. I've run a 12-person squad delivering two national products in parallel, held the backlog, roadmap and delivery of a school safeguarding platform through field validation with 120 users, and worked with the same oil & gas inspection client across six assignments from July 2024 to January 2026.",
+  ],
+  facts: [
+    {
+      label: "Education",
+      value:
+        "Bachelor of Applied Science (D4), Software Engineering Technology, Universitas Gadjah Mada, November 2026. GPA 3.75/4.00.",
+    },
+    {
+      label: "Certifications",
+      value:
+        "IBM Product Manager Professional Certificate (July 2026). IBM Generative AI for Product Managers (September 2026).",
+    },
+    { label: "Based in", value: "Jakarta, Indonesia" },
   ],
 };
 
-export const process = {
+export const approach = {
   heading: "How I work",
   subtext: "Four steps, and the fourth is the one most projects skip.",
   steps: [
     {
       title: "Discover",
-      body: "I sit with the people who do the work, not just the manager who requested the system. The gap between what\u2019s requested and what\u2019s actually needed usually shows up in the first hour on the floor.",
+      body: "I sit with the people who do the work, not just the manager who requested the system.",
     },
     {
       title: "Map",
-      body: "I document the process as it really runs today — every step, every printed form, every handoff — and count where time and accuracy leak. You can\u2019t prove improvement without a baseline.",
+      body: "I document how the process really runs today, every form and handoff, so there is a baseline to improve on.",
     },
     {
       title: "Build",
-      body: "I translate the process into requirements, a backlog, and a working system. I ship in small pieces and put each one in front of real users before moving on.",
+      body: "I turn the process into requirements, a backlog and a working system, shipped in small pieces in front of real users.",
     },
     {
       title: "Adopt",
-      body: "A system nobody uses is a failed project, not a delivered one. I write the SOPs, train the users, and stay long enough to see whether the new process holds. Sometimes that means recommending a spreadsheet instead of an application.",
+      body: "I write the SOPs, train the users, and stay long enough to see whether the new process holds.",
     },
   ],
 };
@@ -64,38 +79,42 @@ export const process = {
 export const portfolioIntro = {
   heading: "Selected work",
   subtext:
-    "Four systems across oil & gas inspection, government, education, and professional services — each one a manual process that needed to become something people would use.",
+    "Four projects across oil & gas inspection, government, education, and professional services — each one a manual process that needed to become something people would use.",
 };
 
-export const ctaBand = {
-  heading: "Looking for someone who reads a process before writing code?",
-  subtext:
-    "I'm open to roles in product management, business analysis, and ERP implementation — and to freelance work on internal operational systems.",
-  button: "Get in touch",
+// Two readers, two paths: recruiters and freelance clients.
+export const paths = {
+  hiring: {
+    heading: "Hiring for a product or analyst role?",
+    body: "My CV lists the projects, roles, education and certifications behind the work on this page.",
+  },
+  client: {
+    heading: "Need a manual process turned into a system?",
+    body: "I map how the work runs today, build the system, and train the people who will use it.",
+  },
 };
 
 export const services = {
   heading: "What I do",
   subtext: "Three things, in the order they usually need doing.",
-  button: "Let's talk",
   items: [
     {
-      title: "Business & Process Analysis",
-      body: "I work out how an operation actually runs today — every step, every printed form, every handoff — find where it leaks time and accuracy, and design the process that replaces it. Deliverables: process maps, requirement documents, functional specifications, SOPs.",
+      title: "Business and process analysis",
+      body: "How the operation runs today, where it loses time and accuracy, and the process that replaces it. Deliverables: process maps, requirements, functional specifications, SOPs.",
     },
     {
-      title: "Product Management & Delivery",
-      body: "I translate business needs into backlogs, user stories with acceptance criteria, and sprint plans — then run the delivery. I've led teams of 4, 7, and 12 across projects in government, education, and professional services.",
+      title: "Product management and delivery",
+      body: "Backlogs, user stories with acceptance criteria, sprint plans, and running the delivery. I've led teams of 4, 7 and 12.",
     },
     {
-      title: "Digitalization & User Enablement",
-      body: "I build the system (Laravel, React, MySQL) and then make sure it gets used: documentation, training, and a transition path for people who have never worked digitally before.",
+      title: "Digitalization and user enablement",
+      body: "Building the system (Laravel, React, MySQL), then the documentation, training and transition path for people who have never worked digitally.",
     },
   ],
 };
 
 export const testimonials = {
-  heading: "What they say",
+  heading: "What a client says",
   items: [
     {
       translation:
@@ -105,8 +124,6 @@ export const testimonials = {
       name: "Agung Pramudya",
       role: "Technical Manager, PT Adiwarna Pratama",
     },
-    // Add the second testimonial here when it arrives.
-    // The carousel appears automatically once there is more than one.
   ],
 };
 
@@ -118,8 +135,9 @@ export const contact = {
 };
 
 export const nav = [
-  { label: "Work", href: "/#case-studies" },
+  { label: "Work", href: "/#work" },
   { label: "About", href: "/#about" },
-  { label: "Process", href: "/#process" },
+  { label: "Approach", href: "/#approach" },
   { label: "Services", href: "/#services" },
+  { label: "Contact", href: "/#contact" },
 ];

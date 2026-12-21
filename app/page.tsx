@@ -1,21 +1,21 @@
 import { Hero } from '@/components/Hero';
-import { About } from '@/components/About';
-import { Process } from '@/components/Process';
 import { CaseStudyGrid } from '@/components/CaseStudyGrid';
-import { CTA } from '@/components/CTA';
+import { Paths } from '@/components/Paths';
+import { About } from '@/components/About';
+import { Approach } from '@/components/Approach';
 import { Services } from '@/components/Services';
 import { Testimonials } from '@/components/Testimonials';
 import { Contact } from '@/components/Contact';
 
-// Case studies come straight after the hero: they are the proof both audiences came for.
+// Order from PORTFOLIO_BRIEF.md section 6; About sits after the two paths so the nav's About link has a target.
 export default function Home() {
   return (
     <>
       <Hero />
       <CaseStudyGrid />
+      <Paths />
       <About />
-      <Process />
-      <CTA />
+      <Approach />
       <Services />
       <Testimonials />
       <Contact />

@@ -1,23 +1,46 @@
 import type { Config } from 'tailwindcss';
 
-// Drawing-sheet palette: see DESIGN.md.
+// Every value comes from the CSS variables in app/globals.css, which mirror DESIGN.md.
+const c = (name: string) => `var(--color-${name})`;
+
 const config: Config = {
   content: ['./app/**/*.{ts,tsx}', './components/**/*.{ts,tsx}', './data/**/*.{ts,tsx}'],
   theme: {
     extend: {
-      colors: {
-        paper: '#F3F4F1',
-        sheet: '#FAFAF8',
-        ink: { DEFAULT: '#14213D', 700: '#22335A' },
-        graphite: '#525B6B',
-        hair: '#C9CDD3',
-        redline: '#C23A2B',
-      },
+      colors: Object.fromEntries(
+        [
+          'primary', 'on-primary', 'accent', 'accent-text', 'accent-soft',
+          'canvas', 'surface', 'surface-soft', 'hairline', 'hairline-soft',
+          'ink', 'charcoal', 'slate', 'steel', 'stone', 'error',
+        ].map((n) => [n, c(n)]),
+      ),
       fontFamily: {
-        sans: ['var(--font-archivo)', 'system-ui', 'sans-serif'],
+        sans: ['var(--font-inter)', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'sans-serif'],
+        mono: ['"Geist Mono"', '"SF Mono"', 'Menlo', 'Consolas', 'monospace'],
       },
-      maxWidth: { sheet: '1320px', measure: '68ch' },
-      transitionTimingFunction: { draw: 'cubic-bezier(0.16, 1, 0.3, 1)' },
+      fontSize: {
+        display: ['var(--fs-display)', { lineHeight: '1.10', letterSpacing: '-1.5px', fontWeight: '600' }],
+        h1: ['var(--fs-h1)', { lineHeight: '1.15', letterSpacing: '-1px', fontWeight: '600' }],
+        h2: ['28px', { lineHeight: '1.25', letterSpacing: '-0.5px', fontWeight: '600' }],
+        h3: ['22px', { lineHeight: '1.30', fontWeight: '600' }],
+        h4: ['18px', { lineHeight: '1.40', fontWeight: '600' }],
+        lead: ['20px', { lineHeight: '1.55' }],
+        prose: ['var(--fs-prose)', { lineHeight: '1.70' }],
+        md: ['16px', { lineHeight: '1.60' }],
+        sm: ['14px', { lineHeight: '1.55' }],
+        caption: ['14px', { lineHeight: '1.45' }],
+        label: ['12px', { lineHeight: '1.40', letterSpacing: '0.6px', fontWeight: '600' }],
+        stat: ['44px', { lineHeight: '1', letterSpacing: '-1px', fontWeight: '600' }],
+        button: ['15px', { lineHeight: '1.30', fontWeight: '500' }],
+        meta: ['13px', { lineHeight: '1.40' }],
+      },
+      borderRadius: { xs: '4px', sm: '6px', md: '8px', lg: '12px' },
+      spacing: {
+        xxs: '4px', xs: '8px', sm: '12px', md: '16px', lg: '20px', xl: '24px', xxl: '32px', xxxl: '40px',
+        'section-sm': '48px', section: '64px', 'section-lg': '96px',
+      },
+      maxWidth: { page: '1120px', prose: '720px' },
+      boxShadow: { figure: 'rgba(0, 0, 0, 0.08) 0px 12px 32px -8px' },
     },
   },
   plugins: [],

@@ -1,24 +1,31 @@
-// One zone of the drawing sheet. `sheet` names it in the corner sheet index.
+// One home-page section: an h2 title, an optional intro line, then content.
+// `soft` sets the section on the surface-soft band with its own padding.
 export function Section({
   id,
-  sheet,
-  dark = false,
-  className = '',
+  title,
+  intro,
+  soft = false,
   children,
 }: {
-  id?: string;
-  sheet: string;
-  dark?: boolean;
-  className?: string;
+  id: string;
+  title: string;
+  intro?: string;
+  soft?: boolean;
   children: React.ReactNode;
 }) {
   return (
     <section
       id={id}
-      data-sheet={sheet}
-      className={`mx-2 border-b border-hair md:mx-[22px] ${dark ? 'bg-ink text-paper' : ''} ${className}`}
+      aria-labelledby={`${id}-title`}
+      className={soft ? 'mt-section bg-surface-soft py-section lg:mt-section-lg lg:py-section-lg' : 'pt-section lg:pt-section-lg'}
     >
-      <div className="mx-auto w-full max-w-sheet px-5 py-20 md:px-10 md:py-28">{children}</div>
+      <div className="container-page">
+        <h2 id={`${id}-title`} className="text-h2 text-ink">
+          {title}
+        </h2>
+        {intro && <p className="mt-sm max-w-prose text-md text-slate">{intro}</p>}
+        {children}
+      </div>
     </section>
   );
 }

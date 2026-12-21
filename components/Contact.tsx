@@ -2,27 +2,35 @@
 
 import { useState } from 'react';
 import { contact, profile } from '@/data/site';
-import { ArrowIcon } from './Icons';
-import { Section } from './Section';
-
-const field =
-  'mt-1 w-full border-0 border-b border-ink/40 bg-transparent py-2.5 text-[17px] text-ink outline-none transition-colors duration-300 placeholder:text-graphite/70 hover:border-ink focus:border-redline focus-visible:outline-none';
 
 type Status = 'idle' | 'sending' | 'sent' | 'error';
 
 const empty = (reason: string) => ({ name: '', email: '', company: '', reason, message: '', website: '' });
+
+const label = 'block text-sm font-medium text-ink';
 
 export function Contact() {
   const [form, setForm] = useState(empty(contact.reasons[0]));
   const [status, setStatus] = useState<Status>('idle');
   const [error, setError] = useState('');
 
-  const emailLooksValid = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(form.email.trim());
-  const canSend = form.name.trim() !== '' && emailLooksValid && form.message.trim() !== '' && status !== 'sending';
+  const [errors, setErrors] = useState<Partial<Record<'name' | 'email' | 'message', string>>>({});
 
   // Writes straight to Firestore from the browser — see lib/firebase.ts and FIREBASE.md.
   const send = async () => {
-    if (!canSend) return;
+    if (status === 'sending') return;
+
+    // Say what is wrong next to the field instead of disabling the button.
+    const errs: typeof errors = {};
+    if (form.name.trim() === '') errs.name = 'Enter your name.';
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(form.email.trim())) errs.email = 'Enter a valid email address, for example name@company.com.';
+    if (form.message.trim() === '') errs.message = 'Write a short message.';
+    setErrors(errs);
+    const first = (['name', 'email', 'message'] as const).find((k) => errs[k]);
+    if (first) {
+      document.getElementById(`c-${first}`)?.focus();
+      return;
+    }
 
     // Honeypot: real people never fill this in, bots usually do.
     if (form.website !== '') {
@@ -63,33 +71,25 @@ export function Contact() {
     { label: 'Email', value: profile.email, href: `mailto:${profile.email}` },
     { label: 'WhatsApp', value: profile.phoneDisplay, href: `https://wa.me/${profile.whatsapp}` },
     { label: 'LinkedIn', value: 'in/rioganatayudha', href: profile.linkedin },
-    { label: 'Location', value: profile.location, href: undefined as string | undefined },
   ];
 
   return (
-    <Section id="contact" sheet="Contact">
-      <div className="grid grid-cols-1 gap-16 lg:grid-cols-12">
-        <div className="lg:col-span-5">
-          <h2 className="display text-[clamp(2.6rem,5vw,4.5rem)]">{contact.heading}</h2>
-          <p className="mt-6 max-w-[30rem] text-[18px] leading-[1.6] text-graphite">{contact.subtext}</p>
+    <section id="contact" aria-labelledby="contact-title" className="pb-section pt-section lg:pb-section-lg lg:pt-section-lg">
+      <div className="container-page grid gap-xxl lg:grid-cols-[minmax(0,1fr)_minmax(0,560px)] lg:gap-section">
+        <div>
+          <h2 id="contact-title" className="text-h2 text-ink">
+            {contact.heading}
+          </h2>
+          <p className="mt-sm max-w-[30rem] text-md text-slate">{contact.subtext}</p>
 
-          <dl className="mt-12 border-t border-ink">
+          <dl className="mt-xxl space-y-md">
             {details.map((d) => (
-              <div key={d.label} className="grid grid-cols-[7rem_1fr] items-baseline border-b border-hair py-4">
-                <dt className="field">{d.label}</dt>
-                <dd className="text-[16px]">
-                  {d.href ? (
-                    <a
-                      href={d.href}
-                      target={d.href.startsWith('http') ? '_blank' : undefined}
-                      rel="noreferrer"
-                      className="draw-link font-medium"
-                    >
-                      {d.value}
-                    </a>
-                  ) : (
-                    d.value
-                  )}
+              <div key={d.label}>
+                <dt className="label-upper">{d.label}</dt>
+                <dd className="mt-xxs text-md">
+                  <a href={d.href} target={d.href.startsWith('http') ? '_blank' : undefined} rel="noreferrer" className="text-link inline-flex min-h-[44px] items-center md:min-h-0">
+                    {d.value}
+                  </a>
                 </dd>
               </div>
             ))}
@@ -97,56 +97,85 @@ export function Contact() {
         </div>
 
         <form
-          className="flex flex-col gap-7 border border-ink bg-sheet p-6 md:p-10 lg:col-span-6 lg:col-start-7"
+          noValidate
+          className="flex flex-col gap-lg"
           onSubmit={(e) => {
             e.preventDefault();
             void send();
           }}
         >
-          <p className="field -mb-2 flex justify-between border-b border-hair pb-3">
-            <span>Message form</span>
-            <span>* required</span>
-          </p>
-          <div className="grid grid-cols-1 gap-7 sm:grid-cols-2">
-            <label className="field block">
-              Name *
+          <div className="grid gap-lg sm:grid-cols-2">
+            <div>
+              <label htmlFor="c-name" className={label}>
+                Name (required)
+              </label>
               <input
-                className={field}
+                id="c-name"
+                className="text-input mt-xs"
                 name="name"
                 autoComplete="name"
                 required
+                aria-invalid={errors.name ? true : undefined}
+                aria-describedby={errors.name ? 'c-name-err' : undefined}
                 value={form.name}
                 onChange={(e) => setForm({ ...form, name: e.target.value })}
               />
-            </label>
-            <label className="field block">
-              Email *
+              {errors.name && (
+                <p id="c-name-err" className="mt-xxs flex items-start gap-xs text-sm text-error">
+                  <svg viewBox="0 0 20 20" className="mt-[2px] h-4 w-4 shrink-0" fill="currentColor" aria-hidden>
+                  <path d="M10 1.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17Zm-.9 4.5h1.8v5.5H9.1V6Zm0 7.2h1.8V15H9.1v-1.8Z" />
+                </svg>
+                  <span>{errors.name}</span>
+                </p>
+              )}
+            </div>
+            <div>
+              <label htmlFor="c-email" className={label}>
+                Email (required)
+              </label>
               <input
-                className={field}
+                id="c-email"
+                className="text-input mt-xs"
                 name="email"
                 type="email"
                 autoComplete="email"
                 required
+                aria-invalid={errors.email ? true : undefined}
+                aria-describedby={errors.email ? 'c-email-err' : undefined}
                 value={form.email}
                 onChange={(e) => setForm({ ...form, email: e.target.value })}
               />
-            </label>
+              {errors.email && (
+                <p id="c-email-err" className="mt-xxs flex items-start gap-xs text-sm text-error">
+                  <svg viewBox="0 0 20 20" className="mt-[2px] h-4 w-4 shrink-0" fill="currentColor" aria-hidden>
+                  <path d="M10 1.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17Zm-.9 4.5h1.8v5.5H9.1V6Zm0 7.2h1.8V15H9.1v-1.8Z" />
+                </svg>
+                  <span>{errors.email}</span>
+                </p>
+              )}
+            </div>
           </div>
-          <div className="grid grid-cols-1 gap-7 sm:grid-cols-2">
-            <label className="field block">
-              Company / organization
+          <div className="grid gap-lg sm:grid-cols-2">
+            <div>
+              <label htmlFor="c-company" className={label}>
+                Company or organization
+              </label>
               <input
-                className={field}
+                id="c-company"
+                className="text-input mt-xs"
                 name="company"
                 autoComplete="organization"
                 value={form.company}
                 onChange={(e) => setForm({ ...form, company: e.target.value })}
               />
-            </label>
-            <label className="field block">
-              Reason
+            </div>
+            <div>
+              <label htmlFor="c-reason" className={label}>
+                Reason
+              </label>
               <select
-                className={`${field} cursor-pointer`}
+                id="c-reason"
+                className="text-input mt-xs cursor-pointer"
                 name="reason"
                 value={form.reason}
                 onChange={(e) => setForm({ ...form, reason: e.target.value })}
@@ -155,19 +184,32 @@ export function Contact() {
                   <option key={r}>{r}</option>
                 ))}
               </select>
-            </label>
+            </div>
           </div>
-          <label className="field block">
-            Message *
+          <div>
+            <label htmlFor="c-message" className={label}>
+              Message (required)
+            </label>
             <textarea
-              className={`${field} resize-none`}
-              rows={4}
+              id="c-message"
+              className="text-input mt-xs h-auto min-h-[140px] resize-y"
+              rows={5}
               name="message"
               required
+              aria-invalid={errors.message ? true : undefined}
+              aria-describedby={errors.message ? 'c-message-err' : undefined}
               value={form.message}
               onChange={(e) => setForm({ ...form, message: e.target.value })}
             />
-          </label>
+            {errors.message && (
+              <p id="c-message-err" className="mt-xxs flex items-start gap-xs text-sm text-error">
+                <svg viewBox="0 0 20 20" className="mt-[2px] h-4 w-4 shrink-0" fill="currentColor" aria-hidden>
+                <path d="M10 1.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17Zm-.9 4.5h1.8v5.5H9.1V6Zm0 7.2h1.8V15H9.1v-1.8Z" />
+              </svg>
+                <span>{errors.message}</span>
+              </p>
+            )}
+          </div>
 
           {/* Honeypot — hidden from people, catnip for bots. */}
           <input
@@ -181,25 +223,29 @@ export function Contact() {
             onChange={(e) => setForm({ ...form, website: e.target.value })}
           />
 
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <button type="submit" disabled={!canSend} className="btn btn-solid disabled:cursor-not-allowed disabled:opacity-40 disabled:before:hidden">
+          <div className="flex flex-col gap-md sm:flex-row sm:items-center">
+            <button type="submit" disabled={status === 'sending'} className="btn-primary disabled:cursor-not-allowed disabled:bg-steel">
               {status === 'sending' ? 'Sending…' : 'Send message'}
-              <ArrowIcon />
             </button>
-            <p aria-live="polite" className="max-w-[22rem] text-[14px] leading-snug text-graphite">
+            <div aria-live="polite" className="text-sm text-steel">
               {status === 'sent' ? (
-                <span className="font-medium text-ink">Thank you, your message is in. I usually reply within a day.</span>
+                <p className="font-medium text-ink">Thank you, your message is in. I usually reply within a day.</p>
               ) : status === 'error' ? (
-                <span className="text-redline">
-                  Your message didn&apos;t go through{error ? `: ${error}` : '.'} Please email me at {profile.email}.
-                </span>
+                <p className="flex items-start gap-xs text-error">
+                  <svg viewBox="0 0 20 20" className="mt-[2px] h-4 w-4 shrink-0" fill="currentColor" aria-hidden>
+                    <path d="M10 1.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17Zm-.9 4.5h1.8v5.5H9.1V6Zm0 7.2h1.8V15H9.1v-1.8Z" />
+                  </svg>
+                  <span>
+                    Your message didn&apos;t go through{error ? `: ${error}` : '.'} Please email me at {profile.email}.
+                  </span>
+                </p>
               ) : (
-                'Stored privately and sent straight to me. I never share your details.'
+                <p>Stored privately and sent straight to me. I never share your details.</p>
               )}
-            </p>
+            </div>
           </div>
         </form>
       </div>
-    </Section>
+    </section>
   );
 }

@@ -1,9 +1,8 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { caseStudies, getCaseStudy, getNeighbours } from '@/data/caseStudies';
-import { Blocks, RevisionTable } from '@/components/Blocks';
-import { ArrowIcon } from '@/components/Icons';
-import { detailLetter } from '@/components/CaseStudyGrid';
+import { profile } from '@/data/site';
+import { Blocks } from '@/components/Blocks';
 
 export function generateStaticParams() {
   return caseStudies.map((c) => ({ slug: c.slug }));
@@ -14,110 +13,108 @@ export function generateMetadata({ params }: { params: { slug: string } }) {
   return c ? { title: `${c.cardTitle} | Rioga Natayudha`, description: c.cardDescription } : {};
 }
 
-const zone = 'mx-2 border-b border-hair md:mx-[22px]';
-const inner = 'mx-auto w-full max-w-sheet px-5 md:px-10';
-
+// Documentation layout: prose column (max 720px) with a sticky contents list on the right from 1024px.
+// shortcut: the contents list has no active-item state yet; Stage 3 adds it with the full template.
 export default function CaseStudyPage({ params }: { params: { slug: string } }) {
   const c = getCaseStudy(params.slug);
   if (!c) notFound();
   const { next } = getNeighbours(params.slug);
-  const index = caseStudies.findIndex((x) => x.slug === c.slug);
+  const toc = c.sections.map((s, i) => ({ id: `s-${i}`, heading: s.heading }));
 
   return (
-    <>
-      {/* Header */}
-      <section data-sheet="Case study" className={zone}>
-        <div className={`${inner} grid grid-cols-1 gap-12 pb-16 pt-10 lg:grid-cols-12 lg:pb-20`}>
-          <div className="lg:col-span-7">
-            <Link href="/#case-studies" className="draw-link field inline-flex items-center gap-2 !text-ink">
-              <ArrowIcon className="h-3.5 w-3.5 rotate-180" />
-              All case studies
-            </Link>
-            <h1 className="display anim-rise mt-10 text-[clamp(2.1rem,3.7vw,3.5rem)]">{c.title}</h1>
-            <p className="anim-rise mt-6 max-w-[36rem] text-[19px] leading-[1.55] text-graphite [animation-delay:150ms]">{c.subtitle}</p>
-          </div>
-          <figure className="anim-appear [animation-delay:300ms] lg:col-span-5 lg:pt-16">
-            <div className="border border-ink p-2">
-              <img src={c.thumbnail} alt={`Screenshot of ${c.cardTitle}`} className="aspect-[16/10] w-full object-cover object-left-top" />
-            </div>
-            <figcaption className="field mt-3 flex justify-between">
-              <span>Detail {detailLetter(index)}</span>
-              <span>{c.tag}</span>
-            </figcaption>
-          </figure>
+    <article>
+      <header className="container-page pt-section-sm">
+        <Link href="/#work" className="text-sm font-medium text-steel transition-colors duration-150 hover:text-ink">
+          <span aria-hidden>←</span> All case studies
+        </Link>
+        <div className="mt-xxl max-w-prose">
+          <p className="label-upper">{c.tag}</p>
+          <h1 className="mt-sm text-h1 text-ink [text-wrap:balance]">{c.title}</h1>
+          <p className="mt-md text-lead text-slate">{c.subtitle}</p>
         </div>
 
-        {/* Title block: project meta */}
-        <dl className="grid grid-cols-1 gap-px border-t border-ink bg-ink sm:grid-cols-2 lg:grid-cols-3">
+        <dl className="mt-xxl grid gap-lg rounded-lg bg-surface p-xl sm:grid-cols-2 lg:grid-cols-3">
           {c.meta.map((m) => (
-            <div key={m.label} className="bg-paper px-5 py-5 md:px-10">
-              <dt className="field">{m.label}</dt>
-              <dd className="mt-1.5 text-[16px] leading-snug">{m.value}</dd>
+            <div key={m.label}>
+              <dt className="label-upper">{m.label}</dt>
+              <dd className="mt-xxs text-md text-charcoal">
+                {m.label === 'Status' ? <span className="status-chip">{m.value}</span> : m.value}
+              </dd>
             </div>
           ))}
         </dl>
-      </section>
 
-      {/* Body + sticky contents */}
-      <div className={zone}>
-        <div className={`${inner} grid grid-cols-1 gap-12 py-16 lg:grid-cols-12 lg:py-24`}>
-          <aside className="hidden lg:col-span-3 lg:block">
-            <nav aria-label="Contents" className="sticky top-32">
-              <p className="field border-b border-ink pb-3">Contents</p>
-              <ol className="mt-2">
-                {c.sections.map((s, i) => (
-                  <li key={i}>
-                    <a href={`#s-${i}`} className="group grid grid-cols-[2rem_1fr] py-2 text-[14px] leading-snug text-graphite transition-colors hover:text-ink">
-                      <span className="num text-[12px]">{String(i + 1).padStart(2, '0')}</span>
-                      <span className="draw-link justify-self-start">{s.heading}</span>
-                    </a>
-                  </li>
-                ))}
-              </ol>
-            </nav>
-          </aside>
+        <figure className="mt-xxl">
+          <div className="overflow-hidden rounded-lg border border-hairline-soft shadow-figure">
+            <img src={c.thumbnail} alt={c.thumbnailAlt} width={1600} height={1000} className="block h-auto w-full" />
+          </div>
+        </figure>
+      </header>
 
-          <article className="lg:col-span-8 lg:col-start-5">
-            {c.sections.map((s, i) => (
-              <section key={i} id={`s-${i}`} data-sheet={s.heading} className={`scroll-mt-28 ${i > 0 ? 'mt-20 border-t border-hair pt-12' : ''}`}>
-                <h2 className="text-[clamp(1.75rem,2.6vw,2.25rem)] font-semibold leading-[1.1] tracking-[-0.025em] [font-stretch:112%]">{s.heading}</h2>
-                {/^What I.d do differently/i.test(s.heading) ? <RevisionTable blocks={s.blocks} /> : <Blocks blocks={s.blocks} />}
-              </section>
-            ))}
-          </article>
+      <div className="container-page py-section lg:grid lg:grid-cols-[minmax(0,720px)_220px] lg:gap-section lg:py-section-lg">
+        <div className="min-w-0">
+          <details className="mb-xxl rounded-md border border-hairline-soft p-lg lg:hidden">
+            <summary className="cursor-pointer text-sm font-medium text-ink">On this page</summary>
+            <ol className="mt-sm space-y-xxs">
+              {toc.map((t) => (
+                <li key={t.id}>
+                  <a href={`#${t.id}`} className="block py-xxs text-sm text-steel hover:text-ink">
+                    {t.heading}
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </details>
+
+          {c.sections.map((s, i) => (
+            <section key={i} id={`s-${i}`} aria-labelledby={`s-${i}-title`} className={i > 0 ? 'mt-section-sm' : ''}>
+              <h2 id={`s-${i}-title`} className="text-h2 text-ink">
+                {s.heading}
+              </h2>
+              <Blocks blocks={s.blocks} />
+            </section>
+          ))}
         </div>
+
+        <aside className="hidden lg:block">
+          <nav aria-label="On this page" className="sticky top-24">
+            <p className="label-upper">On this page</p>
+            <ol className="mt-sm space-y-xxs border-l border-hairline-soft">
+              {toc.map((t) => (
+                <li key={t.id}>
+                  <a href={`#${t.id}`} className="-ml-px block border-l-2 border-transparent py-xxs pl-md text-sm text-steel transition-colors duration-150 hover:text-ink">
+                    {t.heading}
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+        </aside>
       </div>
 
-      {/* Next case study */}
-      <section data-sheet="Next" className={zone}>
-        <Link href={`/work/${next.slug}`} className={`${inner} group grid grid-cols-1 gap-6 py-16 md:grid-cols-12 md:items-end lg:py-20`}>
-          <div className="md:col-span-8">
-            <p className="text-[clamp(1.9rem,3.6vw,3.25rem)] font-semibold leading-[1.05] tracking-[-0.03em] [font-stretch:112%] [text-wrap:balance]">
-              {next.cardTitle}
-            </p>
-          </div>
-          <span className="inline-flex items-center gap-3 text-[16px] font-semibold md:col-span-4 md:justify-self-end">
-            Next case study
-            <ArrowIcon className="h-5 w-5 transition-transform duration-500 ease-draw group-hover:translate-x-2" />
-          </span>
+      <footer className="container-page pb-section lg:pb-section-lg">
+        <Link href={`/work/${next.slug}`} className="group block rounded-lg border border-hairline p-xl transition-colors duration-150 hover:bg-surface-soft md:p-xxl">
+          <p className="label-upper">Next case study</p>
+          <p className="mt-sm text-h3 text-ink">{next.cardTitle}</p>
+          <p className="mt-xs text-md text-slate">{next.card.problem}</p>
+          <span className="text-link mt-lg inline-block">Read case study</span>
         </Link>
-      </section>
 
-      {/* Contact band */}
-      <section data-sheet="Contact" className="mx-2 bg-ink text-paper md:mx-[22px]">
-        <div className={`${inner} grid grid-cols-1 gap-8 py-20 lg:grid-cols-12 lg:items-end lg:py-24`}>
-          <div className="lg:col-span-8">
-            <h2 className="display text-[clamp(2rem,3.8vw,3.25rem)]">Want the version with the parts I left out?</h2>
-            <p className="mt-5 max-w-[34rem] text-[17px] text-paper/80">
-              Happy to walk through the decisions, the trade-offs, and what I would do differently.
-            </p>
+        <div className="mt-section-sm">
+          <h2 className="text-h2 text-ink">Hiring, or have a process to digitize?</h2>
+          <p className="mt-sm max-w-prose text-md text-slate">
+            Download my CV if you are hiring for a product or analyst role, or get in touch if you have a manual process that needs to become a system.
+          </p>
+          <div className="mt-xl flex flex-wrap gap-sm">
+            <a href={profile.cvPath} download={profile.cvFileName} className="btn-primary">
+              Download CV
+            </a>
+            <Link href="/#contact" className="btn-secondary">
+              Get in touch
+            </Link>
           </div>
-          <Link href="/#contact" className="btn btn-paper lg:col-span-3 lg:col-start-10">
-            Get in touch
-            <ArrowIcon />
-          </Link>
         </div>
-      </section>
-    </>
+      </footer>
+    </article>
   );
 }
