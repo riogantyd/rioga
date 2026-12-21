@@ -14,7 +14,7 @@ export const profile = {
   whatsapp: "6285111360711",
   phoneDisplay: "(+62) 851-1136-0711",
   linkedin: "https://linkedin.com/in/rioganatayudha",
-  cvPath: "/images/CV-Rioga.pdf", // file: public/images/CV-Rioga.pdf
+  cvPath: "/CV-Rioga-Natayudha.pdf", // file: public/CV-Rioga-Natayudha.pdf
   heroPhoto: "/images/rioga.jpg",
 };
 
@@ -25,9 +25,9 @@ export const hero = {
 };
 
 export const stats = [
-  { value: "5", label: "Systems delivered end-to-end" },
-  { value: "12", label: "Largest team led" },
-  { value: "120", label: "Users validated in the field" },
+  { value: "5", label: "Systems built", note: "Across 4 projects" },
+  { value: "12", label: "People in the largest team I led" },
+  { value: "120", label: "Users in field validation" },
 ];
 
 export const about = {
@@ -98,6 +98,8 @@ export const testimonials = {
   heading: "What they say",
   items: [
     {
+      translation:
+        "Very satisfied with the work. The new system has helped make our team up to 50% more efficient. There is less manual work, and the data is more accurate. Fast and communicative. Highly recommended.",
       quote:
         "Sangat puas dengan hasil kerjanya. Sistem baru ini membantu meningkatkan efisiensi tim kami hingga 50%. Proses manual berkurang, dan datanya lebih akurat. Cepat dan komunikatif. Highly recommended.",
       name: "Agung Pramudya",

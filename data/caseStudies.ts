@@ -12,7 +12,7 @@
 //   { type: 'p',     text: '...' }
 //   { type: 'h3',    text: '...' }
 //   { type: 'ul',    items: ['...', '...'] }
-//   { type: 'quote', text: '...', attribution: '...' }
+//   { type: 'quote', text: 'English', original?: 'Indonesian original', attribution: '...' }
 //   { type: 'image', src: '/images/...', alt: '...', caption: '...' }
 // =============================================================
 
@@ -20,7 +20,7 @@ export type Block =
   | { type: "p"; text: string }
   | { type: "h3"; text: string }
   | { type: "ul"; items: string[] }
-  | { type: "quote"; text: string; attribution: string }
+  | { type: "quote"; text: string; original?: string; attribution: string }
   | { type: "image"; src: string; alt: string; caption?: string };
 
 export type CaseStudy = {
@@ -45,10 +45,13 @@ export const caseStudies: CaseStudy[] = [
     subtitle:
       "Replacing Word templates and a paper logbook with one searchable system",
     cardDescription:
-      "Nine paper document workflows and a master data layer, rebuilt as one searchable web system for an oil & gas inspection firm. Includes the two things I recommended not building, and why.",
-    thumbnail: "/images/awp.png",
+      "Nine document workflows moved off Word and a paper archive into one searchable web system for an oil & gas inspection firm. Includes the two things I recommended not building, and why.",
+    thumbnail: "/images/work/adiwarna-pratama/quotations.png",
     meta: [
-      { label: "Role", value: "Sole developer and analyst" },
+      {
+        label: "Role",
+        value: "IT Developer and sole analyst (internship, then freelance)",
+      },
       {
         label: "Client",
         value:
@@ -56,7 +59,8 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         label: "Timeline",
-        value: "Jul 2024 – Jan 2026, across six engagements",
+        value:
+          "Jul 2024 – Jan 2026, across six engagements, plus SOP work in Oct 2026",
       },
       {
         label: "Team",
@@ -66,8 +70,9 @@ export const caseStudies: CaseStudy[] = [
       {
         label: "Outcome",
         value:
-          "Nine document workflows moved off Word and the paper archive into one searchable system",
+          "Nine document workflows moved off Word and the paper archive into one searchable system; up to 50% more efficient, according to the client's Technical Manager",
       },
+      { label: "Status", value: "In daily use" },
     ],
     sections: [
       {
@@ -114,7 +119,7 @@ export const caseStudies: CaseStudy[] = [
         blocks: [
           {
             type: "p",
-            text: "I owned this end to end: requirements, system design, development, deployment, data setup, and user training. There was no other IT person — internal or external.",
+            text: "I owned this end to end: requirements gathered from the QHSE and operations teams, system design, development, deployment, data migration, workstation setup, and user training. There was no other IT person — internal or external.",
           },
           {
             type: "p",
@@ -140,10 +145,10 @@ export const caseStudies: CaseStudy[] = [
             type: "p",
             text: "The single largest change in daily experience wasn\u2019t the forms — it was that finding a past document became a search box instead of a walk to the archive room.",
           },
-          { type: "h3", text: "Rebuilt rather than migrated" },
+          { type: "h3", text: "Took the rollout on myself" },
           {
             type: "p",
-            text: "The existing setup was outdated enough that carrying it forward would have cost more than starting clean. Historical documents stayed in the physical archive; the system began from zero.",
+            text: "I handled deployment, data migration, and workstation setup myself, alongside the build.",
           },
         ],
       },
@@ -185,15 +190,16 @@ export const caseStudies: CaseStudy[] = [
               "Master data — customer, employee, and general equipment records, driving every document above and removing the retyping that made each one slow to produce. The equipment register also replaced the paper logbook.",
               "Management accounts — access control over who can issue and view which documents.",
               "Unified document output — one header and footer standard across all nine document types, replacing layouts that had drifted apart over time.",
+              "Data security SOP and seven quality forms, written in Oct 2026 for the SNI ISO/IEC 17020 accreditation audit.",
             ],
           },
-          // {
-          //   type: "image",
-          //   src: "/images/awp-asis-tobe.svg",
-          //   alt: "As-is and to-be diagram of the work order flow",
-          //   caption:
-          //     "The work order flow before and after: Word, signature, physical archive and logbook, against structured entry and search.",
-          // },
+          {
+            type: "image",
+            src: "/images/work/adiwarna-pratama/quotations.png",
+            alt: "The quotations list: a searchable table with reference, date, customer, PIC and subject columns, and export buttons.",
+            caption:
+              "Every document type gets the same searchable list. Customer and staff names are masked.",
+          },
         ],
       },
       {
@@ -201,18 +207,24 @@ export const caseStudies: CaseStudy[] = [
         blocks: [
           {
             type: "p",
-            text: "Every module built is in active daily use by the Technical Manager and the head-office operational team. Nothing shipped was abandoned — each module was built because someone was already doing that work by hand.",
+            text: "Every module built is in daily use by the QHSE team and the head office. Nothing shipped was abandoned — each module was built because someone was already doing that work by hand.",
+          },
+          {
+            type: "p",
+            text: "The client\u2019s Technical Manager judges that operational work has become up to 50% more efficient since the system went into use. His example is finding a document: it used to mean searching through the files, checking them one by one, and going to the person responsible. That figure is his assessment, not a measurement.",
           },
           {
             type: "quote",
-            text: "Sangat puas dengan hasil kerjanya. Sistem baru ini membantu meningkatkan efisiensi tim kami hingga 50%. Proses manual berkurang, dan datanya lebih akurat. Cepat dan komunikatif.",
+            text: "Very satisfied with the work. The new system has helped make our team up to 50% more efficient. There is less manual work, and the data is more accurate. Fast and communicative.",
+            original:
+              "Sangat puas dengan hasil kerjanya. Sistem baru ini membantu meningkatkan efisiensi tim kami hingga 50%. Proses manual berkurang, dan datanya lebih akurat. Cepat dan komunikatif.",
             attribution:
               "Agung Pramudya — Technical Manager, PT Adiwarna Pratama",
           },
           { type: "h3", text: "What I can\u2019t claim" },
           {
             type: "p",
-            text: "Document volume at AWP is low, so I have no throughput figure to point to. There\u2019s no approval or digital signature flow yet — signatures still happen on paper. Field inspectors and warehouse staff aren\u2019t on the system. Roughly half the company\u2019s document work is still manual, by design rather than oversight.",
+            text: "Document volume at AWP is low, so I have no measured throughput figure of my own; the 50% above is the client\u2019s assessment. There\u2019s no approval or digital signature flow yet — signatures still happen on paper. Field inspectors and warehouse staff aren\u2019t on the system. Roughly half the company\u2019s document work is still manual, by design rather than oversight.",
           },
         ],
       },
@@ -246,7 +258,7 @@ export const caseStudies: CaseStudy[] = [
       "Two national products, one product manager, and a team that had never run Scrum",
     cardDescription:
       "Two national products for the higher education ministry, run in parallel by one product manager across 11 sprints — with a team that had never used Scrum before.",
-    thumbnail: "/images/bkd.png",
+    thumbnail: "/images/work/sister-bkd-cat/bkd-dashboard.png",
     meta: [
       {
         label: "Role",
@@ -266,8 +278,9 @@ export const caseStudies: CaseStudy[] = [
       {
         label: "Outcome",
         value:
-          "BKD delivered complete; CAT delivered 4 of 5 submenus. ~400 backlog items across 11 sprints",
+          "~400 backlog items across 11 sprints; CAT built 4 of 5 submenus",
       },
+      { label: "Status", value: "BKD in use; SISTER-CAT reached staging" },
     ],
     sections: [
       {
@@ -333,7 +346,7 @@ export const caseStudies: CaseStudy[] = [
           },
           {
             type: "p",
-            text: "The team finished more than 70% of the sprint-one backlog — well above what I\u2019d planned for. More usefully, from sprint two onward they were stable, and I never had to re-explain the process.",
+            text: "The team finished more than 70% of the sprint-one backlog — well above what I\u2019d planned for.",
           },
           {
             type: "h3",
@@ -341,7 +354,7 @@ export const caseStudies: CaseStudy[] = [
           },
           {
             type: "p",
-            text: "Every user story carried explicit acceptance criteria and a specific definition of done. The effect showed up hardest in QA: testers could tell whether a feature met its requirement without going back to developers for clarification, and rework caused by ambiguous specs dropped sharply. It was the cheapest quality intervention available.",
+            text: "Every user story carried explicit acceptance criteria and a specific definition of done. The effect showed up hardest in QA: testers could check a feature against its written requirement instead of going back to developers for clarification. It was the cheapest quality intervention available.",
           },
           {
             type: "h3",
@@ -360,7 +373,7 @@ export const caseStudies: CaseStudy[] = [
       {
         heading: "What shipped",
         blocks: [
-          { type: "h3", text: "BKD Dashboard — delivered complete" },
+          { type: "h3", text: "BKD Dashboard — in use" },
           {
             type: "ul",
             items: [
@@ -371,7 +384,7 @@ export const caseStudies: CaseStudy[] = [
               "User Acceptance Testing run before rollout; dummy data replaced with production data in the final sprint",
             ],
           },
-          { type: "h3", text: "CAT — 4 of 5 submenus delivered" },
+          { type: "h3", text: "SISTER-CAT — 4 of 5 submenus built, reached staging" },
           {
             type: "ul",
             items: [
@@ -390,12 +403,12 @@ export const caseStudies: CaseStudy[] = [
         blocks: [
           {
             type: "p",
-            text: "The BKD Dashboard shipped complete and went to staging after final revisions and handover to stakeholders. Ministry staff gained the breakdowns the service had been missing: workload reporting by province, by institution type, by accreditation, and by lecturer generation — which makes questions like academic workforce regeneration answerable from the dashboard rather than from a manual data pull.",
+            text: "The BKD Dashboard is in use, after final revisions and handover to stakeholders. SISTER-CAT reached staging. Ministry staff gained the breakdowns the service had been missing: workload reporting by province, by institution type, by accreditation, and by lecturer generation — which makes questions like academic workforce regeneration answerable from the dashboard rather than from a manual data pull.",
           },
           { type: "h3", text: "What I didn\u2019t finish" },
           {
             type: "p",
-            text: "CAT\u2019s exam session module — the piece that actually runs a live exam — was designed but not built. We ran out of time and people. I handed over the outstanding Jira stories, tasks and bugs to the next batch along with a written recommendation on sequencing. I also don\u2019t know the current status of either product; I handed both over at the end of the internship, and what happened after that isn\u2019t mine to claim.",
+            text: "CAT\u2019s exam session module — the piece that actually runs a live exam — was designed but not built. We ran out of time and people. I handed over the outstanding Jira stories, tasks and bugs to the next batch along with a written recommendation on sequencing.",
           },
         ],
       },
@@ -435,13 +448,13 @@ export const caseStudies: CaseStudy[] = [
     subtitle:
       "A daily mood check-in that gives counselors early signal, instead of a reporting form nobody fills in",
     cardDescription:
-      "Six roles, 30+ features, built in 2.5 months and validated with 120 students and teachers. The core design argument was whether the system should decide which child is at risk.",
-    thumbnail: "/images/appiks.png",
+      "Six roles, 30+ features: two and a half months of building, then field validation with 120 users at 6 senior high schools. The core design argument was whether the system should decide which child is at risk.",
+    thumbnail: "/images/work/appiks/mood-check-in.png",
     meta: [
       {
         label: "Role",
         value:
-          "Product Owner — requirements, backlog, roadmap, delivery, field validation",
+          "Product Owner (freelance) — backlog, roadmap, delivery, field validation; the researcher set product direction",
       },
       {
         label: "Client",
@@ -450,15 +463,17 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         label: "Timeline",
-        value: "Aug – Nov 2025 (2.5 months to full delivery)",
+        value:
+          "Aug – Nov 2025: 2.5 months of building, then field validation and copyright registration",
       },
       { label: "Team", value: "4 — backend, frontend, UI/UX, scrum master" },
       { label: "Scope", value: "6 user roles, 30+ features" },
       {
         label: "Outcome",
         value:
-          "Validated with 120 users across 6 schools at 4.1–4.3/5.0; copyright registered",
+          "Validated with 120 users across 6 senior high schools at 4.1–4.3 out of 5.0; copyright registered",
       },
+      { label: "Status", value: "Validated, not deployed" },
     ],
     sections: [
       {
@@ -537,7 +552,7 @@ export const caseStudies: CaseStudy[] = [
           },
           {
             type: "p",
-            text: "What we shipped instead: if the student says they\u2019re not okay today, they\u2019re treated as not okay today. No threshold, no waiting period.",
+            text: "What we built instead: if the student says they\u2019re not okay today, they\u2019re treated as not okay today. No threshold, no waiting period.",
           },
           {
             type: "p",
@@ -547,13 +562,6 @@ export const caseStudies: CaseStudy[] = [
             type: "p",
             text: "The result is a system that reacts fast, records everything, and decides nothing. Judgment stayed with the counselor; agency stayed with the student.",
           },
-          // {
-          //   type: "image",
-          //   src: "/images/appiks-rules-before-after.svg",
-          //   alt: "The counter-based first design next to the immediate-response final design",
-          //   caption:
-          //     "First design, left: mood counters and a threshold of five. Final design, right: immediate routing, with logging and self-paced gates.",
-          // },
         ],
       },
       {
@@ -576,13 +584,6 @@ export const caseStudies: CaseStudy[] = [
             type: "p",
             text: "Who can see a student\u2019s emotional data was a design constraint, not an afterthought. Students see their own history. Homeroom teachers and counselors each see mood patterns for their own students only. The principal — the most senior person in the building — deliberately sees the least detail: aggregate summaries, no individual records. Administrative staff see account data with no mood or counseling content. Emotional records stay with the two people whose job is to act on them.",
           },
-          // {
-          //   type: "image",
-          //   src: "/images/appiks-role-flows.svg",
-          //   alt: "Business process diagrams for each of the six user roles",
-          //   caption:
-          //     "Business process flows per role — student, homeroom teacher, counselor, administration, principal, super admin.",
-          // },
           { type: "h3", text: "Design system" },
           {
             type: "p",
@@ -595,7 +596,7 @@ export const caseStudies: CaseStudy[] = [
         blocks: [
           {
             type: "p",
-            text: "Sole product owner. I ran requirements with the researcher, translated her research model into a product backlog and delivery roadmap covering six user roles, and drove delivery with a four-person team to a complete platform in two and a half months. She owned the decisions; my job was to bring her the options and the consequences. The rule-based approach was where that mattered most. I also facilitated the intellectual property registration end to end.",
+            text: "Product owner on a four-person team. I held the backlog, the roadmap, delivery, and field validation; the researcher set the product direction. I ran requirements with her, translated her research model into a backlog and roadmap covering six user roles, and drove delivery to a complete platform in two and a half months of building, followed by field validation. On direction, my job was to bring her the options and the consequences, and the rule-based approach was where that mattered most. I also handled the copyright registration end to end.",
           },
           { type: "h3", text: "One honest limitation in how I worked" },
           {
@@ -621,9 +622,11 @@ export const caseStudies: CaseStudy[] = [
           },
           {
             type: "quote",
-            text: "APPIKS (Aplikasi Pencegahan dan Penanganan Intoleransi dan Kekerasan pada Siswa) menjadi satu layer dalam layanan PPKS, di mana teknologi adalah keniscayaan yang paling relevan sebagai jembatan komunikasi antara siswa dengan guru.",
+            text: "APPIKS (an application for preventing and handling intolerance and violence among students) has become one layer of PPKS services, where technology is the most relevant necessity as a bridge for communication between students and teachers.",
+            original:
+              "APPIKS (Aplikasi Pencegahan dan Penanganan Intoleransi dan Kekerasan pada Siswa) menjadi satu layer dalam layanan PPKS, di mana teknologi adalah keniscayaan yang paling relevan sebagai jembatan komunikasi antara siswa dengan guru.",
             attribution:
-              "Arifah Suryaningsih — Peneliti Manajemen Pendidikan, Universitas Negeri Yogyakarta; Wakil Kepala Sekolah Bidang Kurikulum, SMKN 2 Sewon",
+              "Arifah Suryaningsih — education management researcher, Universitas Negeri Yogyakarta; Vice Principal for Curriculum, SMKN 2 Sewon",
           },
         ],
       },
@@ -638,7 +641,6 @@ export const caseStudies: CaseStudy[] = [
             type: "ul",
             items: [
               "Anonymous reporting — the direct, anonymous incident report channel is designed but not built. It\u2019s the intended complement to mood tracking, not a replacement for it.",
-              "Pilot school — commercial pilot negotiations are underway.",
               "Data retention and ownership — being defined before any live deployment.",
             ],
           },
@@ -669,30 +671,35 @@ export const caseStudies: CaseStudy[] = [
     slug: "accounting-worksheet",
     tag: "Process Digitalization",
     cardTitle: "Accounting Worksheet System",
-    title: "Cutting a 39-Step Lookup Down to One Click",
+    title:
+      "One Query Instead of a Seven-Step Lookup Repeated for Every Transaction",
     subtitle:
       "Building an internal worksheet system for a tax and accounting consultancy",
     cardDescription:
       "A seven-step lookup, repeated once per transaction, replaced by a single query returning all of them at once. Twelve modules, seven people, fully remote.",
-    thumbnail: "/images/acc.png",
+    thumbnail: "/images/work/accounting-worksheet/dashboard.png",
     meta: [
       {
         label: "Role",
         value:
-          "Project Manager — requirements, backlog, delivery, stakeholder management",
+          "Project Manager (freelance) — requirements, backlog, delivery, stakeholder management",
       },
       {
         label: "Client",
-        value: "A Jakarta accounting and tax consultancy (~10 consultants)",
+        value: "A Jakarta accounting and finance consultancy (~10 consultants)",
       },
-      { label: "Timeline", value: "Jan – Jul 2025 (5 months of delivery)" },
+      {
+        label: "Timeline",
+        value: "Jan – Jul 2025: 7-month engagement, 5 months of delivery",
+      },
       {
         label: "Team",
         value:
           "7, fully remote — system analyst, database engineer, UI/UX, QA, 3 fullstack",
       },
       { label: "Tools", value: "Jira, two-week sprints" },
-      { label: "Outcome", value: "12 modules delivered and accepted at UAT" },
+      { label: "Outcome", value: "12 modules accepted at the client's UAT" },
+      { label: "Status", value: "Accepted at UAT; training and rollout out of scope" },
     ],
     sections: [
       {
@@ -751,7 +758,7 @@ export const caseStudies: CaseStudy[] = [
           },
           {
             type: "p",
-            text: "It cost hours that looked like they weren\u2019t producing anything. It meant almost no rework from misunderstood requirements across five months — and it\u2019s still how I work.",
+            text: "It cost hours that looked like they weren\u2019t producing anything. It meant almost no rework from misunderstood requirements across five months of delivery — and it\u2019s still how I work.",
           },
           { type: "h3", text: "On prioritization" },
           {
@@ -774,7 +781,14 @@ export const caseStudies: CaseStudy[] = [
           },
           {
             type: "p",
-            text: "Journal tracking was the one that mattered. The seven-step lookup, repeated once per transaction, became a single click that returned all 39 transactions at once. Same output, same accuracy, none of the repetition. It was the module the principal responded to most strongly at UAT.",
+            text: "Journal tracking was the one that mattered. The seven-step lookup, repeated once per transaction, became one query that shows every transaction behind the account at once: for an account with 39 transactions, one step instead of 39 runs of seven. Same output, none of the repetition. It was the module the principal responded to most strongly at UAT.",
+          },
+          {
+            type: "image",
+            src: "/images/work/accounting-worksheet/dashboard.png",
+            alt: "The consultant dashboard: a searchable grid of client project folders, with navigation for notifications, profile and access control.",
+            caption:
+              "The consultant dashboard, with one folder per client project. Client logos are masked.",
           },
         ],
       },
