@@ -1,257 +1,403 @@
 ---
-name: Rioga Natayudha Portfolio
-description: A portfolio set as engineering drawing sheets, framed, zoned and signed off in title blocks.
+version: alpha
+name: Rioga-portfolio
+description: Calm, readable portfolio for a product manager and IT business analyst. White canvas, near-black ink, one mint accent used sparingly, Inter for all prose, Geist Mono only for short metadata. A marketing-style home page with generous whitespace and documentation-style case studies (prose column plus a right-hand table of contents). Readability beats decoration everywhere.
+
 colors:
-  paper: "#F3F4F1"
-  sheet: "#FAFAF8"
-  ink: "#14213D"
-  ink-700: "#22335A"
-  graphite: "#525B6B"
-  hair: "#C9CDD3"
-  redline: "#C23A2B"
+  primary: "#0a0a0a"
+  on-primary: "#ffffff"
+  accent: "#00d4a4"
+  accent-text: "#00785c"
+  accent-soft: "#e6fbf5"
+  canvas: "#ffffff"
+  surface: "#f7f7f7"
+  surface-soft: "#fafafa"
+  hairline: "#e5e5e5"
+  hairline-soft: "#ededed"
+  ink: "#0a0a0a"
+  charcoal: "#1c1c1e"
+  slate: "#3a3a3c"
+  steel: "#5a5a5c"
+  stone: "#888888"
+  on-dark: "#ffffff"
+  error: "#c0392b"
+
 typography:
   display:
-    fontFamily: "Archivo, system-ui, sans-serif"
-    fontSize: "clamp(2.4rem, 4.6vw, 4rem)"
+    fontFamily: Inter
+    fontSize: 56px
     fontWeight: 600
-    lineHeight: 1.02
-    letterSpacing: "-0.035em"
-    fontVariation: "'wdth' 112"
-  headline:
-    fontFamily: "Archivo, system-ui, sans-serif"
-    fontSize: "clamp(1.75rem, 2.6vw, 2.25rem)"
+    lineHeight: 1.10
+    letterSpacing: -1.5px
+  heading-1:
+    fontFamily: Inter
+    fontSize: 40px
     fontWeight: 600
-    lineHeight: 1.1
-    letterSpacing: "-0.025em"
-    fontVariation: "'wdth' 112"
-  title:
-    fontFamily: "Archivo, system-ui, sans-serif"
-    fontSize: "24px"
+    lineHeight: 1.15
+    letterSpacing: -1px
+  heading-2:
+    fontFamily: Inter
+    fontSize: 28px
     fontWeight: 600
     lineHeight: 1.25
-    letterSpacing: "-0.02em"
-    fontVariation: "'wdth' 112"
-  body:
-    fontFamily: "Archivo, system-ui, sans-serif"
-    fontSize: "17px"
-    fontWeight: 400
-    lineHeight: 1.6
-  lede:
-    fontFamily: "Archivo, system-ui, sans-serif"
-    fontSize: "18px"
-    fontWeight: 400
-    lineHeight: 1.6
-  label:
-    fontFamily: "Archivo, system-ui, sans-serif"
-    fontSize: "12px"
-    fontWeight: 500
-    lineHeight: 1.4
-    letterSpacing: "0.1em"
-    fontVariation: "'wdth' 75"
-  numeral:
-    fontFamily: "Archivo, system-ui, sans-serif"
-    fontSize: "clamp(2rem, 3.4vw, 3rem)"
+    letterSpacing: -0.5px
+  heading-3:
+    fontFamily: Inter
+    fontSize: 22px
     fontWeight: 600
-    lineHeight: 1
-    letterSpacing: "-0.03em"
-    fontFeature: "'tnum' 1"
-    fontVariation: "'wdth' 112"
-rounded:
-  none: "0px"
-  marker: "9999px"
-spacing:
-  sheet-margin-mobile: "8px"
-  sheet-margin: "22px"
-  gutter-mobile: "20px"
-  gutter: "40px"
-  section-mobile: "80px"
-  section: "112px"
-  cell: "20px"
-components:
-  button-solid:
-    backgroundColor: "{colors.ink}"
-    textColor: "{colors.paper}"
-    rounded: "{rounded.none}"
-    padding: "14px 20px"
-  button-solid-hover:
-    backgroundColor: "{colors.ink-700}"
-    textColor: "{colors.paper}"
-  button-line:
-    backgroundColor: "transparent"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.none}"
-    padding: "14px 20px"
-  button-line-hover:
-    backgroundColor: "{colors.ink}"
-    textColor: "{colors.paper}"
-  button-paper:
-    backgroundColor: "{colors.paper}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.none}"
-    padding: "14px 20px"
-  button-paper-hover:
-    backgroundColor: "#FFFFFF"
-    textColor: "{colors.ink}"
-  input-underline:
-    backgroundColor: "transparent"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.none}"
-    padding: "10px 0"
-  redline-marker:
-    backgroundColor: "{colors.paper}"
-    textColor: "{colors.redline}"
-    rounded: "{rounded.marker}"
-    size: "28px"
-  title-block-cell:
-    backgroundColor: "{colors.paper}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.none}"
-    padding: "20px 40px"
-  form-panel:
-    backgroundColor: "{colors.sheet}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.none}"
-    padding: "40px"
----
+    lineHeight: 1.30
+  heading-4:
+    fontFamily: Inter
+    fontSize: 18px
+    fontWeight: 600
+    lineHeight: 1.40
+  lead:
+    fontFamily: Inter
+    fontSize: 20px
+    fontWeight: 400
+    lineHeight: 1.55
+  body-prose:
+    fontFamily: Inter
+    fontSize: 18px
+    fontWeight: 400
+    lineHeight: 1.70
+  body-md:
+    fontFamily: Inter
+    fontSize: 16px
+    fontWeight: 400
+    lineHeight: 1.60
+  body-md-medium:
+    fontFamily: Inter
+    fontSize: 16px
+    fontWeight: 500
+    lineHeight: 1.60
+  body-sm:
+    fontFamily: Inter
+    fontSize: 14px
+    fontWeight: 400
+    lineHeight: 1.55
+  body-sm-medium:
+    fontFamily: Inter
+    fontSize: 14px
+    fontWeight: 500
+    lineHeight: 1.55
+  caption:
+    fontFamily: Inter
+    fontSize: 14px
+    fontWeight: 400
+    lineHeight: 1.45
+  label-upper:
+    fontFamily: Inter
+    fontSize: 12px
+    fontWeight: 600
+    lineHeight: 1.40
+    letterSpacing: 0.6px
+  stat-number:
+    fontFamily: Inter
+    fontSize: 44px
+    fontWeight: 600
+    lineHeight: 1.00
+    letterSpacing: -1px
+  button-md:
+    fontFamily: Inter
+    fontSize: 15px
+    fontWeight: 500
+    lineHeight: 1.30
+  meta-mono:
+    fontFamily: Geist Mono
+    fontSize: 13px
+    fontWeight: 400
+    lineHeight: 1.40
 
-# Design System: Rioga Natayudha Portfolio
+rounded:
+  xs: 4px
+  sm: 6px
+  md: 8px
+  lg: 12px
+  full: 9999px
+
+spacing:
+  xxs: 4px
+  xs: 8px
+  sm: 12px
+  md: 16px
+  lg: 20px
+  xl: 24px
+  xxl: 32px
+  xxxl: 40px
+  section-sm: 48px
+  section: 64px
+  section-lg: 96px
+
+components:
+  button-primary:
+    backgroundColor: "{colors.primary}"
+    textColor: "{colors.on-primary}"
+    typography: "{typography.button-md}"
+    rounded: "{rounded.full}"
+    padding: "12px 22px"
+  button-secondary:
+    backgroundColor: "transparent"
+    textColor: "{colors.ink}"
+    typography: "{typography.button-md}"
+    rounded: "{rounded.full}"
+    padding: "12px 22px"
+    border: "1px solid {colors.hairline}"
+  text-link:
+    backgroundColor: "transparent"
+    textColor: "{colors.accent-text}"
+    typography: "{typography.body-md-medium}"
+  nav-bar:
+    backgroundColor: "{colors.canvas}"
+    textColor: "{colors.steel}"
+    typography: "{typography.body-sm-medium}"
+    height: 64px
+    border: "0 0 1px {colors.hairline-soft} solid"
+  stat-tile:
+    backgroundColor: "{colors.canvas}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.lg}"
+    padding: "{spacing.xl}"
+    border: "1px solid {colors.hairline}"
+  project-card:
+    backgroundColor: "{colors.canvas}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.lg}"
+    padding: "0"
+    border: "1px solid {colors.hairline}"
+  audience-card:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.lg}"
+    padding: "{spacing.xxl}"
+  case-summary:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.charcoal}"
+    typography: "{typography.body-md}"
+    rounded: "{rounded.lg}"
+    padding: "{spacing.xl}"
+  metric-row-item:
+    backgroundColor: "transparent"
+    textColor: "{colors.ink}"
+    padding: "{spacing.md} 0"
+    border: "0 0 0 2px {colors.accent} solid"
+  figure-frame:
+    backgroundColor: "{colors.canvas}"
+    rounded: "{rounded.lg}"
+    padding: "0"
+    border: "1px solid {colors.hairline-soft}"
+    shadow: "rgba(0, 0, 0, 0.08) 0px 12px 32px -8px"
+  figure-caption:
+    backgroundColor: "transparent"
+    textColor: "{colors.steel}"
+    typography: "{typography.caption}"
+    padding: "{spacing.xs} 0 0"
+  diagram-panel:
+    backgroundColor: "{colors.surface-soft}"
+    rounded: "{rounded.lg}"
+    padding: "{spacing.xl}"
+    border: "1px solid {colors.hairline}"
+  story-card:
+    backgroundColor: "{colors.canvas}"
+    textColor: "{colors.charcoal}"
+    typography: "{typography.body-md}"
+    rounded: "{rounded.lg}"
+    padding: "{spacing.xl}"
+    border: "1px solid {colors.hairline}"
+  quote-card:
+    backgroundColor: "{colors.canvas}"
+    textColor: "{colors.ink}"
+    typography: "{typography.lead}"
+    rounded: "{rounded.lg}"
+    padding: "{spacing.xxl}"
+    border: "1px solid {colors.hairline}"
+  tag-chip:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.steel}"
+    typography: "{typography.meta-mono}"
+    rounded: "{rounded.sm}"
+    padding: "2px 8px"
+  status-chip:
+    backgroundColor: "{colors.accent-soft}"
+    textColor: "{colors.accent-text}"
+    typography: "{typography.body-sm-medium}"
+    rounded: "{rounded.full}"
+    padding: "2px 10px"
+  details-item:
+    backgroundColor: "{colors.canvas}"
+    rounded: "{rounded.md}"
+    padding: "{spacing.lg}"
+    border: "1px solid {colors.hairline-soft}"
+  data-table:
+    backgroundColor: "{colors.canvas}"
+    textColor: "{colors.ink}"
+    typography: "{typography.body-sm}"
+    rounded: "{rounded.md}"
+    border: "1px solid {colors.hairline}"
+  toc-item:
+    backgroundColor: "transparent"
+    textColor: "{colors.steel}"
+    typography: "{typography.body-sm}"
+    padding: "{spacing.xxs} 0"
+  toc-item-active:
+    backgroundColor: "transparent"
+    textColor: "{colors.ink}"
+    typography: "{typography.body-sm-medium}"
+    border: "0 0 0 2px {colors.accent} solid"
+  text-input:
+    backgroundColor: "{colors.canvas}"
+    textColor: "{colors.ink}"
+    typography: "{typography.body-md}"
+    rounded: "{rounded.md}"
+    padding: "{spacing.sm} {spacing.md}"
+    border: "1px solid {colors.hairline}"
+    height: 44px
+  footer-region:
+    backgroundColor: "{colors.canvas}"
+    textColor: "{colors.steel}"
+    typography: "{typography.body-sm}"
+    padding: "{spacing.section-sm} {spacing.xl}"
+    border: "1px 0 0 0 {colors.hairline} solid"
+---
 
 ## Overview
 
-**Creative North Star: "The Drawing Sheet"**
+A portfolio that reads like good documentation: quiet, white, and easy to scan. The home page uses generous whitespace so a recruiter or client understands who Rioga is, what he does, and the proof behind it within 30 seconds. Case studies switch to a documentation layout: one comfortable prose column with a sticky table of contents on the right, so long stories stay easy to read and easy to skim.
 
-Every page is an engineering drawing sheet. The viewport is inset by a paper margin and bounded by a one-pixel ink frame, with zone letters (A to F) along the top edge and row numbers (1 to 4) down the left on desktop. Content sits inside that frame as zones of the sheet; facts are filed in title blocks set as ruled tables; images are numbered details; corrections and emphasis arrive as redline. The register is calm, precise and premium: drafting paper, Prussian ink, a single red pen.
+There is one accent color, a mint green. It marks small moments only: the active table-of-contents item, the line beside a key metric, a status chip. Everything else is black, white, and grays. Black pill buttons carry the main actions.
 
-Density is moderate and ruled rather than boxed. Structure comes from lines, not fills: ink rules separate primary divisions, hairline gray rules separate rows within them, and almost nothing has a background of its own. One inverted ink zone per page carries the call to action. The page is deliberately still at rest; life comes from the load-draw of the frame and from hovers that draw lines and fills in from the left, "drawn like a pen stroke".
+**Key characteristics**
+- White canvas, near-black ink, light gray surfaces, 1px hairline borders, almost no shadows.
+- One accent (`{colors.accent}`) used for marks and lines, never for text. Accent-colored text uses `{colors.accent-text}`, which passes WCAG AA on white.
+- Inter for all prose and headings; Geist Mono only for short metadata (tool chips, dates in meta rows).
+- Two page types: marketing-style home, documentation-style case study.
+- Real screenshots and redrawn diagrams are the main visuals. No stock illustrations, no decorative drawings.
 
-The system refuses the centred-name-plus-photo hero and the row of equal rounded cards. Lists of work, services and steps are set as drawing tables, parts lists and general notes instead.
-
-**Key Characteristics:**
-- Hairline sheet frame with zone markers, inset 8px on phones and 22px from md up.
-- One variable family (Archivo) in two width voices: expanded for display, condensed caps for data labels.
-- Ruled tables and title blocks instead of cards.
-- Square corners everywhere; only redline markers are round.
-- Redline red reserved for callouts, annotations, focus and error state.
-- Motion drawn like a pen stroke: from the left, one easing, CSS only, fully off under reduced motion.
+Credit: tokens and component language are adapted from the Mintlify-inspired DESIGN.md in VoltAgent/awesome-design-md (MIT License). This site is not affiliated with Mintlify and must not use its name, logo, wordmark, illustrations, or customer logos.
 
 ## Colors
 
-A cool, nearly monochrome drafting palette: paper and Prussian ink carry everything, with one red pen for annotation.
+### Accent
+- **Accent** (`{colors.accent}`): marks only. Active TOC indicator, the left line on metric items, focus ring halo on dark surfaces, small dots. Contrast on white is about 1.9:1, so it must never carry text or be the only signal of state.
+- **Accent text** (`{colors.accent-text}`): the only green allowed for text, such as inline links and status chip labels. About 5.5:1 on white.
+- **Accent soft** (`{colors.accent-soft}`): background of status chips and a highlighted summary row.
 
-### Primary
-- **Prussian Ink** (ink): all type, frame lines, primary rules, solid buttons, the selection highlight and the one inverted zone per page. It is the drawing itself.
-- **Ink Wash** (ink-700): hover fill of the solid button only.
+### Surfaces
+- **Canvas** (`{colors.canvas}`): page background and cards.
+- **Surface** (`{colors.surface}`): case summary box, audience cards, tag chips.
+- **Surface soft** (`{colors.surface-soft}`): diagram panels and alternating sections.
+- **Hairline** and **Hairline soft**: 1px borders and dividers.
 
-### Tertiary
-- **Redline Red** (redline): callouts and annotations. The Detail A circle marker and its leader line, the ellipse around the Adopt step and its rule and note, the revision letters in the revision table, the focus ring (2px outline, 3px offset), the focused input underline, and the form error message.
-
-### Neutral
-- **Drafting Paper** (paper): page ground, sheet margin, title-block cells, text on ink.
-- **Sheet White** (sheet): the one raised plane, the message form panel and thumbnail wells.
-- **Graphite** (graphite): secondary text, ledes, body in lists and tables, field labels and row numerals.
-- **Hairline Gray** (hair): secondary rules between rows, section bottoms, zone-marker dividers.
-
-### Named Rules
-**The Red Pen Rule.** Redline red marks a callout, an annotation, focus or an error, and nothing else. It never sets body text, a heading, a fill or decoration. If it is not something a checker would circle, it is ink.
-
-**The Two-Rule Rule.** Ink rules (1px ink) open and close a structure (title block edges, table heads, list tops); hairline rules (1px hair) divide rows inside it. Don't use a third weight or a gray fill to separate content.
+### Text
+- **Ink** (`{colors.ink}`): headings, primary labels, button text on light.
+- **Charcoal** (`{colors.charcoal}`): body prose.
+- **Slate** (`{colors.slate}`): secondary text.
+- **Steel** (`{colors.steel}`): captions, meta rows, nav links, footer. The lightest color allowed for any text (about 6.9:1 on white).
+- **Stone** (`{colors.stone}`): borders of disabled controls and decorative icons only, never text.
 
 ## Typography
 
-**Display Font:** Archivo variable, width 112% (with system-ui, sans-serif)
-**Body Font:** Archivo variable, normal width (with system-ui, sans-serif)
-**Label Font:** Archivo variable, width 75%, uppercase
+- **Inter** for everything. Fallbacks: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif.
+- **Geist Mono** for tool chips (Jira, Laravel) and compact meta values. Fallbacks: "SF Mono", Menlo, Consolas, monospace. Never for sentences.
+- Case-study prose uses `{typography.body-prose}` (18px, line-height 1.7) inside a column of 640–720px, which keeps lines at roughly 65–75 characters.
+- UI text uses `{typography.body-md}` (16px). Nothing below 14px except `{typography.label-upper}` section labels.
+- No italics for emphasis; use weight 500/600.
 
-**Character:** One family on its width axis does the work of a pairing: the expanded cut reads like stencilled sheet titles, the condensed caps like lettering in a title-block cell. Numerals are tabular so counts sit in fixed positions.
+| Token | Size | Use |
+|---|---|---|
+| `display` | 56px | Home hero headline only |
+| `heading-1` | 40px | Case-study title |
+| `heading-2` | 28px | Section titles |
+| `heading-3` | 22px | Card titles, subsections |
+| `heading-4` | 18px | Small headings, summary labels |
+| `lead` | 20px | Hero subtitle, case-study standfirst, quotes |
+| `body-prose` | 18px | Case-study body |
+| `body-md` | 16px | UI text, cards, forms |
+| `body-sm` | 14px | Meta rows, TOC, tables |
+| `label-upper` | 12px | Small uppercase section labels |
+| `stat-number` | 44px | Numbers in stat tiles and metric rows |
 
-### Hierarchy
-- **Display** (600, 2.2rem to 4.6rem by clamp, line-height 1.02, -0.035em, balanced wrap): one per section, the section heading. Hero headline tops out at 4.6rem in three lines at desktop.
-- **Headline** (600, 1.75rem to 2.25rem, 1.1, -0.025em, expanded): case study section headings, case-row titles, the next-study link.
-- **Title** (600, 24 to 26px, expanded): service items and process steps. Revision-table changes and article h3s use a slightly less expanded 108% at 18 to 21px.
-- **Body** (400, 17px, 1.6): default. Long-form case study paragraphs set at 18px / 1.65 within a 68ch measure.
-- **Lede** (400, 18px, 1.6, graphite): the paragraph next to a section heading.
-- **Label** (500, 12px, 0.1em, uppercase, condensed, graphite): data labels only.
-- **Numeral** (600, 2rem to 3rem, tabular, expanded): title-block stats, zero-padded ("05", "120"). Small row numerals (13 to 15px, graphite) index list and table rows.
-
-### Named Rules
-**The Data Label Rule.** Condensed caps labels name data: title-block cells, figcaptions, table and list headers, form fields, the sheet index and zone markers. They never sit above a heading as an eyebrow or kicker.
-
-**The Width Axis Rule.** Hierarchy is set with width and size, not with extra families. Expanded for headings, normal for reading, condensed for labels.
+Responsive sizes: `display` 56 → 44 (tablet) → 36 (mobile); `heading-1` 40 → 32 → 28; `body-prose` stays 18px, drops to 17px below 480px.
 
 ## Layout
 
-The sheet is a fixed frame: an 8px paper margin on phones, 22px from md, a 1px ink line inside it, zone markers sitting in the margin on desktop. Sections are full-width zones inside that margin, each closed by a hairline bottom rule, with content in a 1320px max-width container, 20px side padding on phones and 40px from md. Vertical rhythm is 80px per section on phones and 112px from md.
+- Base unit 4px; use spacing tokens only.
+- Home: max width 1120px, 24px side padding on mobile, 32px on desktop. Sections separated by `{spacing.section-lg}` on desktop and `{spacing.section}` on mobile.
+- Case study, desktop (≥1024px): prose column max 720px plus a sticky TOC column of about 220px on the right, 64px gap. Below 1024px the TOC becomes a collapsible "On this page" block under the title.
+- Grids: stat tiles 3-up → 1-up on mobile; project cards 2-up → 1-up; audience cards 2-up → 1-up.
+- Every image and diagram fits its column; tables scroll horizontally inside their own container, never the page.
 
-Every section uses one 12-column grid at lg. Headings take 5 to 8 columns on the left; ledes and secondary content start at column 7 or 8 so heading and lede sit side by side, bottom-aligned. Below lg everything stacks to one column. Title blocks are grid rows of ruled cells: on the hero, name and role take 4 columns, three stats take 2 each, CTAs take the last 2; on phones the name cell spans the width and stats share a three-column row. Reading text holds to a 68ch measure. A sticky contents list occupies 3 columns beside the case study article at lg.
+## Elevation
 
-A fixed sheet index in the frame's bottom-right corner names the section in view ("Sheet 03/08", a hairline, then the section name), hidden on the first sheet, which carries its own title block.
-
-## Elevation & Depth
-
-Flat. There are no shadows anywhere. Depth is drawn, not lit: the one-pixel frame, ink and hairline rules, a single sheet-white plane for the message form, and a single inverted ink zone per page. Images sit in a 1px ink frame with 8px of paper inside it, registered like a detail on the sheet.
-
-### Named Rules
-**The Drawn Depth Rule.** Separate planes with a line or a tonal step between paper, sheet white and ink. Never with a shadow, blur or gradient.
+Flat by default with hairline borders. The only shadow is on `figure-frame`, so screenshots look like real product windows. No hover lifts or glows.
 
 ## Shapes
 
-Square corners (0px) on every button, input, frame, panel, image and table. The only round forms are redline annotations: the 28px circle markers with a 1px redline stroke (Detail A, revision letters) and the hand-drawn ellipse around the Adopt step. Icons are 1.6px stroke line drawings with square caps and mitred joins. Lines are always 1px; emphasis comes from colour (ink versus hair), never thickness.
+- Cards, figures, panels: `{rounded.lg}` (12px).
+- Inputs, tables, details items: `{rounded.md}` (8px).
+- Chips: `{rounded.sm}` (6px) for tags, `{rounded.full}` for status chips.
+- All buttons are pills (`{rounded.full}`).
 
 ## Components
 
-### Buttons
-One family, drafted and quiet; the hover fills it in like a pen stroke.
-- **Shape:** square corners (0px), 1px ink border, label left and arrow right with 24px between, 15px semibold, padding 14px by 20px.
-- **Solid:** ink ground, paper text. Primary action per zone.
-- **Line:** transparent ground, ink text and border. Secondary action next to a solid button, and the CV download.
-- **Paper:** paper ground and border, ink text. Only on the inverted ink zone.
-- **Hover / Focus:** a fill wipes in from the left over 0.5s on the draw easing (ink wash on solid, ink on line with text turning paper, white on paper) and the arrow slides 4px right. Active nudges down 1px. Focus also shows the redline ring.
-- **Disabled:** 40% opacity, no fill wipe.
-
-### Links
-Inline and nav links are plain ink with no underline at rest; a 1px underline draws from the left on hover and focus over 0.45s.
-
-### Inputs / Fields
-- **Style:** underline only, a 1px bottom rule in ink at 40%, transparent ground, 17px ink text, 10px vertical padding, square. The label is a condensed caps field label above.
-- **Hover:** underline goes full ink.
-- **Focus:** underline turns redline; the outline ring is suppressed in favour of it.
-- **Error:** a redline status line beside the submit button.
-
 ### Navigation
-A sticky paper header inside the sheet margin, 64px tall, closed by a hairline rule. The name sits left in expanded semibold; links at 15px ink with the drawn underline, then a solid Contact button. On phones a 44px square line-bordered toggle opens a stacked list of 20px expanded links divided by hairlines, each with a graphite arrow, ending in a full-width solid button.
+`nav-bar`: sticky white bar, 64px, name on the left, links (Work, About, Approach, Services, Contact) and a `button-primary` "Download CV" on the right. Collapses to a menu button below 768px. Keep the skip link as the first focusable element.
 
-### Title Block
-The signature container. A row of cells divided by 1px ink rules, opened by an ink top rule. Each cell holds a field label over its value: "Drawn by" over name and role, stat labels over tabular numerals, "Approved by" and "Position" over the testimonial's approver, case study metadata in a three-column ruled grid. The footer is a title block too ("Drawn by", links, "Revision").
+### Buttons and links
+- `button-primary`: the main action in each view (Download CV, Send message).
+- `button-secondary`: the second action (See my work, LinkedIn).
+- `text-link`: inline links in prose, `{colors.accent-text}` with an underline that is always visible in prose.
+- Minimum touch target 44px on mobile.
 
-### Detail Figure
-Images are numbered details: a 1px ink frame with 8px inset, a fixed aspect (4:5 portrait, 16:10 screenshots), and a figcaption row of two field labels ("Detail B" left, tag right). The hero portrait is Detail A with a redline circle marker on its corner and a redline leader line. On case rows, hover adds a second ink frame line closing from 5px to 3px outside the first.
+### Home page blocks
+- **Hero:** `display` headline, `lead` subtitle (max 2 lines), two buttons, portrait on the right on desktop and above the text on mobile.
+- **Stat tiles** (`stat-tile`): `stat-number` value, `body-sm` label in steel, optional `label-upper` note.
+- **Project cards** (`project-card`): screenshot or diagram on top (16:10, cropped, `{rounded.lg}` top corners), then `heading-3` title, a meta row (role · timeline) in `body-sm` steel, one-line problem, one outcome line with its number in `body-md-medium`, and a "Read case study" `text-link`.
+- **Audience cards** (`audience-card`): two side-by-side cards, "Hiring for a product or analyst role?" and "Need a manual process turned into a system?", each with one sentence and one button.
+- **Quote** (`quote-card`): quote text in `lead`, translation first, original language below in `body-sm` steel, attribution in `body-sm-medium`.
 
-### Ruled Lists and Tables
-Work, services, process steps and case study bullets are ruled lists, never cards. A header row of field labels over an ink rule, then rows divided by hairlines, each indexed by a zero-padded graphite numeral. Case rows redraw their bottom rule in ink from the left on hover over 0.7s.
+### Case-study blocks
+- **Header:** `label-upper` client category, `heading-1` title that states the outcome or decision, `lead` standfirst of one or two sentences.
+- **Summary box** (`case-summary`): a definition-list grid with Problem, My role, What I did, Outcome (one sentence each), then Team, Timeline, Tools. Tools render as `tag-chip`s. Status (for example "In daily use", "Validated, not deployed", "Staging") renders as a `status-chip`.
+- **Key metrics** (`metric-row-item`): three items in a row, each with `stat-number` and a `body-sm` label; the accent line sits on the left of each item.
+- **Figures** (`figure-frame` + `figure-caption`): real screenshots. Caption says what the reader should notice, and notes when data is masked.
+- **Diagrams** (`diagram-panel`): inline SVG built from text content (as-is / to-be flows, role and access matrix, sprint timeline). Text inside diagrams is real text, at least 14px, using ink and steel; the accent marks the changed step only. Caption: "Diagram redrawn for this case study."
+- **User story** (`story-card`): `label-upper` "User story" plus a label such as "Illustrative example", the story in `body-md-medium`, acceptance criteria as a short list in `body-md`.
+- **Details** (`details-item`): native `<details>`/`<summary>` for long material such as full feature lists.
+- **Table** (`data-table`): header row in `label-upper` steel on surface, rows divided by hairline-soft.
+- **TOC** (`toc-item`, `toc-item-active`): steel links; the active one becomes ink with the accent line on its left.
+- **Next case** and closing actions: a full-width card linking to the next case study, then `button-primary` "Download CV" and `button-secondary` "Get in touch".
 
-### Revision Table
-Lessons on case studies are a drawing's revision table: Rev, Change, Reason columns under an ink rule; each row carries a redline circle letter (A, B, C), a semibold change and graphite reasons. On phones the reason folds under the change.
+### Forms
+`text-input` with a visible label above every field (no placeholder-only labels). Focus state: 2px `{colors.ink}` outline with 2px offset. Errors in `{colors.error}` text plus an icon, never color alone.
 
-### Motion
-CSS only. On load the frame lines draw out over 1.1s (horizontal from the left, vertical from the top, 150ms stagger), zone markers appear at 500ms, the headline and lede rise 14px, the Detail A leader line draws at 900ms, and stats count up once from zero over 0.9s. Rows reveal once on scroll with a 16px rise and fade over 0.7s, staggered 80ms. Every transition uses the draw easing, cubic-bezier(0.16, 1, 0.3, 1). Under reduced motion all of it is off and all content renders at rest, with final stat values in place.
+### Footer
+`footer-region`: name, one-line positioning, email, LinkedIn, WhatsApp, and the year. No other labels.
 
-## Do's and Don'ts
+## Accessibility
 
-### Do:
-- **Do** frame every page in the sheet: paper margin (8px / 22px), 1px ink frame, zone markers on desktop.
-- **Do** set facts as title blocks and ruled tables with condensed caps field labels over values.
-- **Do** use one 12-column grid per section, heading left and lede bottom-aligned on the right.
-- **Do** number images as details with a two-label figcaption and a 1px ink frame with 8px inset.
-- **Do** draw hover states from the left on cubic-bezier(0.16, 1, 0.3, 1): fills, underlines, rules.
-- **Do** keep stats in tabular expanded numerals, zero-padded.
-- **Do** disable all animation under reduced motion with content fully visible.
+- Contrast: all text meets WCAG AA (4.5:1, or 3:1 for 24px+). Use steel or darker for text.
+- Focus: every interactive element shows a 2px ink outline with 2px offset; never remove outlines.
+- One `h1` per page, headings in order, landmarks (`header`, `nav`, `main`, `footer`).
+- Decorative graphics get `aria-hidden="true"`; informative images and diagrams get alt text that states the point, not just the subject.
+- Respect `prefers-reduced-motion`; transitions are 150–200ms opacity or color only.
 
-### Don't:
-- **Don't** use redline red for body text, headings, fills or decoration; it marks callouts, annotations, focus and errors only.
-- **Don't** put a condensed caps label above a heading as an eyebrow or kicker.
-- **Don't** round corners on anything except redline circle markers.
-- **Don't** use shadows, blurs or gradients for depth.
-- **Don't** set work or services as a row of equal cards.
-- **Don't** centre a name over a photo in the hero.
-- **Don't** add a second typeface; vary Archivo's width instead.
-- **Don't** animate at rest; no loops, parallax or ambient motion.
+## Do
+
+- Let real work carry the page: screenshots, redrawn diagrams, numbers with their source.
+- Keep one primary button per view.
+- Keep prose columns narrow and line height generous.
+- Use the same case-study template on every case study.
+
+## Don't
+
+- Don't use the accent for text, large areas, or backgrounds of buttons.
+- Don't add a second accent color, gradients, or illustrations.
+- Don't use decorative labels that read like content (coordinates, "Detail A", "Drawn by", "Revision", "Rev A").
+- Don't put text in images; don't shrink body text to fit.
+- Don't use Mintlify's or any other brand's name, logo, wordmark, imagery, or customer logos.
+
+## Known gaps
+
+- No dark mode is defined. Build light only unless asked.
+- Syntax-highlighting colors are not defined; the site does not need code blocks.
