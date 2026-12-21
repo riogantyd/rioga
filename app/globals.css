@@ -54,7 +54,7 @@ body { @apply bg-canvas font-sans text-md text-charcoal antialiased; }
   }
   .label-upper { @apply text-label uppercase text-steel; }
   .tag-chip { @apply inline-block rounded-sm bg-surface px-xs py-[2px] font-mono text-meta text-steel; }
-  .status-chip { @apply inline-block rounded-full bg-accent-soft px-[10px] py-[2px] text-sm font-medium text-accent-text; }
+  .status-chip { @apply inline rounded-full bg-accent-soft px-[10px] py-[2px] text-sm font-medium leading-[1.9] text-accent-text [box-decoration-break:clone]; }
   .text-input {
     @apply h-11 w-full rounded-md border border-hairline bg-canvas px-md py-sm text-md text-ink;
   }
