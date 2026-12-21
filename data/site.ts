@@ -37,7 +37,7 @@ export const about = {
   heading: "I build systems that survive contact with real users",
   paragraphs: [
     "Most operational systems don't fail because the code is wrong. They fail because the people who were supposed to use them never did. I've spent the last two years building internal systems for organizations where the users aren't technical — ministry staff, accountants, school counselors, QHSE and office staff — and the hardest part has never been the software.",
-    "I work across the whole path from problem to adoption: sitting with the people doing the work, mapping how the process actually runs today, translating it into requirements and a backlog, shipping it, then training the people who have to live with it. I've run a 12-person squad delivering two national products in parallel, held the backlog, roadmap and delivery of a school safeguarding platform through field validation with 120 users, and worked with the same oil & gas inspection client across six assignments from July 2024 to January 2026.",
+    "I work across the whole path from problem to adoption: sitting with the people doing the work, mapping how the process actually runs today, translating it into requirements and a backlog, shipping it, then training the people who have to live with it. I've run a 12-person squad on two national products in parallel, held the backlog, roadmap and delivery of a school safeguarding platform through field validation with 120 users, and worked with the same oil & gas inspection client across six assignments from July 2024 to January 2026.",
   ],
   facts: [
     {

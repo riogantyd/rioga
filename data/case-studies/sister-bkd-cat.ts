@@ -90,7 +90,7 @@ export const sisterBkdCat: CaseStudy = {
                 { text: "Sprint 4" },
                 { text: "Sprint 5" },
                 { text: "Sprint 6" },
-                { text: "Sprint 7: production data replaces dummy data; UAT" },
+                { text: "Sprint 7: production data replaces dummy data" },
               ],
               note: "316 tasks in 25 epics. Final revisions, then handover to stakeholders.",
             },

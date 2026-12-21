@@ -97,7 +97,7 @@ export const adiwarnaPratama: CaseStudy = {
           type: "placeholder",
           shows: "Master data (customer, employee, equipment records)",
           caption:
-            "The customer, employee and equipment records that every document draws from, so a detail is entered once instead of retyped per document. Customer and staff names are masked.",
+            "The customer, employee and equipment records that every document draws from, so a detail is entered once instead of retyped per document.",
         },
         { type: "h3", text: "Do not digitize field forms or the warehouse yet" },
         {
@@ -138,7 +138,7 @@ export const adiwarnaPratama: CaseStudy = {
           type: "placeholder",
           shows: "Work order form",
           caption:
-            "Client, equipment and personnel fields are filled from master data rather than typed by hand. Customer and staff names are masked.",
+            "Client, equipment and personnel fields are filled from master data rather than typed by hand.",
         },
         {
           type: "p",

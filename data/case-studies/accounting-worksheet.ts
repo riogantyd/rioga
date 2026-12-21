@@ -168,7 +168,7 @@ export const accountingWorksheet: CaseStudy = {
         {
           type: "placeholder",
           shows: "Journal tracking module",
-          caption: "Journal tracking. Notice that choosing one account lists all of its transactions on a single screen. Client names and figures are masked.",
+          caption: "Journal tracking. Notice that choosing one account lists all of its transactions on a single screen.",
         },
       ],
     },
