@@ -79,7 +79,7 @@ export default function CaseStudyPage({ params }: { params: { slug: string } }) 
         </nav>
 
         {/* case-summary: readable on its own without the rest of the page */}
-        <section aria-label="Summary" className="mt-xxl rounded-lg bg-surface p-xl">
+        <section aria-label="Summary" className="mt-xxl border-t-2 border-ink bg-surface p-xl md:p-xxl">
           <dl className="grid gap-lg md:grid-cols-2">
             {lead.map((d) => (
               <div key={d.label}>
@@ -121,7 +121,7 @@ export default function CaseStudyPage({ params }: { params: { slug: string } }) 
         <ul aria-label="Key numbers" className="mt-xxl grid gap-lg md:grid-cols-3">
           {c.metrics.map((m) => (
             <li key={m.label} className="border-l-2 border-accent py-md pl-lg">
-              <p className="text-stat text-ink">{m.value}</p>
+              <p className="font-display text-[44px] font-bold leading-none tracking-[-0.04em] text-ink md:text-[56px]">{m.value}</p>
               <p className="mt-xs text-sm text-steel">{m.label}</p>
             </li>
           ))}
@@ -147,7 +147,7 @@ export default function CaseStudyPage({ params }: { params: { slug: string } }) 
       </div>
 
       <footer className="container-page pb-section lg:pb-section-lg">
-        <Link href={`/work/${next.slug}`} className="block rounded-lg border border-hairline p-xl transition-colors duration-150 hover:bg-surface-soft md:p-xxl">
+        <Link href={`/work/${next.slug}`} className="block border-2 border-ink p-xl transition-colors duration-150 hover:bg-surface-soft md:p-xxl">
           <p className="label-upper">Next case study</p>
           <p className="mt-sm text-h3 text-ink">{next.cardTitle}</p>
           <p className="mt-xs text-md text-slate">{next.card.problem}</p>

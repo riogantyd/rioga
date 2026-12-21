@@ -16,13 +16,14 @@ const config: Config = {
       ),
       fontFamily: {
         sans: ['var(--font-inter)', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'sans-serif'],
+        display: ['var(--font-display)', 'var(--font-inter)', 'sans-serif'],
         mono: ['"Geist Mono"', '"SF Mono"', 'Menlo', 'Consolas', 'monospace'],
       },
       fontSize: {
-        display: ['var(--fs-display)', { lineHeight: '1.10', letterSpacing: '-1.5px', fontWeight: '600' }],
-        h1: ['var(--fs-h1)', { lineHeight: '1.15', letterSpacing: '-1px', fontWeight: '600' }],
-        h2: ['28px', { lineHeight: '1.25', letterSpacing: '-0.5px', fontWeight: '600' }],
-        h3: ['22px', { lineHeight: '1.30', fontWeight: '600' }],
+        display: ['var(--fs-display)', { lineHeight: '1.0', letterSpacing: '-0.03em', fontWeight: '700' }],
+        h1: ['var(--fs-h1)', { lineHeight: '1.05', letterSpacing: '-0.03em', fontWeight: '700' }],
+        h2: ['var(--fs-h2)', { lineHeight: '1.08', letterSpacing: '-0.03em', fontWeight: '700' }],
+        h3: ['24px', { lineHeight: '1.15', letterSpacing: '-0.02em', fontWeight: '700' }],
         h4: ['18px', { lineHeight: '1.40', fontWeight: '600' }],
         lead: ['20px', { lineHeight: '1.55' }],
         prose: ['var(--fs-prose)', { lineHeight: '1.70' }],
@@ -30,11 +31,12 @@ const config: Config = {
         sm: ['14px', { lineHeight: '1.55' }],
         caption: ['14px', { lineHeight: '1.45' }],
         label: ['12px', { lineHeight: '1.40', letterSpacing: '0.6px', fontWeight: '600' }],
-        stat: ['44px', { lineHeight: '1', letterSpacing: '-1px', fontWeight: '600' }],
+        stat: ['var(--fs-stat)', { lineHeight: '1', letterSpacing: '-0.05em', fontWeight: '700' }],
         button: ['15px', { lineHeight: '1.30', fontWeight: '500' }],
         meta: ['13px', { lineHeight: '1.40' }],
       },
-      borderRadius: { xs: '4px', sm: '6px', md: '8px', lg: '12px' },
+      // Direction A is square-cornered; only pills (rounded-full) stay round.
+      borderRadius: { xs: '0', sm: '0', md: '0', lg: '0' },
       spacing: {
         xxs: '4px', xs: '8px', sm: '12px', md: '16px', lg: '20px', xl: '24px', xxl: '32px', xxxl: '40px',
         'section-sm': '48px', section: '64px', 'section-lg': '96px',

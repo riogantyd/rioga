@@ -8,15 +8,15 @@ export function Nav() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-hairline-soft bg-canvas">
+    <header className="sticky top-0 z-50 border-b-2 border-ink bg-canvas">
       <div className="container-page flex h-16 items-center justify-between">
-        <Link href="/" className="inline-flex min-h-[44px] items-center md:min-h-0 text-md font-semibold text-ink">
+        <Link href="/" className="inline-flex min-h-[44px] items-center md:min-h-0 font-display text-[18px] font-bold tracking-[-0.01em] text-ink">
           {profile.name}
         </Link>
 
         <nav aria-label="Main" className="hidden items-center gap-xl md:flex">
           {nav.map((item) => (
-            <Link key={item.label} href={item.href} className="text-sm font-medium text-steel transition-colors duration-150 hover:text-ink">
+            <Link key={item.label} href={item.href} className="text-sm font-medium text-ink transition-colors duration-150 hover:text-accent-text">
               {item.label}
             </Link>
           ))}
@@ -28,7 +28,7 @@ export function Nav() {
         <button
           type="button"
           onClick={() => setOpen(!open)}
-          className="flex h-11 w-11 items-center justify-center rounded-full border border-hairline text-ink md:hidden"
+          className="flex h-11 w-11 items-center justify-center border-2 border-ink text-ink md:hidden"
           aria-label={open ? 'Close menu' : 'Open menu'}
           aria-expanded={open}
           aria-controls="mobile-menu"
@@ -40,19 +40,19 @@ export function Nav() {
       </div>
 
       {open && (
-        <nav id="mobile-menu" aria-label="Main" className="border-t border-hairline-soft md:hidden">
+        <nav id="mobile-menu" aria-label="Main" className="border-t border-hairline md:hidden">
           <div className="container-page flex flex-col py-xs">
             {nav.map((item) => (
               <Link
                 key={item.label}
                 href={item.href}
                 onClick={() => setOpen(false)}
-                className="flex min-h-[44px] items-center text-md font-medium text-ink"
+                className="flex min-h-[48px] items-center border-b border-hairline font-display text-h4 font-bold text-ink"
               >
                 {item.label}
               </Link>
             ))}
-            <a href={profile.cvPath} download={profile.cvFileName} className="btn-primary my-sm">
+            <a href={profile.cvPath} download={profile.cvFileName} className="btn-primary my-md">
               Download CV
             </a>
           </div>

@@ -1,4 +1,4 @@
-// One home-page section: an h2 title, an optional intro line, then content.
+// One home-page section: a 2px rule, an h2 title, an optional intro line, then content.
 // `soft` sets the section on the surface-soft band with its own padding.
 export function Section({
   id,
@@ -20,10 +20,12 @@ export function Section({
       className={soft ? 'mt-section bg-surface-soft py-section lg:mt-section-lg lg:py-section-lg' : 'pt-section lg:pt-section-lg'}
     >
       <div className="container-page">
-        <h2 id={`${id}-title`} className="text-h2 text-ink">
-          {title}
-        </h2>
-        {intro && <p className="mt-sm max-w-prose text-md text-slate">{intro}</p>}
+        <div className={soft ? '' : 'border-t-2 border-ink pt-xl md:pt-xxl'}>
+          <h2 id={`${id}-title`} className="text-h2 text-ink">
+            {title}
+          </h2>
+          {intro && <p className="mt-sm max-w-prose text-lead text-slate">{intro}</p>}
+        </div>
         {children}
       </div>
     </section>

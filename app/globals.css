@@ -2,57 +2,63 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Design tokens from DESIGN.md. Light theme only. */
+/* Design tokens from DESIGN.md (direction A, Swiss grid). Light theme only. */
 :root {
-  --color-primary: #0a0a0a;
+  --color-primary: #111111;
   --color-on-primary: #ffffff;
-  --color-accent: #00d4a4; /* marks and lines only, never text */
-  --color-accent-text: #00785c;
-  --color-accent-soft: #e6fbf5;
+  --color-accent: #2b3ff5; /* cobalt: 6.7:1 on white, so it may also carry text */
+  --color-accent-hover: #1a2bd0;
+  --color-accent-text: #2b3ff5;
+  --color-accent-soft: #eef0fe;
   --color-canvas: #ffffff;
   --color-surface: #f7f7f7;
   --color-surface-soft: #fafafa;
   --color-hairline: #e5e5e5;
   --color-hairline-soft: #ededed;
-  --color-ink: #0a0a0a;
+  --color-ink: #111111;
   --color-charcoal: #1c1c1e;
   --color-slate: #3a3a3c;
   --color-steel: #5a5a5c;
   --color-stone: #888888; /* borders and decorative icons only, never text */
   --color-error: #c0392b;
 
-  /* Responsive type: display 56/44/36, heading-1 40/32/28, prose 18 (17 below 480px). */
-  --fs-display: 36px;
-  --fs-h1: 28px;
+  /* Responsive type, phone / tablet / desktop: display 42/60/80, heading-1 34/44/56,
+     heading-2 30/38/48, stat 56/80/104, prose 17/18. */
+  --fs-display: 42px;
+  --fs-h1: 34px;
+  --fs-h2: 30px;
+  --fs-stat: 56px;
   --fs-prose: 17px;
 }
 @media (min-width: 480px) {
   :root { --fs-prose: 18px; }
 }
 @media (min-width: 768px) {
-  :root { --fs-display: 44px; --fs-h1: 32px; }
+  :root { --fs-display: 60px; --fs-h1: 44px; --fs-h2: 38px; --fs-stat: 80px; }
 }
 @media (min-width: 1024px) {
-  :root { --fs-display: 56px; --fs-h1: 40px; }
+  :root { --fs-display: 80px; --fs-h1: 56px; --fs-h2: 48px; --fs-stat: 104px; }
 }
 
 html { scroll-padding-top: 80px; }
 body { @apply bg-canvas font-sans text-md text-charcoal antialiased; }
-:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 2px; }
+:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+h1, h2, h3, .font-display { font-family: var(--font-display), var(--font-inter), sans-serif; }
 
 @layer components {
   .container-page { @apply mx-auto w-full max-w-page px-xl md:px-xxl; }
 
   .btn {
-    @apply inline-flex min-h-[44px] shrink-0 items-center justify-center gap-xs whitespace-nowrap rounded-full px-[22px] py-sm text-button transition-colors duration-150;
+    @apply inline-flex min-h-[48px] shrink-0 items-center justify-center gap-xs whitespace-nowrap px-xl py-sm text-button font-semibold transition-colors duration-150;
   }
-  .btn-primary { @apply btn bg-primary text-on-primary hover:bg-slate; }
-  .btn-secondary { @apply btn border border-hairline bg-transparent text-ink hover:bg-surface; }
+  .btn-primary { @apply btn bg-primary text-on-primary hover:bg-accent; }
+  .btn-accent { @apply btn bg-accent text-on-primary hover:bg-[var(--color-accent-hover)]; }
+  .btn-secondary { @apply btn border-2 border-ink bg-transparent text-ink hover:bg-ink hover:text-on-primary; }
 
   .text-link {
     @apply font-medium text-accent-text underline decoration-1 underline-offset-4 transition-colors duration-150 hover:text-ink;
   }
-  .label-upper { @apply text-label uppercase text-steel; }
+  .label-upper { @apply text-label uppercase tracking-[0.1em] text-steel; }
   .tag-chip { @apply inline-block rounded-sm bg-surface px-xs py-[2px] font-mono text-meta text-steel; }
   .status-chip { @apply inline rounded-full bg-accent-soft px-[10px] py-[2px] text-sm font-medium leading-[1.9] text-accent-text [box-decoration-break:clone]; }
   .text-input {

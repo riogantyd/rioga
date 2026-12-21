@@ -75,7 +75,8 @@ export function Contact() {
 
   return (
     <section id="contact" aria-labelledby="contact-title" className="pb-section pt-section lg:pb-section-lg lg:pt-section-lg">
-      <div className="container-page grid gap-xxl lg:grid-cols-[minmax(0,1fr)_minmax(0,560px)] lg:gap-section">
+      <div className="container-page">
+      <div className="grid gap-xxl border-t-2 border-ink pt-xl md:pt-xxl lg:grid-cols-[minmax(0,1fr)_minmax(0,560px)] lg:gap-section">
         <div>
           <h2 id="contact-title" className="text-h2 text-ink">
             {contact.heading}
@@ -245,6 +246,7 @@ export function Contact() {
             </div>
           </div>
         </form>
+      </div>
       </div>
     </section>
   );

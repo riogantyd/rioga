@@ -8,7 +8,7 @@ export function Testimonials() {
         {testimonials.heading}
       </h2>
       {testimonials.items.map((t) => (
-        <figure key={t.name} className="rounded-lg border border-hairline p-xxl">
+        <figure key={t.name} className="border-2 border-ink p-xl md:p-xxl">
           <blockquote>
             <p className="max-w-prose text-lead text-ink">&ldquo;{t.translation}&rdquo;</p>
             <p className="mt-md max-w-prose text-sm text-steel">

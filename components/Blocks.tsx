@@ -2,12 +2,28 @@ import type { Block } from '@/data/caseStudyTypes';
 import { useId } from 'react';
 import { Flow } from './Flow';
 
-// The scroll container is focusable and named by the caption, so keyboard and screen-reader users can reach it.
+// Phone: each row becomes a stacked card of label and value pairs, so nothing scrolls sideways.
+// From 768px: a real table; its scroll box is focusable and named by the caption, for keyboard and screen-reader users.
 function Table({ b }: { b: Extract<Block, { type: 'table' }> }) {
   const id = useId();
   return (
     <figure className="my-xxl">
-      <div role="region" tabIndex={0} aria-labelledby={id} className="overflow-x-auto rounded-md border border-hairline">
+      <ul aria-labelledby={id} className="border-b border-ink md:hidden">
+        {b.rows.map((r, j) => (
+          <li key={j} className="border-t border-ink py-md">
+            <p className="text-md font-semibold text-ink">{r[0]}</p>
+            <dl className="mt-xs space-y-xxs">
+              {b.columns.slice(1).map((c, k) => (
+                <div key={c} className="grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-sm text-sm">
+                  <dt className="text-steel">{c}</dt>
+                  <dd className="text-charcoal">{r[k + 1]}</dd>
+                </div>
+              ))}
+            </dl>
+          </li>
+        ))}
+      </ul>
+      <div role="region" tabIndex={0} aria-labelledby={id} className="hidden overflow-x-auto border border-ink md:block">
         <table aria-labelledby={id} className="w-full border-collapse text-left text-sm text-ink">
           <thead className="bg-surface">
             <tr>
@@ -20,7 +36,7 @@ function Table({ b }: { b: Extract<Block, { type: 'table' }> }) {
           </thead>
           <tbody>
             {b.rows.map((r, j) => (
-              <tr key={j} className="border-t border-hairline-soft align-top">
+              <tr key={j} className="border-t border-hairline align-top">
                 {r.map((cell, k) =>
                   k === 0 ? (
                     <th key={k} scope="row" className="px-md py-sm font-medium">
@@ -83,7 +99,7 @@ export function Blocks({ blocks }: { blocks: Block[] }) {
           case 'image':
             return (
               <figure key={i} className="my-xxl">
-                <div className="overflow-hidden rounded-lg border border-hairline-soft shadow-figure">
+                <div className="overflow-hidden border border-ink">
                   <img src={b.src} alt={b.alt} width={b.width} height={b.height} loading="lazy" decoding="async" className="block h-auto w-full" />
                 </div>
                 <figcaption className="pt-xs text-caption text-steel">{b.caption}</figcaption>
@@ -109,7 +125,7 @@ export function Blocks({ blocks }: { blocks: Block[] }) {
 
           case 'story':
             return (
-              <aside key={i} aria-label="User story" className="my-xxl rounded-lg border border-hairline p-xl">
+              <aside key={i} aria-label="User story" className="my-xxl border-2 border-ink p-xl">
                 <p className="label-upper">
                   User story <span className="ml-xs">· {b.label}</span>
                 </p>
