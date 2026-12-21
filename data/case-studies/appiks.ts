@@ -3,7 +3,7 @@ import type { CaseStudy } from '../caseStudyTypes';
 export const appiks: CaseStudy = {
   slug: "appiks",
   category: "School safeguarding research · Product ownership",
-  cardTitle: "APPIKS — Safeguarding Platform for Schools",
+  cardTitle: "APPIKS: Safeguarding Platform for Schools",
   title:
     "A daily check-in instead of an incident report: a school safeguarding platform validated with 120 users",
   standfirst:
@@ -51,7 +51,7 @@ export const appiks: CaseStudy = {
         },
         {
           type: "p",
-          text: "Arifah Suryaningsih\u2019s doctoral research at Universitas Negeri Yogyakarta found the mandate producing structure without function. TPPK, the student affairs team and the guidance counselors duplicated case records, ran competing interventions and had unclear referral paths, and cases were mediated but never closed. Her research produced a management model, and she hired me as a freelance product owner to build a platform around it.",
+          text: "Arifah Suryaningsih\u2019s doctoral research at Universitas Negeri Yogyakarta found that schools had formed the teams but the teams were not working. TPPK, the student affairs team and the guidance counselors duplicated case records, ran competing interventions and had unclear referral paths, and cases were mediated but never closed. Her research produced a management model, and she hired me as a freelance product owner to build a platform around it.",
         },
         {
           type: "p",
@@ -64,7 +64,7 @@ export const appiks: CaseStudy = {
       blocks: [
         {
           type: "p",
-          text: "Before APPIKS, a student in trouble had two routes: paper, or being called in to the counselor\u2019s office. Suggestions and concerns moved the same way, on paper or through a WhatsApp group. That left three gaps:",
+          text: "Before APPIKS, a student in trouble had two routes: paper, or being called in to the counselor\u2019s office. Suggestions and concerns moved the same way, on paper or through a WhatsApp group. The mandate asked schools to prevent violence, but these routes only let them react, which left three gaps:",
         },
         {
           type: "ul",
@@ -74,10 +74,6 @@ export const appiks: CaseStudy = {
             "Nothing accumulates. Paper reports don\u2019t form a pattern, so there is no way to see that a student has been struggling for three weeks.",
           ],
         },
-        {
-          type: "p",
-          text: "The mandate said prevent, and the only mechanism available could only react.",
-        },
       ],
     },
     {
@@ -86,7 +82,7 @@ export const appiks: CaseStudy = {
         { type: "h3", text: "A daily mood check-in instead of an incident report" },
         {
           type: "p",
-          text: "Asking \u201cdid something happen to you?\u201d makes a student classify an experience and disclose it. Asking \u201chow are you feeling today?\u201d costs a tap. Asked every day, it produces a line rather than a point: a month of check-ins can show a student sliding before anything is reported. The trade-off: mood says something is wrong, not what, so the not-okay path always ends with a way to reach a person, and anonymous reporting stays on the roadmap as a complement.",
+          text: "Asking \u201cdid something happen to you?\u201d makes a student classify an experience and disclose it. Asking \u201chow are you feeling today?\u201d costs a tap. Asked every day, it builds a trend: a month of check-ins can show a student sliding before anything is reported. The cost is that mood says something is wrong but not what, so the not-okay path always ends with a way to reach a person, and anonymous reporting stays on the roadmap as a complement.",
         },
         {
           type: "image",
@@ -95,7 +91,7 @@ export const appiks: CaseStudy = {
           height: 1080,
           alt: "APPIKS mood check-in screen asking how the student feels today, with four choices: Gembira, Netral, Sedih and Marah.",
           caption:
-            "The whole check-in is one question and four choices (happy, neutral, sad, angry, in the Indonesian interface). Notice there is nothing to classify or name. No student data is shown on this screen.",
+            "The whole check-in is one question and four choices (happy, neutral, sad, angry, in the Indonesian interface). There is nothing to classify or name. No student data is shown on this screen.",
         },
         { type: "h3", text: "No threshold: a not-okay answer counts the same day" },
         {
@@ -129,11 +125,11 @@ export const appiks: CaseStudy = {
             },
           ],
           caption:
-            "Notice where the decision moved. The first design waited for a count; the final one responds the same day, keeps the record for a counselor to read, and lets the student escalate in steps.",
+            "The first design waited for a count. The final one responds the same day, keeps the record for a counselor to read, and lets the student escalate in steps.",
         },
         {
           type: "p",
-          text: "Sending every bad day straight to a counselor would have flooded the counseling team and made students avoid the app, so we kept two ideas in a different form: logging, so the long-term pattern is read by a counselor rather than acted on by a rule, and gates, so the student escalates themselves at their own pace.",
+          text: "Sending every bad day straight to a counselor would have flooded the counseling team and made students avoid the app, so we kept two ideas from the first design in a different form. Check-ins are still logged, so a counselor reads the long-term pattern instead of a rule acting on it. Escalation still happens in steps, and the student takes them at their own pace.",
         },
         {
           type: "story",
@@ -151,12 +147,12 @@ export const appiks: CaseStudy = {
         { type: "h3", text: "Emotional data stays with the people who act on it" },
         {
           type: "p",
-          text: "Who can see a student\u2019s emotional data was a design constraint from the start. Students see their own history. Homeroom teachers and counselors see mood patterns for their own students only. The principal deliberately sees the least detail: aggregate summaries, no individual records. Administrative staff see account data with no mood or counseling content. Emotional records stay with the two people whose job is to act on them.",
+          text: "Who can see a student\u2019s emotional data was a design constraint from the start. Students see their own history. Homeroom teachers and counselors see mood patterns for their own students only. The principal deliberately sees the least detail: aggregate summaries, no individual records. Administrative staff see account data with no mood or counseling content.",
         },
         {
           type: "table",
           caption:
-            "Who sees what. Notice that the most senior role sees the least detail. A dash means this case study does not describe that access; the sixth role is not described here, so it is left out. Diagram redrawn for this case study.",
+            "Who sees what. A dash means this case study does not describe that access. The sixth role is left out for the same reason. Diagram redrawn for this case study.",
           columns: ["Role", "Own history", "Students\u2019 mood patterns", "Aggregate summaries", "Account data"],
           rows: [
             ["Student", "Yes", "—", "—", "—"],
@@ -179,7 +175,7 @@ export const appiks: CaseStudy = {
           type: "placeholder",
           shows: "Student page",
           caption:
-            "The student dashboard where both paths end. Notice the mood recap sitting next to educational content, profile and notification history. Student data will be masked.",
+            "The student dashboard where both paths end, with the mood recap next to educational content, profile and notification history. Student data will be masked.",
         },
         {
           type: "p",
@@ -210,7 +206,7 @@ export const appiks: CaseStudy = {
             },
             {
               type: "p",
-              text: "Design system: indigo as the primary color, Jakarta Sans for legibility across devices, rounded components, an emoji mood palette, and an explicit tone of voice rule: warm, supportive, never judging. For a product that depends on a teenager choosing to open it, this is the adoption mechanism, not decoration.",
+              text: "Design system: indigo as the primary color, Jakarta Sans for legibility across devices, rounded components, an emoji mood palette, and an explicit tone of voice rule: warm, supportive, never judging. A product that depends on a teenager choosing to open it gets adopted through its look and tone.",
             },
           ],
         },
@@ -225,7 +221,7 @@ export const appiks: CaseStudy = {
         },
         {
           type: "p",
-          text: "What the field changed was mostly interaction detail, found by watching students use it.",
+          text: "Field validation mostly changed interaction details, which we found by watching students use the app.",
         },
         {
           type: "details",
@@ -233,7 +229,7 @@ export const appiks: CaseStudy = {
           blocks: [
             {
               type: "p",
-              text: "The username field on the profile screen checked availability one second after the last keystroke. On paper that is responsive. Watching students use it, it wasn\u2019t: a teenager pausing mid-word, to think or because someone spoke to them, triggered the check on a half-finished name and pushed them forward. The fix was small, three to five seconds, and it only exists because someone was in the room watching.",
+              text: "The username field on the profile screen checked availability one second after the last keystroke. That looks responsive on paper. In the room it wasn\u2019t: a teenager pausing mid-word, to think or because someone spoke to them, triggered the check on a half-finished name and got pushed forward. We changed the delay to three to five seconds, a small fix we only found because someone was there watching.",
             },
           ],
         },
@@ -243,7 +239,7 @@ export const appiks: CaseStudy = {
           original:
             "APPIKS (Aplikasi Pencegahan dan Penanganan Intoleransi dan Kekerasan pada Siswa) menjadi satu layer dalam layanan PPKS, di mana teknologi adalah keniscayaan yang paling relevan sebagai jembatan komunikasi antara siswa dengan guru.",
           attribution:
-            "Arifah Suryaningsih — education management researcher, Universitas Negeri Yogyakarta; Vice Principal for Curriculum, SMKN 2 Sewon",
+            "Arifah Suryaningsih, education management researcher, Universitas Negeri Yogyakarta; Vice Principal for Curriculum, SMKN 2 Sewon",
         },
         {
           type: "p",
@@ -260,7 +256,7 @@ export const appiks: CaseStudy = {
         },
         {
           type: "p",
-          text: "Next time I\u2019d insist on direct discovery before the first sprint. The researcher knew the domain far better than I did, but she is a researcher and a school leader, not a fifteen-year-old deciding whether to open an app on a bad day. What I learned in testing could have been learned before building, at a fraction of the cost. I\u2019d spend the first week with counselors and students, not to override the research but to have them in the room.",
+          text: "Next time I\u2019d insist on direct discovery before the first sprint. The researcher knew the domain far better than I did, but she is a researcher and a school leader, not a fifteen-year-old deciding whether to open an app on a bad day. What I learned in testing could have been learned before building, at a fraction of the cost. I\u2019d spend the first week with counselors and students, so they are in the room alongside the research.",
         },
       ],
     },

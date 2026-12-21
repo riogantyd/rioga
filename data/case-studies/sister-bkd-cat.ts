@@ -3,7 +3,7 @@ import type { CaseStudy } from '../caseStudyTypes';
 export const sisterBkdCat: CaseStudy = {
   slug: "sister-bkd-cat",
   category: "Higher education ministry · Product management",
-  cardTitle: "SISTER — BKD Dashboard & Computer Assisted Test",
+  cardTitle: "SISTER: BKD Dashboard & Computer Assisted Test",
   title: "Teaching Scrum in sprint one so a 12-person team could run two national products",
   standfirst:
     "As the only product manager, I ran a lecturer workload dashboard and an inherited test platform in parallel, with a team mostly new to Scrum. BKD is in use; SISTER-CAT reached staging.",
@@ -57,25 +57,25 @@ export const sisterBkdCat: CaseStudy = {
       blocks: [
         {
           type: "p",
-          text: "On BKD, the data existed but could not be interrogated. The existing dashboard only compared figures at an aggregate level: no filtering by year, no geographic distribution, no way to separate academic from vocational institutions, no view of the age profile of the lecturer workforce. Evaluating lecturer performance still took substantial manual effort.",
+          text: "On BKD, the data existed but could not be interrogated. The existing dashboard only compared aggregate figures. It could not filter by year, show geographic distribution, separate academic from vocational institutions, or show the age profile of the lecturer workforce. Evaluating lecturer performance still took substantial manual effort.",
         },
         {
           type: "p",
-          text: "CAT was an inheritance, and a messy one. On code review, the project branch turned out to be six months behind master, which meant complex merge conflicts before any feature work could start. The build did not match the Figma designs, the dashboard had no sidebar, and there were functional bugs.",
+          text: "CAT was inherited, and in poor shape. On code review, the project branch turned out to be six months behind master, which meant complex merge conflicts before any feature work could start. The build did not match the Figma designs, the dashboard had no sidebar, and there were functional bugs.",
         },
         {
           type: "p",
-          text: "Then there was the team: twelve people, most of whom had never worked in Scrum. That constraint shaped every other decision.",
+          text: "Most of the twelve people on the team had never worked in Scrum, and that shaped every other decision.",
         },
       ],
     },
     {
       heading: "Key decisions",
       blocks: [
-        { type: "h3", text: "Spend the first sprint teaching Scrum, not shipping" },
+        { type: "h3", text: "Spend the first sprint teaching Scrum" },
         {
           type: "p",
-          text: "I could have loaded sprint one with real feature work and let people learn under pressure. Instead I kept the scope light and used the sprint as a live lesson: what a stand-up is for, how the backlog gets prioritized, what a sprint review actually reviews. I ran a knowledge-sharing session on Agile in week two. The team finished more than 70% of the sprint-one backlog, above what I had planned for.",
+          text: "I could have loaded sprint one with real feature work and let people learn under pressure. Instead I kept the scope light and used the sprint as a live lesson: what a stand-up is for, how the backlog gets prioritized, what a sprint review reviews. I ran a knowledge-sharing session on Agile in week two. The team finished more than 70% of the sprint-one backlog, above what I had planned for.",
         },
         {
           type: "flow",
@@ -108,12 +108,12 @@ export const sisterBkdCat: CaseStudy = {
             },
           ],
           caption:
-            "Notice the marked steps: the first BKD sprint was kept light so the team could learn Scrum, and on CAT, which reached the team mid-development, the user stories were written only after the code review and the stakeholder session. Seven BKD sprints and four CAT sprints make the 11.",
+            "Marked steps: the first BKD sprint was kept light so the team could learn Scrum, and on CAT, which reached the team mid-development, the user stories were written only after the code review and the stakeholder session. The 11 sprints are seven on BKD and four on CAT.",
         },
         { type: "h3", text: "Make acceptance criteria and definition of done non-negotiable" },
         {
           type: "p",
-          text: "Every user story carried explicit acceptance criteria and a specific definition of done. The point was QA: testers could check a feature against its written requirement instead of going back to developers to ask what it should do.",
+          text: "Every user story carried explicit acceptance criteria and a specific definition of done. That was for QA: testers could check a feature against its written requirement instead of going back to developers to ask what it should do.",
         },
         {
           type: "story",
@@ -130,7 +130,7 @@ export const sisterBkdCat: CaseStudy = {
         { type: "h3", text: "On CAT, stop feature work to rebuild shared understanding" },
         {
           type: "p",
-          text: "The inherited codebase did not match its own documentation. Rather than push forward on assumptions, I had the team run a full code review against the previous batch’s final report and catalogue the discrepancies. Then I convened a dedicated session with stakeholders to establish what the intended flow actually was. Only after that did we write the user stories. Starting a sprint on a system nobody fully understood would have produced work that had to be thrown away.",
+          text: "The inherited codebase did not match its own documentation. I had the team run a full code review against the previous batch’s final report and catalogue the discrepancies. Then I held a session with stakeholders to pin down the intended flow. Only after that did we write the user stories, because starting a sprint on a system nobody fully understood would have produced work we had to throw away.",
         },
       ],
     },
@@ -152,7 +152,7 @@ export const sisterBkdCat: CaseStudy = {
         },
         {
           type: "p",
-          text: "SISTER-CAT got roughly 100 backlog items across 4 sprints. That is a smaller count than BKD because much of the available time went into recovering the inherited codebase before feature work could begin. Four of its five submenus were built.",
+          text: "SISTER-CAT got roughly 100 backlog items across 4 sprints. The count is lower than BKD’s because much of the available time went into recovering the inherited codebase before feature work could begin. Four of its five submenus were built.",
         },
         {
           type: "table",
@@ -193,7 +193,7 @@ export const sisterBkdCat: CaseStudy = {
         },
         {
           type: "p",
-          text: "What I did not finish: the CAT exam session module, the piece that actually runs a live exam, was designed but not built. We ran out of time and people. I handed the outstanding Jira stories, tasks and bugs to the next batch with a written recommendation on sequencing.",
+          text: "I did not finish the CAT exam session module, the piece that runs a live exam. It was designed but not built because we ran out of time and people. I handed the outstanding Jira stories, tasks and bugs to the next batch with a written recommendation on sequencing.",
         },
       ],
     },
@@ -203,17 +203,17 @@ export const sisterBkdCat: CaseStudy = {
         { type: "h3", text: "Get the team technically ready before sprint one" },
         {
           type: "p",
-          text: "Spending sprint one on Scrum was the right call, but it treated the process gap and left the technical gap alone. People were still learning the stack while sprints were running. Onboarding should cover the tools and codebase before the first sprint starts, so the first sprint teaches one thing rather than three.",
+          text: "Spending sprint one on Scrum was the right call, but it treated the process gap and left the technical gap alone. People were still learning the stack while sprints were running. Onboarding should cover the tools and codebase before the first sprint starts, so the first sprint only has to teach the process.",
         },
         { type: "h3", text: "Escalate blockers faster" },
         {
           type: "p",
-          text: "Several times the team absorbed an obstacle for days before it reached the mentor. I would make escalation an explicit, low-friction step rather than something people reach for once they have exhausted themselves.",
+          text: "Several times the team absorbed an obstacle for days before it reached the mentor. I would make escalation an explicit, low-friction step that people take early, before they have exhausted themselves.",
         },
         { type: "h3", text: "Plan CAT against the people I actually had" },
         {
           type: "p",
-          text: "Running two products with twelve people meant CAT was always the thinner squad, and the exam session module was the predictable casualty. A more honest plan would have cut CAT’s scope at the start to what five people could finish, rather than discovering the limit in the last sprint.",
+          text: "Running two products with twelve people meant CAT was always the thinner squad, and it was predictable that the exam session module would be the part left unbuilt. A more honest plan would have cut CAT’s scope at the start to what five people could finish. Instead we found the limit in the last sprint.",
         },
       ],
     },

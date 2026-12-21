@@ -34,9 +34,9 @@ export const stats = [
 ];
 
 export const about = {
-  heading: "I build systems that survive contact with real users",
+  heading: "I build systems for non-technical teams",
   paragraphs: [
-    "Most operational systems don't fail because the code is wrong. They fail because the people who were supposed to use them never did. I've spent the last two years building internal systems for organizations where the users aren't technical — ministry staff, accountants, school counselors, QHSE and office staff — and the hardest part has never been the software.",
+    "When an operational system fails, it's usually because the people who were supposed to use it never did. I've spent the last two years building systems for organizations whose users aren't technical: ministry staff, accountants, school counselors, QHSE and office staff. In that work, the software has always been the easier part.",
     "I work across the whole path from problem to adoption: sitting with the people doing the work, mapping how the process actually runs today, translating it into requirements and a backlog, shipping it, then training the people who have to live with it. I've run a 12-person squad on two national products in parallel, held the backlog, roadmap and delivery of a school safeguarding platform through field validation with 120 users, and worked with the same oil & gas inspection client across six assignments from July 2024 to January 2026.",
   ],
   facts: [
@@ -60,7 +60,7 @@ export const approach = {
   steps: [
     {
       title: "Discover",
-      body: "I sit with the people who do the work, not just the manager who requested the system.",
+      body: "I sit with the people who do the work, as well as the manager who requested the system.",
     },
     {
       title: "Map",
@@ -80,7 +80,7 @@ export const approach = {
 export const portfolioIntro = {
   heading: "Selected work",
   subtext:
-    "Four projects across oil & gas inspection, government, education, and professional services — each one a manual process that needed to become something people would use.",
+    "Four projects across oil & gas inspection, government, education, and professional services. Each started as a manual process that needed to become something people would use.",
 };
 
 // Two readers, two paths: recruiters and freelance clients.

@@ -3,7 +3,7 @@ import type { CaseStudy } from "../caseStudyTypes";
 export const adiwarnaPratama: CaseStudy = {
   slug: "adiwarna-pratama",
   category: "Oil & gas inspection \u00b7 Business analysis",
-  cardTitle: "Operations System \u2014 PT Adiwarna Pratama",
+  cardTitle: "Operations System, PT Adiwarna Pratama",
   title:
     "Nine paper workflows moved into one searchable system, and field forms deliberately left out",
   standfirst:
@@ -50,11 +50,11 @@ export const adiwarnaPratama: CaseStudy = {
         },
         {
           type: "p",
-          text: "Every inspection job produces documents: work orders, equipment records, delivery notes, purchase requests. In a business that sells documented verification, those documents are the deliverable, not admin overhead.",
+          text: "Every inspection job produces documents: work orders, equipment records, delivery notes, purchase requests. In a business that sells documented verification, those documents are the deliverable.",
         },
         {
           type: "p",
-          text: "I was the only IT person, internal or external, across six engagements. I gathered requirements from the QHSE and operations teams. The Technical Manager held final decision authority: I laid out the trade-offs, he decided, and I built.",
+          text: "I was the only IT person, internal or external, across six engagements. I gathered requirements from the QHSE and operations teams. The Technical Manager had the final say: I laid out the trade-offs, and he decided what I would build.",
         },
       ],
     },
@@ -67,12 +67,12 @@ export const adiwarnaPratama: CaseStudy = {
         },
         {
           type: "p",
-          text: "Four things cost time, and only one of them was the obvious one:",
+          text: "Four things cost time:",
         },
         {
           type: "ul",
           items: [
-            "Creating each document from scratch. A work order meant opening a template, retyping details that already existed elsewhere, and reformatting. This, not error rate, was the biggest drain.",
+            "Creating each document from scratch. A work order meant opening a template, retyping details that already existed elsewhere, and reformatting. This cost more time than errors did and was the biggest drain.",
             "Files lived on one local machine, so retrieving an old document required access to that computer.",
             "Finding a past document meant checking the logbook, then searching the archive, with no way to filter or search by keyword.",
             "Headers and footers differed between document types, so reports built from them took longer to assemble and did not look like they came from one company.",
@@ -86,12 +86,12 @@ export const adiwarnaPratama: CaseStudy = {
         { type: "h3", text: "Digitize the workflows that were already standardized" },
         {
           type: "p",
-          text: "Nine document types already had a settled shape in practice, so those went first. Digitizing a stable process is translation; digitizing an unstable one locks in the mess.",
+          text: "Nine document types already had a settled shape in practice, so those went first. A stable process can be moved into software as it is. Software built around an unstable one would have fixed its inconsistencies in place.",
         },
         { type: "h3", text: "Build the master data before the forms" },
         {
           type: "p",
-          text: "Most of the retyping came from information that already existed somewhere: clients, equipment, personnel. Putting it into master data and driving the forms from dropdowns removed the retyping and most of the inconsistency in one move. Input validation caught the rest.",
+          text: "Most of the retyping came from information that already existed somewhere: clients, equipment, personnel. Putting it into master data and driving the forms from dropdowns removed both the retyping and most of the inconsistency. Input validation caught the rest.",
         },
         {
           type: "placeholder",
@@ -102,15 +102,15 @@ export const adiwarnaPratama: CaseStudy = {
         { type: "h3", text: "Do not digitize field forms or the warehouse yet" },
         {
           type: "p",
-          text: "Partway through, a request came in to digitize the inspector field forms. I recommended against it. The forms had no settled format: inspectors used different layouts, and the content changed from job to job. Software built on that would have hard-coded the inconsistency and needed rework every time a form changed. The bottleneck there was the absence of a procedure, not the absence of software.",
+          text: "Partway through, a request came in to digitize the inspector field forms. I recommended against it. The forms had no settled format: inspectors used different layouts, and the content changed from job to job. Software built on that would have hard-coded the inconsistency and needed rework every time a form changed. The field forms needed an agreed procedure first.",
         },
         {
           type: "p",
-          text: "The warehouse was the obvious next step, and there I found that user readiness, not software, was what blocked it: the warehouse staff had never used a PC. Hardware was budgeted but not yet in place. I set up a temporary Excel workflow instead and trained the staff on it, as a deliberate step toward a system rather than a compromise.",
+          text: "The warehouse was the obvious next step, but the staff there were not ready for a system: they had never used a PC. Hardware was budgeted but not yet in place. I set up a temporary Excel workflow instead and trained the staff on it, as a step toward a system.",
         },
         {
           type: "p",
-          text: "Both are still open. In both cases the order I would defend is the same: define the procedure, build the habit, then build the system.",
+          text: "Both are still open. For both, I would keep the same order: define the procedure, build the habit, then build the system.",
         },
       ],
     },
@@ -119,7 +119,7 @@ export const adiwarnaPratama: CaseStudy = {
       blocks: [
         {
           type: "p",
-          text: "Nine operational documents, each generated from master data, validated on input, and searchable. I handled deployment, migrated the existing data, started the records that had none from zero, and set up the workstations alongside the build.",
+          text: "The system covers nine operational documents. Each is generated from master data, validated on input and searchable. I handled deployment, migrated the existing data, started the records that had none from zero, and set up the workstations alongside the build.",
         },
         {
           type: "image",
@@ -171,7 +171,7 @@ export const adiwarnaPratama: CaseStudy = {
             },
           ],
           caption:
-            "Notice that the signature step is the same in both lanes; the system changed how a work order is created and found, not how it is approved.",
+            "The signature step is the same in both lanes.",
         },
         {
           type: "p",
@@ -185,7 +185,7 @@ export const adiwarnaPratama: CaseStudy = {
               type: "ul",
               items: [
                 "Nine document types: quotation, purchase order, work assignment, document transmittal, work order, project equipment, delivery note (Surat Jalan), purchase requisition, and material receiving.",
-                "Master data: customer, employee and general equipment records, driving every document above.",
+                "Master data: customer, employee and general equipment records, which every document above draws from.",
                 "Management accounts: access control over who can issue and view which documents.",
                 "Unified document output: one header and footer standard across all nine document types, replacing layouts that had drifted apart.",
                 "A data security SOP and seven quality forms, written in Oct 2026 for the SNI ISO/IEC 17020 accreditation audit.",
@@ -205,19 +205,19 @@ export const adiwarnaPratama: CaseStudy = {
         },
         {
           type: "p",
-          text: "The client\u2019s Technical Manager judges that operational work has become up to 50% more efficient since the system went into use. His example is finding a document: it used to mean searching through the files, checking them one by one, and going to the person responsible. That figure is his assessment, not a measurement.",
+          text: "The client\u2019s Technical Manager judges that operational work has become up to 50% more efficient since the system went into use. His example is finding a document: it used to mean searching through the files, checking them one by one, and going to the person responsible.",
         },
         {
           type: "quote",
           text: "Very satisfied with the work. The new system has helped make our team up to 50% more efficient. There is less manual work, and the data is more accurate. Fast and communicative.",
           original:
             "Sangat puas dengan hasil kerjanya. Sistem baru ini membantu meningkatkan efisiensi tim kami hingga 50%. Proses manual berkurang, dan datanya lebih akurat. Cepat dan komunikatif.",
-          attribution: "Agung Pramudya \u2014 Technical Manager, PT Adiwarna Pratama",
+          attribution: "Agung Pramudya, Technical Manager, PT Adiwarna Pratama",
         },
         { type: "h3", text: "What I can\u2019t claim" },
         {
           type: "p",
-          text: "Document volume at the company is low, so I have no measured throughput figure of my own; the 50% above is the Technical Manager\u2019s assessment. There is no approval or digital signature flow yet. Field inspectors and warehouse staff are not on the system. Roughly half the company\u2019s document work is still manual, by design rather than oversight.",
+          text: "Document volume at the company is low, so I have no measured throughput figure of my own; the 50% above is the Technical Manager\u2019s assessment. There is no approval or digital signature flow yet. Field inspectors and warehouse staff are not on the system. Roughly half the company\u2019s document work is still manual, by design.",
         },
       ],
     },
@@ -226,7 +226,7 @@ export const adiwarnaPratama: CaseStudy = {
       blocks: [
         {
           type: "p",
-          text: "I would design the whole flow before writing any code. I worked module by module, taking each document type as it came. It worked, but structural questions surfaced late: how documents relate to each other, which should share numbering, where approval will eventually sit. Deciding the format, data model and process rules up front would have made the build faster and the approval flow an addition rather than a retrofit.",
+          text: "I would design the whole flow before writing any code. I worked module by module, taking each document type as it came. It worked, but structural questions surfaced late: how documents relate to each other, which should share numbering, where approval will eventually sit. Deciding the format, data model and process rules up front would have made the build faster and left room to add the approval flow later without reworking what was there.",
         },
         {
           type: "p",
