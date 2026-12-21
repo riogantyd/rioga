@@ -6,7 +6,7 @@
 
 export const profile = {
   name: "Rioga Natayudha",
-  siteUrl: "https://rioga.vercel.app", // canonical, sitemap and social cards; domain from PORTFOLIO_BRIEF.md
+  siteUrl: "https://rioga.my.id", // canonical, sitemap and social cards
   shortName: "Rioga Natayudha",
   initial: "RN",
   role: "Product Manager and IT Business Analyst",

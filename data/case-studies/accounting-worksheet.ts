@@ -151,6 +151,7 @@ export const accountingWorksheet: CaseStudy = {
                 "Role-based access control",
                 "General ledger",
                 "Worksheet",
+                "Trial balance",
                 "Journal tracking",
                 "Breakdown",
                 "Adjustment",

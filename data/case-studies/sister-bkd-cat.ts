@@ -108,7 +108,7 @@ export const sisterBkdCat: CaseStudy = {
             },
           ],
           caption:
-            "Notice the marked steps: the first BKD sprint was kept light so the team could learn Scrum, and on CAT the user stories were written only after the code review and the stakeholder session. Seven BKD sprints and four CAT sprints make the 11.",
+            "Notice the marked steps: the first BKD sprint was kept light so the team could learn Scrum, and on CAT, which reached the team mid-development, the user stories were written only after the code review and the stakeholder session. Seven BKD sprints and four CAT sprints make the 11.",
         },
         { type: "h3", text: "Make acceptance criteria and definition of done non-negotiable" },
         {

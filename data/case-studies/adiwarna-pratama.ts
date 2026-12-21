@@ -119,7 +119,7 @@ export const adiwarnaPratama: CaseStudy = {
       blocks: [
         {
           type: "p",
-          text: "Nine operational documents, each generated from master data, validated on input, and searchable. I handled deployment, migrated the existing data, and set up the workstations alongside the build.",
+          text: "Nine operational documents, each generated from master data, validated on input, and searchable. I handled deployment, migrated the existing data, started the records that had none from zero, and set up the workstations alongside the build.",
         },
         {
           type: "image",
