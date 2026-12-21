@@ -84,7 +84,7 @@ export function Blocks({ blocks }: { blocks: Block[] }) {
             return (
               <figure key={i} className="my-xxl">
                 <div className="overflow-hidden rounded-lg border border-hairline-soft shadow-figure">
-                  <img src={b.src} alt={b.alt} loading="lazy" className="block h-auto w-full" />
+                  <img src={b.src} alt={b.alt} width={b.width} height={b.height} loading="lazy" decoding="async" className="block h-auto w-full" />
                 </div>
                 <figcaption className="pt-xs text-caption text-steel">{b.caption}</figcaption>
               </figure>

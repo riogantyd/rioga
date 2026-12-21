@@ -9,7 +9,7 @@ export const accountingWorksheet: CaseStudy = {
     "An internal worksheet system for an accounting and finance consultancy, run as a freelance project manager with a fully remote team of seven. Twelve modules were accepted at the client\u2019s UAT.",
   description:
     "Managing a remote team of seven to build 12 accounting modules, accepted at UAT, including one query that replaced a seven-step lookup run per transaction.",
-  thumbnail: "/images/work/accounting-worksheet/dashboard.png",
+  thumbnail: "/images/work/accounting-worksheet/dashboard.webp",
   thumbnailAlt:
     "Accounting system dashboard with one folder per client project. Client logos are masked.",
   card: {
@@ -52,7 +52,9 @@ export const accountingWorksheet: CaseStudy = {
         },
         {
           type: "image",
-          src: "/images/work/accounting-worksheet/dashboard.png",
+          src: "/images/work/accounting-worksheet/dashboard.webp",
+          width: 975,
+          height: 649,
           alt: "The consultant dashboard: a searchable grid of client project folders, with navigation for notifications, profile and access control.",
           caption:
             "The consultant dashboard. Notice that work is organized as one folder per client project. Client logos are masked.",

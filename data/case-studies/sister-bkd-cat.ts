@@ -9,7 +9,7 @@ export const sisterBkdCat: CaseStudy = {
     "As the only product manager, I ran a lecturer workload dashboard and an inherited test platform in parallel, with a team mostly new to Scrum. BKD is in use; SISTER-CAT reached staging.",
   description:
     "Sole PM intern on two national products for Ditjen Pendidikan Tinggi: about 400 backlog items in 11 sprints, 12 people. BKD in use; SISTER-CAT reached staging.",
-  thumbnail: "/images/work/sister-bkd-cat/bkd-dashboard.png",
+  thumbnail: "/images/work/sister-bkd-cat/bkd-dashboard.webp",
   thumbnailAlt:
     "BKD dashboard view showing lecturer workload reports by province on a map of Indonesia.",
   card: {
@@ -115,6 +115,18 @@ export const sisterBkdCat: CaseStudy = {
           type: "p",
           text: "Every user story carried explicit acceptance criteria and a specific definition of done. The point was QA: testers could check a feature against its written requirement instead of going back to developers to ask what it should do.",
         },
+        {
+          type: "story",
+          label: "Illustrative example in the format I used",
+          story:
+            "As a ministry data officer, I want to filter the BKD reporting map by year and institution type, so that I can compare lecturer workload reporting between academic and vocational institutions in each province.",
+          criteria: [
+            "The map and totals update to the chosen year and institution type.",
+            "Hovering a province shows its name and report count.",
+            "The chart downloads as JPG, PNG or PDF.",
+          ],
+          done: "Passes QA against the acceptance criteria, reviewed in sprint review, merged to staging.",
+        },
         { type: "h3", text: "On CAT, stop feature work to rebuild shared understanding" },
         {
           type: "p",
@@ -131,7 +143,9 @@ export const sisterBkdCat: CaseStudy = {
         },
         {
           type: "image",
-          src: "/images/work/sister-bkd-cat/bkd-dashboard.png",
+          src: "/images/work/sister-bkd-cat/bkd-dashboard.webp",
+          width: 1054,
+          height: 593,
           alt: "BKD reporting tab with a map of Indonesia shaded by province and a hover card on Kalimantan Barat.",
           caption:
             "The province breakdown on the Pelaporan BKD tab: BKD reports by institution location, shaded province by province, with detail on hover. The legend ranges are placeholders (XX – XX), and the hover figure should not be read as a real count.",

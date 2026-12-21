@@ -15,7 +15,7 @@ export type Block =
   // Quote: English text first; `original` holds the Indonesian original when translated.
   | { type: 'quote'; text: string; original?: string; attribution: string }
   // Real screenshot. Caption says what to notice and notes masking.
-  | { type: 'image'; src: string; alt: string; caption: string }
+  | { type: 'image'; src: string; width: number; height: number; alt: string; caption: string }
   // Screenshot not supplied yet: renders "Screenshot to be added".
   | { type: 'placeholder'; shows: string; caption: string }
   // Diagram redrawn from the case-study text (the caption gets "Diagram redrawn for this case study." appended).

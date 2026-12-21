@@ -8,9 +8,12 @@ import { profile } from '@/data/site';
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' });
 
 export const metadata: Metadata = {
-  title: `${profile.name}, Product Manager and IT Business Analyst`,
+  metadataBase: new URL(profile.siteUrl),
+  title: { default: `${profile.name}, ${profile.role}`, template: `%s | ${profile.name}` },
   description:
-    'I turn manual, paper-based operations into digital systems that non-technical teams actually use. Case studies in oil & gas inspection, government, education and professional services.',
+    'I turn manual, paper-based operations into digital systems that non-technical teams actually use, in oil & gas inspection, government, education and services.',
+  openGraph: { type: 'website', siteName: profile.name, locale: 'en_US' },
+  twitter: { card: 'summary_large_image' },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

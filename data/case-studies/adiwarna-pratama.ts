@@ -10,7 +10,7 @@ export const adiwarnaPratama: CaseStudy = {
     "An oil & gas inspection firm ran its operational documents on Word templates, a paper logbook and an archive room. I digitized the nine workflows that were already stable and advised against digitizing field forms and the warehouse yet.",
   description:
     "How I moved nine document workflows at an oil & gas inspection firm off Word and a paper archive, and why I advised against digitizing field forms yet.",
-  thumbnail: "/images/work/adiwarna-pratama/quotations.png",
+  thumbnail: "/images/work/adiwarna-pratama/quotations.webp",
   thumbnailAlt:
     "Quotations list in the Adiwarna operations system: a searchable table with export buttons. Customer and staff names are masked.",
   card: {
@@ -123,7 +123,9 @@ export const adiwarnaPratama: CaseStudy = {
         },
         {
           type: "image",
-          src: "/images/work/adiwarna-pratama/quotations.png",
+          src: "/images/work/adiwarna-pratama/quotations.webp",
+          width: 1519,
+          height: 1080,
           alt: "The quotations list: a searchable table with reference, date, customer, PIC and subject columns, and export buttons.",
           caption:
             "Every document type gets the same searchable list, which replaced the logbook-then-archive search. Customer and staff names are masked.",

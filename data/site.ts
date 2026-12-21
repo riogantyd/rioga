@@ -6,6 +6,7 @@
 
 export const profile = {
   name: "Rioga Natayudha",
+  siteUrl: "https://rioga.vercel.app", // canonical, sitemap and social cards; domain from PORTFOLIO_BRIEF.md
   shortName: "Rioga Natayudha",
   initial: "RN",
   role: "Product Manager and IT Business Analyst",
@@ -15,7 +16,7 @@ export const profile = {
   phoneDisplay: "0851-1136-0711",
   linkedin: "https://linkedin.com/in/rioganatayudha",
   cvPath: "/CV-Rioga-Natayudha.pdf", // file: public/CV-Rioga-Natayudha.pdf
-  heroPhoto: "/images/rioga.jpg",
+  heroPhoto: "/images/rioga.webp",
   cvFileName: "Rioga-Natayudha-CV.pdf",
   positioning: "Product Manager and IT Business Analyst in Jakarta.",
 };

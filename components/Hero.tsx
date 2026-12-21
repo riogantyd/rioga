@@ -9,8 +9,8 @@ export function Hero() {
         <img
           src={profile.heroPhoto}
           alt={`Portrait of ${profile.name}`}
-          width={800}
-          height={800}
+          width={520}
+          height={520}
           className="aspect-square w-32 rounded-lg object-cover object-top md:order-last md:w-full"
         />
         <div>

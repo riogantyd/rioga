@@ -11,7 +11,24 @@ export function generateStaticParams() {
 
 export function generateMetadata({ params }: { params: { slug: string } }) {
   const c = getCaseStudy(params.slug);
-  return c ? { title: `${c.cardTitle} | Rioga Natayudha`, description: c.description } : {};
+  if (!c) return {};
+  const url = `/work/${c.slug}/`;
+  return {
+    title: c.cardTitle,
+    description: c.description,
+    alternates: { canonical: url },
+    // Social cards are static PNGs in public/images/og/, one per case study (see README).
+    openGraph: {
+      type: 'article',
+      url,
+      siteName: profile.name,
+      locale: 'en_US',
+      title: c.cardTitle,
+      description: c.description,
+      images: [{ url: `/images/og/${c.slug}.png`, width: 1200, height: 630, alt: c.title }],
+    },
+    twitter: { card: 'summary_large_image', images: [`/images/og/${c.slug}.png`] },
+  };
 }
 
 const tap = 'inline-flex min-h-[44px] items-center md:min-h-0';

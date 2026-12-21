@@ -10,7 +10,7 @@ export const appiks: CaseStudy = {
     "APPIKS gives school counselors an early signal from a daily mood check-in instead of waiting for a student to report. It was validated with 120 users at 6 senior high schools and is not deployed.",
   description:
     "APPIKS, a school safeguarding platform built around a daily mood check-in. Product owner; validated with 120 users at 6 senior high schools, not deployed.",
-  thumbnail: "/images/work/appiks/mood-check-in.png",
+  thumbnail: "/images/work/appiks/mood-check-in.webp",
   thumbnailAlt:
     "APPIKS mood check-in screen asking how the student feels today, with four emoji choices.",
   card: {
@@ -90,7 +90,9 @@ export const appiks: CaseStudy = {
         },
         {
           type: "image",
-          src: "/images/work/appiks/mood-check-in.png",
+          src: "/images/work/appiks/mood-check-in.webp",
+          width: 1662,
+          height: 1080,
           alt: "APPIKS mood check-in screen asking how the student feels today, with four choices: Gembira, Netral, Sedih and Marah.",
           caption:
             "The whole check-in is one question and four choices (happy, neutral, sad, angry, in the Indonesian interface). Notice there is nothing to classify or name. No student data is shown on this screen.",
@@ -132,6 +134,19 @@ export const appiks: CaseStudy = {
         {
           type: "p",
           text: "Sending every bad day straight to a counselor would have flooded the counseling team and made students avoid the app, so we kept two ideas in a different form: logging, so the long-term pattern is read by a counselor rather than acted on by a rule, and gates, so the student escalates themselves at their own pace.",
+        },
+        {
+          type: "story",
+          label: "Illustrative example in the format I used",
+          story:
+            "As a student, I want to tell the app how I feel today with one tap, so that I can get support without having to report an incident.",
+          criteria: [
+            "Four moods are offered: Gembira, Netral, Sedih and Marah.",
+            "Choosing Sedih or Marah opens the not-okay path immediately, with no threshold.",
+            "At the end the student is asked whether they are okay now, then whether they want to see a counselor.",
+            "Every check-in is saved to the mood recap and the monthly calendar.",
+            "Homeroom teachers and counselors see their own students\u2019 patterns; the principal sees aggregates only.",
+          ],
         },
         { type: "h3", text: "Emotional data stays with the people who act on it" },
         {

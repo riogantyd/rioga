@@ -1,0 +1,7 @@
+{
+  "extends": "next/core-web-vitals",
+  "rules": {
+    // Static export with images.unoptimized: next/image adds nothing, so plain <img> with width, height and loading="lazy" is used.
+    "@next/next/no-img-element": "off"
+  }
+}
