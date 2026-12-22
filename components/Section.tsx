@@ -17,7 +17,7 @@ export function Section({
     <section
       id={id}
       aria-labelledby={`${id}-title`}
-      className={soft ? 'mt-section bg-surface-soft py-section lg:mt-section-lg lg:py-section-lg' : 'pt-section lg:pt-section-lg'}
+      className={soft ? 'mt-section-sm bg-surface-soft py-section-sm md:mt-section md:py-section lg:mt-section-lg lg:py-section-lg' : 'pt-section-sm md:pt-section lg:pt-section-lg'}
     >
       <div className="container-page">
         <div className={soft ? '' : 'border-t-2 border-ink pt-xl md:pt-xxl'}>

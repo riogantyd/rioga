@@ -11,7 +11,7 @@ export function Footer() {
     <footer className="border-t-2 border-ink">
       <div className="container-page flex flex-col gap-lg py-section-sm text-sm text-steel md:flex-row md:items-start md:justify-between">
         <div>
-          <p className="font-display text-h4 font-bold text-ink">{profile.name}</p>
+          <p className="font-display text-[18px] text-ink">{profile.name}</p>
           <p className="mt-xxs">{profile.positioning}</p>
         </div>
         <div className="md:shrink-0 md:text-right">

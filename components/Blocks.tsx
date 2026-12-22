@@ -1,13 +1,14 @@
 import type { Block } from '@/data/caseStudyTypes';
 import { useId } from 'react';
 import { Flow } from './Flow';
+import { Plus } from './Icons';
 
 // Phone: each row becomes a stacked card of label and value pairs, so nothing scrolls sideways.
 // From 768px: a real table; its scroll box is focusable and named by the caption, for keyboard and screen-reader users.
 function Table({ b }: { b: Extract<Block, { type: 'table' }> }) {
   const id = useId();
   return (
-    <figure className="my-xxl">
+    <figure className="my-xl">
       <ul aria-labelledby={id} className="border-b border-ink md:hidden">
         {b.rows.map((r, j) => (
           <li key={j} className="border-t border-ink py-md">
@@ -23,7 +24,7 @@ function Table({ b }: { b: Extract<Block, { type: 'table' }> }) {
           </li>
         ))}
       </ul>
-      <div role="region" tabIndex={0} aria-labelledby={id} className="hidden overflow-x-auto border border-ink md:block">
+      <div role="region" tabIndex={0} aria-labelledby={id} className="hidden overflow-x-auto border-2 border-ink md:block">
         <table aria-labelledby={id} className="w-full border-collapse text-left text-sm text-ink">
           <thead className="bg-surface">
             <tr>
@@ -70,7 +71,7 @@ export function Blocks({ blocks }: { blocks: Block[] }) {
             return <p key={i} className="mt-md text-prose text-charcoal">{b.text}</p>;
 
           case 'h3':
-            return <h3 key={i} className="mt-xxl text-h3 text-ink">{b.text}</h3>;
+            return <h3 key={i} className="mt-xl text-[18px] font-bold leading-[1.3] text-ink [font-family:var(--font-body)]">{b.text}</h3>;
 
           case 'ul':
             return (
@@ -83,9 +84,9 @@ export function Blocks({ blocks }: { blocks: Block[] }) {
 
           case 'quote':
             return (
-              <figure key={i} className="my-xxl rounded-lg border border-hairline p-xl md:p-xxl">
+              <figure key={i} className="my-xl border-l-4 border-accent pl-lg">
                 <blockquote>
-                  <p className="text-lead text-ink">&ldquo;{b.text}&rdquo;</p>
+                  <p className="text-lead italic text-ink">&ldquo;{b.text}&rdquo;</p>
                   {b.original && (
                     <p className="mt-md text-sm text-steel">
                       Original, in Indonesian: <span lang="id">&ldquo;{b.original}&rdquo;</span>
@@ -98,8 +99,8 @@ export function Blocks({ blocks }: { blocks: Block[] }) {
 
           case 'image':
             return (
-              <figure key={i} className="my-xxl">
-                <div className="overflow-hidden border border-ink">
+              <figure key={i} className="my-xl">
+                <div className="overflow-hidden border-2 border-ink">
                   <img src={b.src} alt={b.alt} width={b.width} height={b.height} loading="lazy" decoding="async" className="block h-auto w-full" />
                 </div>
                 <figcaption className="pt-xs text-caption text-steel">{b.caption}</figcaption>
@@ -108,8 +109,8 @@ export function Blocks({ blocks }: { blocks: Block[] }) {
 
           case 'placeholder':
             return (
-              <figure key={i} className="my-xxl">
-                <div className="flex aspect-[16/10] flex-col items-center justify-center rounded-lg border border-hairline bg-surface-soft p-xl text-center">
+              <figure key={i} className="my-xl">
+                <div className="flex aspect-[16/10] flex-col items-center justify-center border-2 border-dashed border-hairline bg-surface p-xl text-center">
                   <p className="text-md font-medium text-ink">Screenshot to be added</p>
                   <p className="mt-xxs text-sm text-steel">{b.shows}</p>
                 </div>
@@ -125,7 +126,7 @@ export function Blocks({ blocks }: { blocks: Block[] }) {
 
           case 'story':
             return (
-              <aside key={i} aria-label="User story" className="my-xxl border-2 border-ink p-xl">
+              <aside key={i} aria-label="User story" className="my-xl border-2 border-ink p-xl">
                 <p className="label-upper">
                   User story <span className="ml-xs">· {b.label}</span>
                 </p>
@@ -147,10 +148,10 @@ export function Blocks({ blocks }: { blocks: Block[] }) {
 
           case 'details':
             return (
-              <details key={i} className="group my-xl rounded-md border border-hairline-soft p-lg">
-                <summary className="flex min-h-[44px] cursor-pointer list-none items-center text-md font-medium text-ink [&::-webkit-details-marker]:hidden">
+              <details key={i} className="group/d my-lg border-2 border-hairline-soft px-md">
+                <summary className="flex min-h-[44px] cursor-pointer list-none items-center gap-md text-md font-semibold text-ink [&::-webkit-details-marker]:hidden">
                   {b.summary}
-                  <span aria-hidden className="ml-auto pl-md text-stone transition-transform duration-150 group-open:rotate-45">+</span>
+                  <Plus className="ml-auto h-4 w-4 shrink-0 transition-transform duration-150 group-open/d:rotate-45" />
                 </summary>
                 <div className="pb-xs">
                   <Blocks blocks={b.blocks} />

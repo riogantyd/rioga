@@ -7,7 +7,7 @@ type Status = 'idle' | 'sending' | 'sent' | 'error';
 
 const empty = (reason: string) => ({ name: '', email: '', company: '', reason, message: '', website: '' });
 
-const label = 'block text-sm font-medium text-ink';
+const label = 'block text-label uppercase text-ink';
 
 export function Contact() {
   const [form, setForm] = useState(empty(contact.reasons[0]));

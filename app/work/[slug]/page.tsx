@@ -1,9 +1,10 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { caseStudies, getCaseStudy, getNeighbours } from '@/data/caseStudies';
+import { caseStudies, getCaseStudy } from '@/data/caseStudies';
 import { profile } from '@/data/site';
 import { Blocks } from '@/components/Blocks';
-import { Toc } from '@/components/Toc';
+import { Arrow, Plus } from '@/components/Icons';
+import { ProjectCard } from '@/components/ProjectCard';
 
 export function generateStaticParams() {
   return caseStudies.map((c) => ({ slug: c.slug }));
@@ -31,144 +32,135 @@ export function generateMetadata({ params }: { params: { slug: string } }) {
   };
 }
 
-const tap = 'inline-flex min-h-[44px] items-center md:min-h-0';
-
-// Same template for every case study: header, summary box, three metrics,
-// then the prose column (max 720px) with a sticky contents list on the right from 1024px.
+// Laid out like a product page so the top answers "what is it and did it work" before any reading:
+// screenshot, name, status, three numbers, a spec list. The long story sits in sections that open on tap.
 export default function CaseStudyPage({ params }: { params: { slug: string } }) {
   const c = getCaseStudy(params.slug);
   if (!c) notFound();
-  const { next } = getNeighbours(params.slug);
-  const toc = c.sections.map((s, i) => ({ id: `s-${i}`, heading: s.heading }));
   const s = c.summary;
-  const lead = [
+  const specs = [
+    { label: 'Role', value: c.card.role },
+    { label: 'Timeline', value: s.timeline },
+    { label: 'Team', value: s.team },
+    ...(s.tools.length ? [{ label: 'Tools', value: s.tools.join(', ') }] : []),
+  ];
+  const glance = [
     { label: 'Problem', value: s.problem },
     { label: 'My role', value: s.role },
     { label: 'What I did', value: s.whatIDid },
     { label: 'Outcome', value: s.outcome },
   ];
+  const summary =
+    'flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-md py-sm [&::-webkit-details-marker]:hidden';
+  const marker = 'h-5 w-5 shrink-0 text-ink transition-transform duration-150 group-open/sec:rotate-45';
 
   return (
     <article>
-      <header className="container-page pt-section-sm">
-        <Link href="/#work" className={`${tap} text-sm font-medium text-steel transition-colors duration-150 hover:text-ink`}>
-          <span aria-hidden className="mr-xxs">←</span> All case studies
+      <div className="container-page pt-md md:pt-xxl">
+        <Link href="/#work" className="inline-flex min-h-[44px] items-center gap-xs text-sm font-semibold text-ink hover:text-accent-text">
+          <Arrow className="h-4 w-4 rotate-180" /> All projects
         </Link>
-        <div className="mt-xl max-w-prose">
-          <p className="label-upper">{c.category}</p>
-          <h1 className="mt-sm text-h1 text-ink [text-wrap:balance]">{c.title}</h1>
-          <p className="mt-md text-lead text-slate">{c.standfirst}</p>
-        </div>
 
-        <nav aria-label="On this page" className="mt-xl max-w-prose lg:hidden">
-          <details className="group rounded-md border border-hairline-soft px-lg py-xs">
-            <summary className="flex min-h-[44px] cursor-pointer list-none items-center text-sm font-medium text-ink [&::-webkit-details-marker]:hidden">
-              On this page
-              <span aria-hidden className="ml-auto pl-md text-stone transition-transform duration-150 group-open:rotate-45">+</span>
-            </summary>
-            <ol className="pb-sm">
-              {toc.map((t) => (
-                <li key={t.id}>
-                  <a href={`#${t.id}`} className="flex min-h-[44px] items-center text-sm text-steel hover:text-ink">
-                    {t.heading}
-                  </a>
+        <div className="mt-xs grid gap-lg lg:mt-md lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-start lg:gap-x-xxxl lg:gap-y-xxl">
+          <img
+            src={c.thumbnail}
+            alt={c.thumbnailAlt}
+            width={1600}
+            height={1000}
+            className="aspect-[16/10] w-full border-2 border-ink bg-surface object-cover object-left-top"
+          />
+
+          {/* From 1024px the facts stay in view on the right while the story scrolls on the left. */}
+          <div className="lg:sticky lg:top-24 lg:col-start-2 lg:row-span-2 lg:row-start-1">
+            <h1 className="text-h1 text-ink [text-wrap:balance]">{c.cardTitle}</h1>
+            <p className="mt-sm text-lead text-charcoal">{c.title}</p>
+            <p className="mt-md">
+              <span className="status-chip">{s.status}</span>
+            </p>
+
+            <ul aria-label="Key numbers" className="mt-lg border-y-2 border-ink">
+              {c.metrics.map((m) => (
+                <li key={m.label} className="grid grid-cols-[9.5rem_minmax(0,1fr)] items-center gap-md border-t border-hairline-soft py-sm first:border-t-0">
+                  <span className="font-display text-[26px] leading-none tracking-[-0.02em] text-ink">{m.value}</span>
+                  <span className="text-sm text-steel">{m.label}</span>
                 </li>
               ))}
-            </ol>
+            </ul>
+
+            <dl className="mt-md">
+              {specs.map((d) => (
+                <div key={d.label} className="grid grid-cols-[5.5rem_minmax(0,1fr)] gap-md py-xs">
+                  <dt className="label-upper pt-[3px]">{d.label}</dt>
+                  <dd className="text-sm text-ink">{d.value}</dd>
+                </div>
+              ))}
+            </dl>
+
+            <div className="mt-lg hidden gap-sm md:flex">
+              <Link href="/#contact" className="btn-primary">
+                Get in touch
+              </Link>
+              <a href={profile.cvPath} download={profile.cvFileName} className="btn-secondary">
+                Download CV
+              </a>
+            </div>
+          </div>
+
+        <div className="mt-xs border-t-2 border-ink lg:col-start-1 lg:mt-0">
+          <details open className="group/sec border-b-2 border-ink">
+            <summary className={summary}>
+              <h2 className="text-h3 text-ink">At a glance</h2>
+              <Plus className={marker} />
+            </summary>
+            <div className="pb-xl">
+              <dl className="space-y-md">
+                {glance.map((d) => (
+                  <div key={d.label}>
+                    <dt className="text-h4 text-ink">{d.label}</dt>
+                    <dd className="mt-xxs text-md text-charcoal">{d.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
           </details>
-        </nav>
-
-        {/* case-summary: readable on its own without the rest of the page */}
-        <section aria-label="Summary" className="mt-xxl border-t-2 border-ink bg-surface p-xl md:p-xxl">
-          <dl className="grid gap-lg md:grid-cols-2">
-            {lead.map((d) => (
-              <div key={d.label}>
-                <dt className="text-h4 text-ink">{d.label}</dt>
-                <dd className="mt-xxs text-md text-charcoal">{d.value}</dd>
-              </div>
-            ))}
-          </dl>
-          <dl className="mt-xl grid gap-lg border-t border-hairline pt-lg sm:grid-cols-2 lg:grid-cols-4">
-            <div>
-              <dt className="label-upper">Team</dt>
-              <dd className="mt-xxs text-sm text-charcoal">{s.team}</dd>
-            </div>
-            <div>
-              <dt className="label-upper">Timeline</dt>
-              <dd className="mt-xxs text-sm text-charcoal">{s.timeline}</dd>
-            </div>
-            {s.tools.length > 0 && (
-              <div>
-                <dt className="label-upper">Tools</dt>
-                <dd className="mt-xs flex flex-wrap gap-xxs">
-                  {s.tools.map((t) => (
-                    <span key={t} className="tag-chip">
-                      {t}
-                    </span>
-                  ))}
-                </dd>
-              </div>
-            )}
-            <div>
-              <dt className="label-upper">Status</dt>
-              <dd className="mt-xs">
-                <span className="status-chip">{s.status}</span>
-              </dd>
-            </div>
-          </dl>
-        </section>
-
-        <ul aria-label="Key numbers" className="mt-xxl grid gap-lg md:grid-cols-3">
-          {c.metrics.map((m) => (
-            <li key={m.label} className="border-l-2 border-accent py-md pl-lg">
-              <p className="font-display text-[44px] font-bold leading-none tracking-[-0.04em] text-ink md:text-[56px]">{m.value}</p>
-              <p className="mt-xs text-sm text-steel">{m.label}</p>
-            </li>
-          ))}
-        </ul>
-      </header>
-
-      <div className="container-page py-section lg:grid lg:grid-cols-[minmax(0,720px)_220px] lg:gap-section lg:py-section-lg">
-        <div className="min-w-0">
 
           {c.sections.map((sec, i) => (
-            <section key={i} id={`s-${i}`} aria-labelledby={`s-${i}-title`} className={i > 0 ? 'mt-section-sm' : undefined}>
-              <h2 id={`s-${i}-title`} className="text-h2 text-ink">
-                {sec.heading}
-              </h2>
-              <Blocks blocks={sec.blocks} />
-            </section>
+            <details key={i} className="group/sec border-b-2 border-ink">
+              <summary className={summary}>
+                <h2 className="text-h3 text-ink">{sec.heading}</h2>
+                <Plus className={marker} />
+              </summary>
+              <div className="pb-xl">
+                <Blocks blocks={sec.blocks} />
+              </div>
+            </details>
           ))}
         </div>
-
-        <aside className="hidden lg:block">
-          <Toc items={toc} />
-        </aside>
+        </div>
       </div>
 
-      <footer className="container-page pb-section lg:pb-section-lg">
-        <Link href={`/work/${next.slug}`} className="block border-2 border-ink p-xl transition-colors duration-150 hover:bg-surface-soft md:p-xxl">
-          <p className="label-upper">Next case study</p>
-          <p className="mt-sm text-h3 text-ink">{next.cardTitle}</p>
-          <p className="mt-xs text-md text-slate">{next.card.problem}</p>
-          <span className="text-link mt-lg inline-block">Read case study</span>
-        </Link>
+      <section aria-labelledby="more-title" className="container-page py-section lg:py-section-lg">
+        <h2 id="more-title" className="text-h2 text-ink">
+          More projects
+        </h2>
+        <ul className="mt-xl grid gap-lg sm:grid-cols-2 lg:grid-cols-3">
+          {caseStudies
+            .filter((o) => o.slug !== c.slug)
+            .map((o) => (
+              <ProjectCard key={o.slug} c={o} />
+            ))}
+        </ul>
+      </section>
 
-        <div className="mt-section-sm">
-          <h2 className="text-h2 text-ink">Hiring, or have a process to digitize?</h2>
-          <p className="mt-sm max-w-prose text-md text-slate">
-            Download my CV if you are hiring for a product or analyst role, or get in touch if you have a manual process that needs to become a system.
-          </p>
-          <div className="mt-xl flex flex-wrap gap-sm">
-            <a href={profile.cvPath} download={profile.cvFileName} className="btn-primary">
-              Download CV
-            </a>
-            <Link href="/#contact" className="btn-secondary">
-              Get in touch
-            </Link>
-          </div>
-        </div>
-      </footer>
+      {/* Phone action bar. Sticky, not fixed, so it lets go at the end of the article and never covers the footer. */}
+      <div className="sticky bottom-0 z-40 flex gap-xs border-t-2 border-ink bg-canvas px-lg pb-[max(8px,env(safe-area-inset-bottom))] pt-xs md:hidden">
+        <Link href="/#contact" className="btn-primary flex-1">
+          Get in touch
+        </Link>
+        <a href={profile.cvPath} download={profile.cvFileName} className="btn-secondary">
+          CV
+        </a>
+      </div>
     </article>
   );
 }

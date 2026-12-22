@@ -2,67 +2,67 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Design tokens from DESIGN.md (direction A, Swiss grid). Light theme only. */
+/* Design tokens from DESIGN.md (VoiceBox). Light theme only. Phone sizes first. */
 :root {
-  --color-primary: #111111;
-  --color-on-primary: #ffffff;
-  --color-accent: #2b3ff5; /* cobalt: 6.7:1 on white, so it may also carry text */
-  --color-accent-hover: #1a2bd0;
-  --color-accent-text: #2b3ff5;
-  --color-accent-soft: #eef0fe;
-  --color-canvas: #ffffff;
-  --color-surface: #f7f7f7;
-  --color-surface-soft: #fafafa;
-  --color-hairline: #e5e5e5;
-  --color-hairline-soft: #ededed;
-  --color-ink: #111111;
-  --color-charcoal: #1c1c1e;
-  --color-slate: #3a3a3c;
-  --color-steel: #5a5a5c;
-  --color-stone: #888888; /* borders and decorative icons only, never text */
-  --color-error: #c0392b;
+  --color-primary: #0a0a0a;
+  --color-on-primary: #fafafa;
+  --color-accent: #ef4444; /* marks, rules and borders only: 3.6:1 on the page, too low for text */
+  --color-accent-strong: #dc2626; /* red fills that carry white text */
+  --color-accent-text: #b91c1c; /* the red that may carry text */
+  --color-accent-soft: #fef2f2;
+  --color-canvas: #fafafa;
+  --color-surface: #f5f5f5;
+  --color-surface-soft: #f5f5f5;
+  --color-hairline: #d4d4d4;
+  --color-hairline-soft: #e5e5e5;
+  --color-ink: #0a0a0a;
+  --color-charcoal: #0a0a0a;
+  --color-slate: #525252;
+  --color-steel: #525252;
+  --color-stone: #a3a3a3; /* decoration only, never text */
+  --color-error: #b91c1c;
 
-  /* Responsive type, phone / tablet / desktop: display 42/60/80, heading-1 34/44/56,
-     heading-2 30/38/48, stat 56/80/104, prose 17/18. */
-  --fs-display: 42px;
-  --fs-h1: 34px;
-  --fs-h2: 30px;
-  --fs-stat: 56px;
-  --fs-prose: 17px;
-}
-@media (min-width: 480px) {
-  :root { --fs-prose: 18px; }
+  /* Type, phone / tablet / desktop: display 36/44/56, headline 28/32/38, subhead 20/24,
+     body large 18/20, body 16/17, stat 40/48/56. */
+  --fs-display: 36px;
+  --fs-h1: 28px;
+  --fs-h2: 28px;
+  --fs-h3: 20px;
+  --fs-lead: 18px;
+  --fs-prose: 16px;
+  --fs-stat: 40px;
 }
 @media (min-width: 768px) {
-  :root { --fs-display: 60px; --fs-h1: 44px; --fs-h2: 38px; --fs-stat: 80px; }
+  :root { --fs-display: 44px; --fs-h1: 32px; --fs-h2: 32px; --fs-h3: 24px; --fs-lead: 20px; --fs-prose: 17px; --fs-stat: 48px; }
 }
 @media (min-width: 1024px) {
-  :root { --fs-display: 80px; --fs-h1: 56px; --fs-h2: 48px; --fs-stat: 104px; }
+  :root { --fs-display: 56px; --fs-h1: 38px; --fs-h2: 38px; --fs-stat: 56px; }
 }
 
 html { scroll-padding-top: 80px; }
 body { @apply bg-canvas font-sans text-md text-charcoal antialiased; }
-:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
-h1, h2, h3, .font-display { font-family: var(--font-display), var(--font-inter), sans-serif; }
+:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 2px; }
+::selection { background: var(--color-ink); color: var(--color-canvas); }
+/* Archivo Black has one weight; never let the browser fake a bolder one. */
+h1, h2, h3, .font-display { font-family: var(--font-display), 'Arial Black', sans-serif; font-weight: 400; font-synthesis: none; }
 
 @layer components {
-  .container-page { @apply mx-auto w-full max-w-page px-xl md:px-xxl; }
+  .container-page { @apply mx-auto w-full max-w-page px-lg md:px-xxl; }
 
   .btn {
-    @apply inline-flex min-h-[48px] shrink-0 items-center justify-center gap-xs whitespace-nowrap px-xl py-sm text-button font-semibold transition-colors duration-150;
+    @apply inline-flex min-h-[48px] shrink-0 items-center justify-center gap-xs whitespace-nowrap border-2 px-xl py-xs text-button uppercase transition-colors duration-150;
   }
-  .btn-primary { @apply btn bg-primary text-on-primary hover:bg-accent; }
-  .btn-accent { @apply btn bg-accent text-on-primary hover:bg-[var(--color-accent-hover)]; }
-  .btn-secondary { @apply btn border-2 border-ink bg-transparent text-ink hover:bg-ink hover:text-on-primary; }
+  .btn-primary { @apply btn border-primary bg-primary text-on-primary hover:border-[var(--color-accent-strong)] hover:bg-[var(--color-accent-strong)]; }
+  .btn-secondary { @apply btn border-ink bg-transparent text-ink hover:bg-ink hover:text-on-primary; }
 
   .text-link {
-    @apply font-medium text-accent-text underline decoration-1 underline-offset-4 transition-colors duration-150 hover:text-ink;
+    @apply font-semibold text-ink underline decoration-accent decoration-2 underline-offset-4 transition-colors duration-150 hover:text-accent-text;
   }
-  .label-upper { @apply text-label uppercase tracking-[0.1em] text-steel; }
-  .tag-chip { @apply inline-block rounded-sm bg-surface px-xs py-[2px] font-mono text-meta text-steel; }
-  .status-chip { @apply inline rounded-full bg-accent-soft px-[10px] py-[2px] text-sm font-medium leading-[1.9] text-accent-text [box-decoration-break:clone]; }
+  .label-upper { @apply text-label uppercase text-steel; }
+  .tag-chip { @apply inline-block border-2 border-hairline px-xs py-[2px] text-label uppercase text-steel; }
+  .status-chip { @apply inline-block border-2 border-ink px-xs py-[2px] text-label uppercase text-ink; }
   .text-input {
-    @apply h-11 w-full rounded-md border border-hairline bg-canvas px-md py-sm text-md text-ink;
+    @apply min-h-[48px] w-full border-2 border-hairline bg-canvas px-md py-sm text-md text-ink focus:border-ink;
   }
 }
 

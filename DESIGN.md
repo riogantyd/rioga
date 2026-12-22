@@ -1,405 +1,344 @@
----
-version: alpha
-name: Rioga-portfolio
-description: Swiss-grid portfolio for a product manager and IT business analyst (direction A). White canvas, near-black ink, one cobalt accent, Space Grotesk for headings and big numbers, Inter for prose. Strong 2px ink rules instead of cards and shadows, square corners, numbered project rows. Documentation-style case studies (prose column plus a right-hand table of contents). Readability beats decoration everywhere.
+# VoiceBox
 
-colors:
-  primary: "#111111"
-  on-primary: "#ffffff"
-  accent: "#2b3ff5"
-  accent-hover: "#1a2bd0"
-  accent-text: "#2b3ff5"
-  accent-soft: "#eef0fe"
-  canvas: "#ffffff"
-  surface: "#f7f7f7"
-  surface-soft: "#fafafa"
-  hairline: "#e5e5e5"
-  hairline-soft: "#ededed"
-  ink: "#111111"
-  charcoal: "#1c1c1e"
-  slate: "#3a3a3c"
-  steel: "#5a5a5c"
-  stone: "#888888"
-  on-dark: "#ffffff"
-  error: "#c0392b"
-
-typography:
-  display:
-    fontFamily: Space Grotesk
-    fontSize: 80px
-    fontWeight: 700
-    lineHeight: 1.00
-    letterSpacing: -0.03em
-  heading-1:
-    fontFamily: Space Grotesk
-    fontSize: 56px
-    fontWeight: 700
-    lineHeight: 1.05
-    letterSpacing: -0.03em
-  heading-2:
-    fontFamily: Space Grotesk
-    fontSize: 48px
-    fontWeight: 700
-    lineHeight: 1.08
-    letterSpacing: -0.03em
-  heading-3:
-    fontFamily: Space Grotesk
-    fontSize: 24px
-    fontWeight: 700
-    lineHeight: 1.15
-    letterSpacing: -0.02em
-  heading-4:
-    fontFamily: Inter
-    fontSize: 18px
-    fontWeight: 600
-    lineHeight: 1.40
-  lead:
-    fontFamily: Inter
-    fontSize: 20px
-    fontWeight: 400
-    lineHeight: 1.55
-  body-prose:
-    fontFamily: Inter
-    fontSize: 18px
-    fontWeight: 400
-    lineHeight: 1.70
-  body-md:
-    fontFamily: Inter
-    fontSize: 16px
-    fontWeight: 400
-    lineHeight: 1.60
-  body-md-medium:
-    fontFamily: Inter
-    fontSize: 16px
-    fontWeight: 500
-    lineHeight: 1.60
-  body-sm:
-    fontFamily: Inter
-    fontSize: 14px
-    fontWeight: 400
-    lineHeight: 1.55
-  body-sm-medium:
-    fontFamily: Inter
-    fontSize: 14px
-    fontWeight: 500
-    lineHeight: 1.55
-  caption:
-    fontFamily: Inter
-    fontSize: 14px
-    fontWeight: 400
-    lineHeight: 1.45
-  label-upper:
-    fontFamily: Inter
-    fontSize: 12px
-    fontWeight: 600
-    lineHeight: 1.40
-    letterSpacing: 0.6px
-  stat-number:
-    fontFamily: Space Grotesk
-    fontSize: 104px
-    fontWeight: 700
-    lineHeight: 1.00
-    letterSpacing: -0.05em
-  button-md:
-    fontFamily: Inter
-    fontSize: 15px
-    fontWeight: 600
-    lineHeight: 1.30
-  meta-mono:
-    fontFamily: Geist Mono
-    fontSize: 13px
-    fontWeight: 400
-    lineHeight: 1.40
-
-rounded:
-  xs: 0
-  sm: 0
-  md: 0
-  lg: 0
-  full: 9999px
-
-spacing:
-  xxs: 4px
-  xs: 8px
-  sm: 12px
-  md: 16px
-  lg: 20px
-  xl: 24px
-  xxl: 32px
-  xxxl: 40px
-  section-sm: 48px
-  section: 64px
-  section-lg: 96px
-
-components:
-  button-primary:
-    backgroundColor: "{colors.primary}"
-    textColor: "{colors.on-primary}"
-    typography: "{typography.button-md}"
-    rounded: "{rounded.full}"
-    padding: "12px 22px"
-  button-secondary:
-    backgroundColor: "transparent"
-    textColor: "{colors.ink}"
-    typography: "{typography.button-md}"
-    rounded: "{rounded.full}"
-    padding: "12px 22px"
-    border: "1px solid {colors.hairline}"
-  text-link:
-    backgroundColor: "transparent"
-    textColor: "{colors.accent-text}"
-    typography: "{typography.body-md-medium}"
-  nav-bar:
-    backgroundColor: "{colors.canvas}"
-    textColor: "{colors.steel}"
-    typography: "{typography.body-sm-medium}"
-    height: 64px
-    border: "0 0 1px {colors.hairline-soft} solid"
-  stat-tile:
-    backgroundColor: "{colors.canvas}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.lg}"
-    padding: "{spacing.xl}"
-    border: "1px solid {colors.hairline}"
-  project-card:
-    backgroundColor: "{colors.canvas}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.lg}"
-    padding: "0"
-    border: "1px solid {colors.hairline}"
-  audience-card:
-    backgroundColor: "{colors.surface}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.lg}"
-    padding: "{spacing.xxl}"
-  case-summary:
-    backgroundColor: "{colors.surface}"
-    textColor: "{colors.charcoal}"
-    typography: "{typography.body-md}"
-    rounded: "{rounded.lg}"
-    padding: "{spacing.xl}"
-  metric-row-item:
-    backgroundColor: "transparent"
-    textColor: "{colors.ink}"
-    padding: "{spacing.md} 0"
-    border: "0 0 0 2px {colors.accent} solid"
-  figure-frame:
-    backgroundColor: "{colors.canvas}"
-    rounded: "{rounded.lg}"
-    padding: "0"
-    border: "1px solid {colors.hairline-soft}"
-    shadow: "rgba(0, 0, 0, 0.08) 0px 12px 32px -8px"
-  figure-caption:
-    backgroundColor: "transparent"
-    textColor: "{colors.steel}"
-    typography: "{typography.caption}"
-    padding: "{spacing.xs} 0 0"
-  diagram-panel:
-    backgroundColor: "{colors.surface-soft}"
-    rounded: "{rounded.lg}"
-    padding: "{spacing.xl}"
-    border: "1px solid {colors.hairline}"
-  story-card:
-    backgroundColor: "{colors.canvas}"
-    textColor: "{colors.charcoal}"
-    typography: "{typography.body-md}"
-    rounded: "{rounded.lg}"
-    padding: "{spacing.xl}"
-    border: "1px solid {colors.hairline}"
-  quote-card:
-    backgroundColor: "{colors.canvas}"
-    textColor: "{colors.ink}"
-    typography: "{typography.lead}"
-    rounded: "{rounded.lg}"
-    padding: "{spacing.xxl}"
-    border: "1px solid {colors.hairline}"
-  tag-chip:
-    backgroundColor: "{colors.surface}"
-    textColor: "{colors.steel}"
-    typography: "{typography.meta-mono}"
-    rounded: "{rounded.sm}"
-    padding: "2px 8px"
-  status-chip:
-    backgroundColor: "{colors.accent-soft}"
-    textColor: "{colors.accent-text}"
-    typography: "{typography.body-sm-medium}"
-    rounded: "{rounded.full}"
-    padding: "2px 10px"
-  details-item:
-    backgroundColor: "{colors.canvas}"
-    rounded: "{rounded.md}"
-    padding: "{spacing.lg}"
-    border: "1px solid {colors.hairline-soft}"
-  data-table:
-    backgroundColor: "{colors.canvas}"
-    textColor: "{colors.ink}"
-    typography: "{typography.body-sm}"
-    rounded: "{rounded.md}"
-    border: "1px solid {colors.hairline}"
-  toc-item:
-    backgroundColor: "transparent"
-    textColor: "{colors.steel}"
-    typography: "{typography.body-sm}"
-    padding: "{spacing.xxs} 0"
-  toc-item-active:
-    backgroundColor: "transparent"
-    textColor: "{colors.ink}"
-    typography: "{typography.body-sm-medium}"
-    border: "0 0 0 2px {colors.accent} solid"
-  text-input:
-    backgroundColor: "{colors.canvas}"
-    textColor: "{colors.ink}"
-    typography: "{typography.body-md}"
-    rounded: "{rounded.md}"
-    padding: "{spacing.sm} {spacing.md}"
-    border: "1px solid {colors.hairline}"
-    height: 44px
-  footer-region:
-    backgroundColor: "{colors.canvas}"
-    textColor: "{colors.steel}"
-    typography: "{typography.body-sm}"
-    padding: "{spacing.section-sm} {spacing.xl}"
-    border: "1px 0 0 0 {colors.hairline} solid"
----
+Bold, opinionated, magazine-style.
 
 ## Overview
 
-Direction A, Swiss grid. The page is built from type and rules, not boxes: a very large Space Grotesk headline, giant proof numbers, and 2px ink rules that open every section. The home page lets a recruiter or client understand who Rioga is, what he does, and the proof behind it within 30 seconds. Case studies switch to a documentation layout: one comfortable prose column with a sticky table of contents on the right.
-
-There is one accent color, cobalt. It carries the main call to action, project numbers, the last proof number, links, the active table-of-contents item, and the line beside a key metric. Everything else is black, white, and grays.
-
-**Key characteristics**
-- White canvas, near-black ink, 2px ink rules for structure, 1px rules inside lists, no shadows.
-- One accent (`{colors.accent}`), about 6.7:1 on white, so it may carry text.
-- Space Grotesk for headings, project titles and big numbers; Inter for prose and UI; Geist Mono only for short metadata.
-- Square corners everywhere except the status chip.
-- Real screenshots, framed with a 1px ink border, and redrawn diagrams are the main visuals. No stock illustrations, no decorative drawings.
-- Phones get their own arrangement, not a shrunken desktop: portrait beside the role line, full-width buttons, numbers as rows, screenshots under the text, tables as stacked cards.
-
-Credit: the token structure and component language started from the Mintlify-inspired DESIGN.md in VoltAgent/awesome-design-md (MIT License). This site is not affiliated with Mintlify and must not use its name, logo, wordmark, illustrations, or customer logos.
+VoiceBox is a high-contrast editorial design system for opinion blogs and cultural commentary sites. It channels the energy of print magazines — massive headlines, stark black-and-white foundations, and a single aggressive red accent that punctuates like an exclamation mark. The density is intentionally mixed: bold, oversized headers create dramatic entries while compact body text maintains readability for long-form argument. Every element is flat and sharp, with borders doing all the structural work.
 
 ## Colors
 
-### Accent
-- **Accent** (`{colors.accent}`): primary call to action, project numbers, links, the last proof number, active TOC indicator, the left line on metric items, focus ring.
-- **Accent hover** (`{colors.accent-hover}`): hover state of the accent button.
-- **Accent soft** (`{colors.accent-soft}`): background of status chips.
+### Brand Palette
 
-### Surfaces
-- **Canvas** (`{colors.canvas}`): page background.
-- **Surface** (`{colors.surface}`): case summary box, tag chips.
-- **Surface soft** (`{colors.surface-soft}`): diagram panels and the Approach band.
-- **Ink rules**: 2px at the top of sections, the nav, the proof numbers and the summary box; 1px between project rows and table rows.
-- **Hairline**: 1px dividers inside the phone layout of the proof numbers and forms.
+| Token     | Hex       | Role                                         |
+|-----------|-----------|-----------------------------------------------|
+| Primary   | `#0A0A0A` | Black — headings, primary UI, dominant tone    |
+| Secondary | `#EF4444` | Red — accent, emphasis, editorial highlights   |
+| Tertiary  | `#FAFAFA` | White — backgrounds, inverse text              |
 
-### Text
-- **Ink** (`{colors.ink}`): headings, primary labels, button text on light.
-- **Charcoal** (`{colors.charcoal}`): body prose.
-- **Slate** (`{colors.slate}`): secondary text.
-- **Steel** (`{colors.steel}`): captions, meta rows, footer. The lightest color allowed for any text (about 6.9:1 on white).
-- **Stone** (`{colors.stone}`): decorative icons only, never text.
+### Surface Palette
+
+| Token          | Hex       | Role                                    |
+|----------------|-----------|------------------------------------------|
+| Background     | `#FAFAFA` | Pure white page background               |
+| Surface        | `#F5F5F5` | Card backgrounds, aside blocks           |
+| Surface Raised | `#E5E5E5` | Hover backgrounds, pull-quote blocks     |
+
+### Content Palette
+
+| Token          | Hex       | Role                                  |
+|----------------|-----------|---------------------------------------|
+| Text Primary   | `#0A0A0A` | Headlines, body copy                  |
+| Text Secondary | `#525252` | Bylines, datelines, secondary prose   |
+| Text Tertiary  | `#A3A3A3` | Placeholders, disabled text           |
+
+### Border Palette
+
+| Token         | Hex       |
+|---------------|-----------|
+| Border Subtle | `#E5E5E5` |
+| Border Medium | `#D4D4D4` |
+| Border Strong | `#0A0A0A` |
+
+### Semantic Colors
+
+| Token   | Hex       |
+|---------|-----------|
+| Success | `#16A34A` |
+| Warning | `#CA8A04` |
+| Error   | `#EF4444` |
+| Info    | `#0A0A0A` |
 
 ## Typography
 
-- **Space Grotesk** (700) for h1–h3, project titles, project numbers and proof numbers.
-- **Inter** for prose, UI, labels and buttons. Fallbacks: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif.
-- **Geist Mono** for tool chips (Jira, Laravel) only. Never for sentences.
-- Case-study prose uses `{typography.body-prose}` (18px, line-height 1.7) inside a column of 640–720px.
-- Nothing below 14px except `{typography.label-upper}` labels (12px, tracked 0.1em).
+### Font Stack
 
-| Token | Phone / tablet / desktop | Use |
-|---|---|---|
-| `display` | 42 / 60 / 80px | Home hero headline only |
-| `heading-1` | 34 / 44 / 56px | Case-study title |
-| `heading-2` | 30 / 38 / 48px | Section titles |
-| `heading-3` | 24px | Project titles, subsections |
-| `heading-4` | 18px | Small headings, summary labels |
-| `lead` | 20px | Hero subtitle, section intros, standfirst, quotes |
-| `body-prose` | 17 / 18px | Case-study body |
-| `body-md` | 16px | UI text, forms |
-| `body-sm` | 14px | Meta rows, TOC, tables |
-| `stat-number` | 56 / 80 / 104px | Home proof numbers (case-study metrics use 44 / 56px) |
+| Role             | Font                                                        |
+|------------------|-------------------------------------------------------------|
+| Display/Headings | Archivo Black, Impact, 'Arial Black', sans-serif            |
+| UI/Body          | Work Sans, -apple-system, 'Segoe UI', Helvetica, sans-serif |
+| Mono/Code        | Space Mono, 'Courier New', Consolas, monospace              |
 
-## Layout
+### Type Scale
 
-- Base unit 4px; use spacing tokens only.
-- Home: max width 1120px, 24px side padding on mobile, 32px on desktop. Sections separated by `{spacing.section-lg}` on desktop and `{spacing.section}` on mobile.
-- Case study, desktop (≥1024px): prose column max 720px plus a sticky TOC column of about 220px on the right, 64px gap. Below 1024px the TOC becomes a collapsible "On this page" block under the title.
-- Home hero: from 768px a text column plus a portrait column (200px, 260px from 1024px). Below 768px a 72px portrait sits beside the role line and the buttons go full width.
-- Proof numbers: three ruled columns from 768px; below that, one row each, number on the left and label on the right.
-- Projects: numbered rows. From 768px number, text and a screenshot side by side; below that the screenshot goes full width under the text.
-- Every image and diagram fits its column. Tables become stacked label-and-value cards below 768px, so nothing scrolls sideways on a phone.
+| Level        | Font          | Size   | Weight | Line Height | Letter Spacing | Usage                         |
+|--------------|---------------|--------|--------|-------------|----------------|-------------------------------|
+| Display      | Archivo Black | 56px   | 400    | 1.05        | -0.03em        | Hero opinion headlines        |
+| Headline     | Archivo Black | 38px   | 400    | 1.1         | -0.02em        | Article titles                |
+| Subhead      | Archivo Black | 24px   | 400    | 1.2         | -0.01em        | Section breaks                |
+| Body Large   | Work Sans     | 20px   | 400    | 1.65        | 0              | Lede paragraphs, pull quotes  |
+| Body         | Work Sans     | 16px   | 400    | 1.7         | 0              | Default article text          |
+| Body Small   | Work Sans     | 14px   | 400    | 1.6         | 0              | Sidebar, related links        |
+| Caption      | Work Sans     | 12px   | 500    | 1.5         | 0.01em         | Photo credits, timestamps     |
+| Overline     | Work Sans     | 11px   | 700    | 1.4         | 0.12em         | Section labels, rubrics       |
+| Code         | Space Mono    | 14px   | 400    | 1.6         | 0              | Inline code, embeds           |
 
-## Elevation
+## Spacing
 
-Flat. No shadows, no hover lifts or glows. Depth comes from 2px ink rules and 1px ink frames on screenshots.
+| Property                    | Value   |
+|-----------------------------|---------|
+| Base unit                   | 8px     |
+| Scale                       | 4, 8, 16, 24, 32, 48, 64, 96 |
+| Component padding — small   | 8px     |
+| Component padding — medium  | 16px    |
+| Component padding — large   | 32px    |
+| Section spacing — mobile    | 48px    |
+| Section spacing — tablet    | 64px    |
+| Section spacing — desktop   | 96px    |
 
-## Shapes
+## Border Radius
 
-- Everything is square: cards, figures, inputs, tables, buttons.
-- The status chip is the one pill (`{rounded.full}`).
-- Buttons: accent fill for the main action, ink fill for Download CV in the nav and the audience cards, 2px ink outline for secondary actions.
+| Token  | Value | Usage                               |
+|--------|-------|-------------------------------------|
+| None   | 0px   | All elements — default              |
+| Small  | 0px   | Not used                            |
+| Medium | 0px   | Not used                            |
+| Large  | 0px   | Not used                            |
+| XL     | 0px   | Not used                            |
+| Full   | 9999px| Author avatar thumbnails only       |
+
+Sharp, square edges are mandatory across every component. The magazine aesthetic demands geometric precision.
+
+## Shadows
+
+**Philosophy:** VoiceBox is completely flat with borders. Hierarchy comes from weight, scale, and black-white contrast — never from elevation.
+
+| Level   | CSS Value | Usage                            |
+|---------|-----------|----------------------------------|
+| Subtle  | `none`    | —                                |
+| Medium  | `none`    | —                                |
+| Large   | `none`    | —                                |
+| Overlay | `none`    | —                                |
+
+**Special — Focus Ring:** `0 0 0 2px #FAFAFA, 0 0 0 4px #0A0A0A` — stark black focus indicator.
+
+**Special — Red Underline:** A 3px bottom border in `#EF4444` used as a highlight accent on featured articles and active nav items.
 
 ## Components
 
-### Navigation
-`nav-bar`: sticky white bar, 64px, name on the left, links (Work, About, Approach, Services, Contact) and a `button-primary` "Download CV" on the right. Collapses to a menu button below 768px. Keep the skip link as the first focusable element.
+### Buttons
 
-### Buttons and links
-- `button-primary`: the main action in each view (Download CV, Send message).
-- `button-secondary`: the second action (See my work, LinkedIn).
-- `text-link`: inline links in prose, `{colors.accent-text}` with an underline that is always visible in prose.
-- Minimum touch target 44px on mobile.
+**Primary**
+- Background: `#0A0A0A`
+- Text: `#FAFAFA`
+- Border: `2px solid #0A0A0A`
+- Padding: 10px 24px
+- Font: Work Sans, 14px, weight 700, uppercase
+- Letter spacing: 0.06em
+- Radius: 0px
+- Hover: Background `#EF4444`, border `#EF4444`
+- Active: Background `#DC2626`, border `#DC2626`
 
-### Home page blocks
-- **Hero:** `display` headline, `lead` subtitle (max 2 lines), two buttons, portrait on the right on desktop and above the text on mobile.
-- **Proof numbers** (`stat-tile`): `stat-number` value in Space Grotesk (the last one in accent), a `body-md-medium` label, optional note in steel; set between 2px ink rules, no boxes.
-- **Project rows** (`project-card`): numbered rows divided by 1px ink rules: a two-digit number in accent, a `label-upper` category, a `heading-3` title that links the whole row, the outcome line, role · timeline, and the screenshot (16:10, 1px ink frame).
-- **Audience cards** (`audience-card`): two side-by-side boxes with a 2px ink border, "Hiring for a product or analyst role?" and "Need a manual process turned into a system?", each with one sentence and one button.
-- **Quote** (`quote-card`): quote text in `lead`, translation first, original language below in `body-sm` steel, attribution in `body-sm-medium`.
+**Secondary**
+- Background: transparent
+- Text: `#0A0A0A`
+- Border: `2px solid #0A0A0A`
+- Padding: 10px 24px
+- Font: Work Sans, 14px, weight 700, uppercase
+- Letter spacing: 0.06em
+- Radius: 0px
+- Hover: Background `#0A0A0A`, text `#FAFAFA`
+- Active: Background `#262626`
 
-### Case-study blocks
-- **Header:** `label-upper` client category, `heading-1` title that states the outcome or decision, `lead` standfirst of one or two sentences.
-- **Summary box** (`case-summary`): a definition-list grid with Problem, My role, What I did, Outcome (one sentence each), then Team, Timeline, Tools. Tools render as `tag-chip`s. Status (for example "In daily use", "Validated, not deployed", "Staging") renders as a `status-chip`.
-- **Key metrics** (`metric-row-item`): three items in a row, each with `stat-number` and a `body-sm` label; the accent line sits on the left of each item.
-- **Figures** (`figure-frame` + `figure-caption`): real screenshots. Caption says what the reader should notice, and notes when data is masked.
-- **Diagrams** (`diagram-panel`): inline SVG built from text content (as-is / to-be flows, role and access matrix, sprint timeline). Text inside diagrams is real text, at least 14px, using ink and steel; the accent border plus a "Changed" label marks the changed step. Caption: "Diagram redrawn for this case study."
-- **User story** (`story-card`): `label-upper` "User story" plus a label such as "Illustrative example", the story in `body-md-medium`, acceptance criteria as a short list in `body-md`.
-- **Details** (`details-item`): native `<details>`/`<summary>` for long material such as full feature lists.
-- **Table** (`data-table`): header row in `label-upper` steel on surface, rows divided by hairline, 1px ink frame. Below 768px each row becomes a stacked card of label and value pairs.
-- **TOC** (`toc-item`, `toc-item-active`): steel links; the active one becomes ink with the accent line on its left.
-- **Next case** and closing actions: a full-width card linking to the next case study, then `button-primary` "Download CV" and `button-secondary` "Get in touch".
+**Ghost**
+- Background: transparent
+- Text: `#0A0A0A`
+- Border: none
+- Padding: 10px 24px
+- Font: Work Sans, 14px, weight 700, uppercase
+- Letter spacing: 0.06em
+- Radius: 0px
+- Hover: text `#EF4444`
+- Active: text `#DC2626`
 
-### Forms
-`text-input` with a visible label above every field (no placeholder-only labels). Focus state: 2px `{colors.ink}` outline with 2px offset. Errors in `{colors.error}` text plus an icon, never color alone.
+**Destructive**
+- Background: `#EF4444`
+- Text: `#FAFAFA`
+- Border: `2px solid #EF4444`
+- Padding: 10px 24px
+- Font: Work Sans, 14px, weight 700, uppercase
+- Letter spacing: 0.06em
+- Radius: 0px
+- Hover: Background `#DC2626`, border `#DC2626`
+- Active: Background `#B91C1C`, border `#B91C1C`
 
-### Footer
-`footer-region`: name, one-line positioning, email, LinkedIn, WhatsApp, and the year. No other labels.
+**Sizes:** Small 6px 16px / 12px, Medium 10px 24px / 14px, Large 14px 32px / 16px
 
-## Accessibility
+**Disabled:** Opacity 0.35, cursor not-allowed, no hover transition.
 
-- Contrast: all text meets WCAG AA (4.5:1, or 3:1 for 24px+). Use steel or darker for text.
-- Focus: every interactive element shows a 2px accent outline with 2px offset; never remove outlines.
-- One `h1` per page, headings in order, landmarks (`header`, `nav`, `main`, `footer`).
-- Decorative graphics get `aria-hidden="true"`; informative images and diagrams get alt text that states the point, not just the subject.
-- Respect `prefers-reduced-motion`; transitions are 150–200ms opacity or color only.
+### Cards
 
-## Do
+**Default**
+- Background: `#FAFAFA`
+- Border: `2px solid #E5E5E5`
+- Radius: 0px
+- Padding: 24px
+- Shadow: none
+- Hover: Border `#0A0A0A`
 
-- Let real work carry the page: screenshots, redrawn diagrams, numbers with their source.
-- Keep one primary button per view.
-- Keep prose columns narrow and line height generous.
-- Use the same case-study template on every case study.
+**Elevated**
+- Background: `#FAFAFA`
+- Border-top: `4px solid #EF4444`
+- Border-left/right/bottom: `2px solid #E5E5E5`
+- Radius: 0px
+- Padding: 24px
+- Shadow: none
 
-## Don't
+### Inputs
 
-- Don't use the accent for large areas or body text; it is for actions, numbers, links and marks.
-- Don't add a second accent color, gradients, shadows, rounded cards, or illustrations.
-- Don't use decorative labels that read like content (coordinates, "Detail A", "Drawn by", "Revision", "Rev A").
-- Don't put text in images; don't shrink body text to fit.
-- Don't use Mintlify's or any other brand's name, logo, wordmark, imagery, or customer logos.
+**Text Input**
+- Height: 44px
+- Background: `#FAFAFA`
+- Border: `2px solid #D4D4D4`
+- Radius: 0px
+- Padding: 8px 14px
+- Font: Work Sans, 14px, weight 400
+- Text color: `#0A0A0A`
+- Placeholder color: `#A3A3A3`
+- Focus: Border `#0A0A0A`, ring `0 0 0 2px #FAFAFA, 0 0 0 4px #0A0A0A`
+- Error: Border `#EF4444`
+- Disabled: Background `#F5F5F5`, opacity 0.5
 
-## Known gaps
+**Label:** Work Sans, 12px, weight 700, color `#0A0A0A`, uppercase, letter-spacing 0.06em, margin-bottom 6px.
 
-- No dark mode is defined. Build light only unless asked.
-- Syntax-highlighting colors are not defined; the site does not need code blocks.
+**Helper Text:** Work Sans, 12px, weight 400, color `#525252`, margin-top 4px. Error helper color `#EF4444`.
+
+### Chips
+
+**Filter Chip**
+- Background: transparent
+- Border: `2px solid #D4D4D4`
+- Radius: 0px
+- Padding: 4px 14px
+- Font: Work Sans, 12px, weight 700, uppercase
+- Letter spacing: 0.04em
+- Text: `#525252`
+- Selected: Background `#0A0A0A`, text `#FAFAFA`, border `#0A0A0A`
+
+**Status Chip**
+- Padding: 4px 12px
+- Font: Work Sans, 11px, weight 700, uppercase
+- Letter spacing: 0.06em
+- Radius: 0px
+- Success: Background `#F0FDF4`, text `#16A34A`, border `2px solid #16A34A`
+- Warning: Background `#FEFCE8`, text `#CA8A04`, border `2px solid #CA8A04`
+- Error: Background `#FEF2F2`, text `#EF4444`, border `2px solid #EF4444`
+
+### Lists
+
+**Default List Item**
+- Padding: 14px 0
+- Border bottom: `1px solid #E5E5E5`
+- Font: Work Sans, 16px, weight 400
+- Text: `#0A0A0A`
+- Secondary text: `#A3A3A3`, 12px
+- Hover: Background `#F5F5F5`
+- Active: Background `#E5E5E5`
+- Leading element: 20px icon, color `#0A0A0A`
+
+### Checkboxes
+
+- Size: 18px
+- Border: `2px solid #0A0A0A`
+- Radius: 0px
+- Background: `#FAFAFA`
+- Checked: Background `#0A0A0A`, border `#0A0A0A`, checkmark `#FAFAFA`
+- Indeterminate: Background `#0A0A0A`, dash `#FAFAFA`
+- Hover: Background `#F5F5F5`
+- Focus: Ring `0 0 0 2px #FAFAFA, 0 0 0 4px #0A0A0A`
+- Disabled: Opacity 0.35
+- Label: Work Sans, 14px, weight 400, margin-left 10px
+
+### Radio Buttons
+
+- Size: 18px
+- Border: `2px solid #0A0A0A`
+- Radius: 9999px
+- Background: `#FAFAFA`
+- Selected: Border `#0A0A0A`, inner dot `#0A0A0A` (8px)
+- Hover: Background `#F5F5F5`
+- Focus: Ring `0 0 0 2px #FAFAFA, 0 0 0 4px #0A0A0A`
+- Disabled: Opacity 0.35
+- Label: Work Sans, 14px, weight 400, margin-left 10px
+
+### Tooltips
+
+- Background: `#0A0A0A`
+- Text: `#FAFAFA`
+- Font: Work Sans, 12px, weight 600
+- Padding: 8px 14px
+- Radius: 0px
+- Max width: 220px
+- Arrow: 6px, same background
+- Delay: 250ms enter, 0ms leave
+- Shadow: none
+
+## Do's and Don'ts
+
+1. **Do** make headlines massive and unapologetic — Archivo Black at 38px+ demands attention.
+2. **Don't** use red (`#EF4444`) for more than one element per viewport — it is a scalpel, not a paintbrush.
+3. **Do** use thick 2px borders for interactive elements to maintain the editorial weight.
+4. **Don't** introduce rounded corners or soft shadows — VoiceBox is angular and assertive.
+5. **Do** use pull quotes styled with a left `4px solid #EF4444` border and Body Large italic.
+6. **Don't** use more than three type sizes on a single page — headline, body, caption is the standard.
+7. **Do** set overline category labels in uppercase Work Sans to establish section identity.
+8. **Do** maintain stark black-on-white contrast — the palette is intentionally limited.
+9. **Don't** add decorative imagery, gradients, or background textures that dilute the typographic focus.
+10. **Do** use the red accent on hover states for primary buttons to create a visceral interaction cue.
+
+## Portfolio adaptations
+
+Everything above is the VoiceBox system as supplied. This section records how this portfolio applies it, and where it departs from it on purpose. Tokens live in `app/globals.css` and `tailwind.config.ts`.
+
+### Phone first
+
+The phone is the main device, so sizes are set for 360 to 430px wide screens first and grow from there.
+
+| Level | Phone | Tablet (768px) | Desktop (1024px) |
+|---|---|---|---|
+| Display | 36px | 44px | 56px |
+| Headline | 28px | 32px | 38px |
+| Subhead | 20px | 24px | 24px |
+| Body Large | 18px | 20px | 20px |
+| Body | 16px | 17px | 17px |
+| Stat number | 40px | 48px | 56px |
+
+- Side padding is 20px on phones and 32px from 768px. Section spacing is 48, 64 and 96px.
+- Every button, menu row and accordion header is at least 44px tall. Buttons are 48px.
+- Nothing scrolls sideways. Tables turn into stacked label and value rows below 768px, and flow diagrams run top to bottom.
+- Overline labels are 12px, not 11px, so they stay readable on a phone.
+
+### Contrast
+
+- `#EF4444` on the page background is about 3.6:1, so it is used for rules, borders and underlines only. Red text uses `#B91C1C`. Red fills under white text (the primary button on hover) use `#DC2626`.
+- `#A3A3A3` never carries text. Secondary text is `#525252`.
+- Focus is a 2px black outline with a 2px offset.
+
+### Project pages read like product pages
+
+A visitor should know what a project is and whether it worked before reading any prose.
+
+1. Screenshot, with a 2px black frame.
+2. Project name as the headline, with the one-line finding under it.
+3. Status chip (for example "Validated, not deployed").
+4. Three key numbers as rows: value on the left, label on the right.
+5. A spec list: role, timeline, team, tools.
+6. Sections that open on tap. "At a glance" is open; Context, Problem, Key decisions, What shipped, Results and What I'd do differently start closed.
+7. "More projects" as product cards.
+
+On phones a bar with "Get in touch" and "CV" stays at the bottom of the screen while the project is in view. From 1024px the facts column stays in view on the right while the sections scroll on the left.
+
+### Components specific to this site
+
+- **Project card:** 2px `#E5E5E5` border that turns black on hover or focus, screenshot on top at 16:10, name in Subhead, role and timeline in Body Small, one result line, and a "View project" button. The whole card is one link. One column on phones, two from 640px.
+- **Hero:** on phones a round author avatar with a byline sits above the headline (the one use of the Full radius). From 768px the portrait is a square in its own column.
+- **Proof numbers:** rows on phones, three ruled columns from 768px, between 2px black rules.
+- **Pull quote:** 4px red left border, Body Large italic, translation first and the Indonesian original under it.
+- **Flow diagram:** steps in 2px boxes. A changed step has a red border and the word "Changed", so the change does not depend on colour alone.
+- **Screenshot placeholder:** dashed 2px box that says "Screenshot to be added".
+
+### Departures from the rules above
+
+- More than three type sizes appear on a page, because a project page needs a headline, section titles, body, labels and numbers.
+- Screenshots are content, not decoration, so they stay.
+- Space Mono is not loaded. Nothing on the site is code.

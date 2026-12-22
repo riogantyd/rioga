@@ -21,11 +21,3 @@ export const caseStudies: CaseStudy[] = [adiwarnaPratama, sisterBkdCat, appiks, 
 export function getCaseStudy(slug: string) {
   return caseStudies.find((c) => c.slug === slug);
 }
-
-export function getNeighbours(slug: string) {
-  const i = caseStudies.findIndex((c) => c.slug === slug);
-  return {
-    prev: caseStudies[(i - 1 + caseStudies.length) % caseStudies.length],
-    next: caseStudies[(i + 1) % caseStudies.length],
-  };
-}

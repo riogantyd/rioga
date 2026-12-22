@@ -10,13 +10,13 @@ export function Nav() {
   return (
     <header className="sticky top-0 z-50 border-b-2 border-ink bg-canvas">
       <div className="container-page flex h-16 items-center justify-between">
-        <Link href="/" className="inline-flex min-h-[44px] items-center md:min-h-0 font-display text-[18px] font-bold tracking-[-0.01em] text-ink">
+        <Link href="/" className="inline-flex min-h-[44px] items-center md:min-h-0 font-display text-[18px] tracking-[-0.01em] text-ink">
           {profile.name}
         </Link>
 
         <nav aria-label="Main" className="hidden items-center gap-xl md:flex">
           {nav.map((item) => (
-            <Link key={item.label} href={item.href} className="text-sm font-medium text-ink transition-colors duration-150 hover:text-accent-text">
+            <Link key={item.label} href={item.href} className="border-b-[3px] border-transparent py-xxs text-sm font-semibold text-ink transition-colors duration-150 hover:border-accent">
               {item.label}
             </Link>
           ))}
@@ -47,7 +47,7 @@ export function Nav() {
                 key={item.label}
                 href={item.href}
                 onClick={() => setOpen(false)}
-                className="flex min-h-[48px] items-center border-b border-hairline font-display text-h4 font-bold text-ink"
+                className="flex min-h-[48px] items-center border-b border-hairline-soft text-md font-bold uppercase tracking-[0.06em] text-ink"
               >
                 {item.label}
               </Link>
