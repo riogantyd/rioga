@@ -4,6 +4,7 @@ export const sisterBkdCat: CaseStudy = {
   slug: "sister-bkd-cat",
   category: "Higher education ministry · Product management",
   cardTitle: "SISTER: BKD Dashboard & Computer Assisted Test",
+  shortName: "SISTER BKD & CAT",
   title: "Teaching Scrum in sprint one so a 12-person team could run two national products",
   standfirst:
     "As the only product manager, I ran a lecturer workload dashboard and an inherited test platform in parallel, with a team mostly new to Scrum. BKD is in use; SISTER-CAT reached staging.",

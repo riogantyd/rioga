@@ -24,7 +24,7 @@ export function Section({
           <h2 id={`${id}-title`} className="text-h2 text-ink">
             {title}
           </h2>
-          {intro && <p className="mt-sm max-w-prose text-lead text-slate">{intro}</p>}
+          {intro && <p className="mt-xs max-w-prose text-md text-slate md:mt-sm md:text-lead">{intro}</p>}
         </div>
         {children}
       </div>

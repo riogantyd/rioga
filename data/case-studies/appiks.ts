@@ -4,6 +4,7 @@ export const appiks: CaseStudy = {
   slug: "appiks",
   category: "School safeguarding research · Product ownership",
   cardTitle: "APPIKS: Safeguarding Platform for Schools",
+  shortName: "APPIKS",
   title:
     "A daily check-in instead of an incident report: a school safeguarding platform validated with 120 users",
   standfirst:

@@ -18,7 +18,7 @@ npm run lint
 | Facts the site may state | `PORTFOLIO_BRIEF.md`, section 3 |
 | Visual rules and tokens | `DESIGN.md` (tokens implemented in `app/globals.css` and `tailwind.config.ts`) |
 | Homepage copy, contact details, stats, services, testimonial | `data/site.ts` |
-| Case studies, one file each (also feed the home cards) | `data/case-studies/<slug>.ts`, listed in `data/caseStudies.ts` |
+| Case studies, one file each (also feed the home cards; `shortName` is the name on the phone tile) | `data/case-studies/<slug>.ts`, listed in `data/caseStudies.ts` |
 | Case-study template and block types | `data/caseStudyTypes.ts` |
 | Screenshots, sensitive data masked, WebP | `public/images/work/<slug>/` |
 | Social cards (Open Graph, 1200×630 PNG) | `public/images/og/<slug>.png`, `home.png` |

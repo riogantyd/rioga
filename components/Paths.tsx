@@ -5,11 +5,11 @@ import { paths, profile } from '@/data/site';
 export function Paths() {
   return (
     <section aria-label="Two ways to work with me" className="container-page pt-section lg:pt-section-lg">
-      <div className="grid gap-xl md:grid-cols-2">
-        <div className="flex flex-col border-2 border-ink p-xl md:p-xxl">
+      <div className="grid gap-sm sm:gap-xl md:grid-cols-2">
+        <div className="flex flex-col bg-hairline-soft p-lg sm:border-2 sm:border-ink sm:bg-transparent sm:p-xl md:p-xxl">
           <h2 className="text-h3 text-ink">{paths.hiring.heading}</h2>
           <p className="mt-sm text-md text-slate">{paths.hiring.body}</p>
-          <div className="mt-auto flex flex-wrap items-center gap-lg pt-xl">
+          <div className="mt-auto flex flex-wrap items-center gap-lg pt-lg sm:pt-xl">
             <a href={profile.cvPath} download={profile.cvFileName} className="btn-primary">
               Download CV
             </a>
@@ -18,10 +18,10 @@ export function Paths() {
             </a>
           </div>
         </div>
-        <div className="flex flex-col border-2 border-ink p-xl md:p-xxl">
+        <div className="flex flex-col bg-hairline-soft p-lg sm:border-2 sm:border-ink sm:bg-transparent sm:p-xl md:p-xxl">
           <h2 className="text-h3 text-ink">{paths.client.heading}</h2>
           <p className="mt-sm text-md text-slate">{paths.client.body}</p>
-          <div className="mt-auto flex flex-wrap items-center gap-lg pt-xl">
+          <div className="mt-auto flex flex-wrap items-center gap-lg pt-lg sm:pt-xl">
             <Link href="#contact" className="btn-primary">
               Get in touch
             </Link>

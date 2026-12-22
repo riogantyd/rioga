@@ -323,14 +323,16 @@ A visitor should know what a project is and whether it worked before reading any
 3. Status chip (for example "Validated, not deployed").
 4. Three key numbers as rows: value on the left, label on the right.
 5. A spec list: role, timeline, team, tools.
-6. Sections that open on tap. "At a glance" is open; Context, Problem, Key decisions, What shipped, Results and What I'd do differently start closed.
+6. Sections that open on tap. "At a glance" (problem, what I did, outcome) is open; Context, Problem, Key decisions, What shipped, Results and What I'd do differently start closed.
 7. "More projects" as product cards.
 
-On phones a bar with "Get in touch" and "CV" stays at the bottom of the screen while the project is in view. From 1024px the facts column stays in view on the right while the sections scroll on the left.
+On phones the screenshot runs edge to edge, the spec list shrinks to one line (role and timeline), and "More projects" is a two-column grid whose fourth cell links back to all projects. A bar with "Get in touch" and "CV" stays at the bottom of the screen while the project is in view. From 1024px the facts column stays in view on the right while the sections scroll on the left.
 
 ### Components specific to this site
 
-- **Project card:** 2px `#E5E5E5` border that turns black on hover or focus, screenshot on top at 16:10, name in Subhead, role and timeline in Body Small, one result line, and a "View project" button. The whole card is one link. One column on phones, two from 640px.
+- **Project card, from 640px:** 2px `#E5E5E5` border that turns black on hover or focus, screenshot on top at 16:10, full name in Subhead, role and timeline in Body Small, one result line, and a "View project" cue. The whole card is one link.
+- **Project tile, phones:** two columns, so all four projects fit on one screen. Each tile is a 4:3 screenshot in a 2px black frame, a short name at 16px and the role under it. No box around the tile, no result line and no button: tapping anywhere on the tile opens the project.
+- **Audience blocks, phones:** a `#E5E5E5` fill with no border, so two stacked blocks do not read as heavy frames. From 640px they are 2px black boxes.
 - **Hero:** on phones a round author avatar with a byline sits above the headline (the one use of the Full radius). From 768px the portrait is a square in its own column.
 - **Proof numbers:** rows on phones, three ruled columns from 768px, between 2px black rules.
 - **Pull quote:** 4px red left border, Body Large italic, translation first and the Indonesian original under it.

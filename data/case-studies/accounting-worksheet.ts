@@ -4,6 +4,7 @@ export const accountingWorksheet: CaseStudy = {
   slug: "accounting-worksheet",
   category: "Accounting consultancy · Project management",
   cardTitle: "Accounting Worksheet System",
+  shortName: "Accounting Worksheet",
   title: "One query instead of a seven-step lookup repeated for every transaction",
   standfirst:
     "An internal worksheet system for an accounting and finance consultancy, run as a freelance project manager with a fully remote team of seven. Twelve modules were accepted at the client\u2019s UAT.",

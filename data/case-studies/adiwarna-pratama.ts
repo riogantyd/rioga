@@ -4,6 +4,7 @@ export const adiwarnaPratama: CaseStudy = {
   slug: "adiwarna-pratama",
   category: "Oil & gas inspection \u00b7 Business analysis",
   cardTitle: "Operations System, PT Adiwarna Pratama",
+  shortName: "Adiwarna Operations System",
   title:
     "Nine paper workflows moved into one searchable system, and field forms deliberately left out",
   standfirst:

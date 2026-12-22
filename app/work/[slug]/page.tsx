@@ -46,7 +46,6 @@ export default function CaseStudyPage({ params }: { params: { slug: string } }) 
   ];
   const glance = [
     { label: 'Problem', value: s.problem },
-    { label: 'My role', value: s.role },
     { label: 'What I did', value: s.whatIDid },
     { label: 'Outcome', value: s.outcome },
   ];
@@ -61,19 +60,22 @@ export default function CaseStudyPage({ params }: { params: { slug: string } }) 
           <Arrow className="h-4 w-4 rotate-180" /> All projects
         </Link>
 
-        <div className="mt-xs grid gap-lg lg:mt-md lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-start lg:gap-x-xxxl lg:gap-y-xxl">
+        <div className="grid gap-lg lg:mt-md lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-start lg:gap-x-xxxl lg:gap-y-xxl">
           <img
             src={c.thumbnail}
             alt={c.thumbnailAlt}
             width={1600}
             height={1000}
-            className="aspect-[16/10] w-full border-2 border-ink bg-surface object-cover object-left-top"
+            className="-mx-lg aspect-[16/10] w-[calc(100%+40px)] max-w-none border-y-2 border-ink bg-surface object-cover object-left-top md:mx-0 md:w-full md:border-2"
           />
 
           {/* From 1024px the facts stay in view on the right while the story scrolls on the left. */}
           <div className="lg:sticky lg:top-24 lg:col-start-2 lg:row-span-2 lg:row-start-1">
             <h1 className="text-h1 text-ink [text-wrap:balance]">{c.cardTitle}</h1>
             <p className="mt-sm text-lead text-charcoal">{c.title}</p>
+            <p className="mt-xs text-sm text-steel lg:hidden">
+              {c.card.role} · {c.card.timeline}
+            </p>
             <p className="mt-md">
               <span className="status-chip">{s.status}</span>
             </p>
@@ -87,7 +89,7 @@ export default function CaseStudyPage({ params }: { params: { slug: string } }) 
               ))}
             </ul>
 
-            <dl className="mt-md">
+            <dl className="mt-md hidden lg:block">
               {specs.map((d) => (
                 <div key={d.label} className="grid grid-cols-[5.5rem_minmax(0,1fr)] gap-md py-xs">
                   <dt className="label-upper pt-[3px]">{d.label}</dt>
@@ -139,16 +141,25 @@ export default function CaseStudyPage({ params }: { params: { slug: string } }) 
         </div>
       </div>
 
-      <section aria-labelledby="more-title" className="container-page py-section lg:py-section-lg">
+      <section aria-labelledby="more-title" className="container-page py-section-sm md:py-section lg:py-section-lg">
         <h2 id="more-title" className="text-h2 text-ink">
           More projects
         </h2>
-        <ul className="mt-xl grid gap-lg sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-lg grid grid-cols-2 gap-x-md gap-y-xl sm:gap-lg lg:grid-cols-3">
           {caseStudies
             .filter((o) => o.slug !== c.slug)
             .map((o) => (
               <ProjectCard key={o.slug} c={o} />
             ))}
+          {/* Fills the fourth cell of the two-column grid; the three-column grid from 1024px has no gap to fill. */}
+          <li className="lg:hidden">
+            <Link
+              href="/#work"
+              className="flex aspect-[4/3] w-full items-center justify-center gap-xs border-2 border-ink bg-ink text-button uppercase text-on-primary transition-colors duration-150 hover:bg-canvas hover:text-ink sm:aspect-auto sm:h-full"
+            >
+              All projects <Arrow />
+            </Link>
+          </li>
         </ul>
       </section>
 

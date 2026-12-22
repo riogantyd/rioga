@@ -29,7 +29,8 @@ export type Block =
 export type CaseStudy = {
   slug: string;
   category: string; // label-upper above the title, e.g. "Oil & gas inspection · Business analysis"
-  cardTitle: string; // home card + next-case card
+  cardTitle: string; // project name on cards (from 640px) and on the project page
+  shortName: string; // name on the compact phone tile
   title: string; // states the outcome or the decision, not just the client name
   standfirst: string; // one or two sentences under the title
   description: string; // meta description, at most 160 characters
