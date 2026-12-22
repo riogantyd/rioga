@@ -38,6 +38,10 @@
 @media (min-width: 1024px) {
   :root { --fs-display: 56px; --fs-h1: 38px; --fs-h2: 38px; --fs-stat: 56px; }
 }
+/* Large monitors: the page widens to 1360px and the hero type grows with it. */
+@media (min-width: 1536px) {
+  :root { --fs-display: 92px; --fs-lead: 22px; --fs-stat: 72px; }
+}
 
 html { scroll-padding-top: 80px; }
 body { @apply bg-canvas font-sans text-md text-charcoal antialiased; }
@@ -47,7 +51,7 @@ body { @apply bg-canvas font-sans text-md text-charcoal antialiased; }
 h1, h2, h3, .font-display { font-family: var(--font-display), 'Arial Black', sans-serif; font-weight: 400; font-synthesis: none; }
 
 @layer components {
-  .container-page { @apply mx-auto w-full max-w-page px-lg md:px-xxl; }
+  .container-page { @apply mx-auto w-full max-w-page px-lg md:px-xxl 2xl:max-w-[1360px]; }
 
   .btn {
     @apply inline-flex min-h-[48px] shrink-0 items-center justify-center gap-xs whitespace-nowrap border-2 px-xl py-xs text-button uppercase transition-colors duration-150;

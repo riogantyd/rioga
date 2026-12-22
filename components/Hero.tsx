@@ -4,10 +4,11 @@ import { hero, profile, stats } from '@/data/site';
 // Hero plus the three proof numbers, so the first screen answers who, what, and how much.
 // Phone: round avatar and byline above the headline, full-width buttons, numbers as rows.
 // From 768px: portrait in its own column, numbers as three ruled columns.
+// The hero fills the first screen (below the 66px nav): text centred in the space, numbers on the bottom edge.
 export function Hero() {
   return (
-    <section aria-labelledby="hero-title" className="container-page pt-xxl md:pt-section lg:pt-section-lg">
-      <div className="grid grid-cols-[56px_minmax(0,1fr)] items-center gap-x-sm gap-y-lg md:grid-cols-[minmax(0,1fr)_200px] md:items-start md:gap-x-xxxl lg:grid-cols-[minmax(0,1fr)_260px]">
+    <section aria-labelledby="hero-title" className="container-page flex min-h-[calc(100svh-66px)] flex-col pb-lg pt-xl md:pb-xxl">
+      <div className="my-auto grid grid-cols-[56px_minmax(0,1fr)] items-center gap-x-sm gap-y-lg md:grid-cols-[minmax(0,1fr)_200px] md:items-start md:gap-x-xxxl lg:grid-cols-[minmax(0,1fr)_300px] 2xl:grid-cols-[minmax(0,1fr)_460px] 2xl:items-center">
         <img
           src={profile.heroPhoto}
           alt={`Portrait of ${profile.name}`}
@@ -33,11 +34,11 @@ export function Hero() {
         </div>
       </div>
 
-      <ul aria-label="Proof in numbers" className="mt-xxl grid border-y-2 border-ink md:mt-section-sm md:grid-cols-3 lg:mt-section">
+      <ul aria-label="Proof in numbers" className="mt-xxl grid border-y-2 border-ink md:mt-section-sm md:grid-cols-3">
         {stats.map((s) => (
           <li
             key={s.label}
-            className="flex items-center gap-lg border-t border-hairline py-lg first:border-t-0 md:block md:border-l md:border-t-0 md:border-ink md:px-xl md:py-xxl md:first:border-l-0 md:first:pl-0"
+            className="flex items-center gap-lg border-t border-hairline py-lg first:border-t-0 md:block md:border-l md:border-t-0 md:border-ink md:px-xl md:py-xl md:first:border-l-0 md:first:pl-0"
           >
             <p className="min-w-[3ch] font-display text-stat text-ink">{s.value}</p>
             <div className="md:mt-sm">
